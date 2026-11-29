@@ -32,8 +32,10 @@ public struct GameOver : IEvent
 {
 
 }
-public struct ShootTriggered : IEvent
+public struct AttackTriggered : IEvent
 {
+    public readonly bool _isAttacking;
+    public AttackTriggered(bool isAttacking) => _isAttacking = isAttacking;
 }
 public struct Reload : IEvent
 {
@@ -55,6 +57,14 @@ public struct BulletHitPlayer : IEvent
 {
     public readonly CharacterDataManager _target;
     public BulletHitPlayer(CharacterDataManager target)
+    {
+        _target = target;
+    }
+}
+public struct MeleeHit : IEvent
+{
+    public readonly CharacterDataManager _target;
+    public MeleeHit(CharacterDataManager target)
     {
         _target = target;
     }

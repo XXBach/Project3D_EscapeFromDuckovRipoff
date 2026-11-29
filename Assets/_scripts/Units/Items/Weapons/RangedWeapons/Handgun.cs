@@ -7,11 +7,11 @@ public class Handgun : RangedWeapon
     {
         get { return this._baseStats; }
     }
-    public CurrentStats EffectiveStats
+    public GunCurrentStats EffectiveStats
     {
         get { return this._effectiveStats; }
     }
-    public Handgun(FireArmsBaseStats baseStats, CurrentStats effectiveStats) : base(baseStats, effectiveStats)
+    public Handgun(FireArmsBaseStats baseStats, GunCurrentStats effectiveStats) : base(baseStats, effectiveStats)
     {
         
     }

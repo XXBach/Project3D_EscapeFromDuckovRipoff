@@ -1,9 +1,5 @@
 using System.Collections;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.Events;
-using UnityEngine.Rendering;
-using UnityEngine.UI;
 public class PlayerGunBehavior : MonoBehaviour, ILethality, IAimSource, ISpeedModifierSource
 {
     [Header("Prefabs")]
@@ -17,7 +13,7 @@ public class PlayerGunBehavior : MonoBehaviour, ILethality, IAimSource, ISpeedMo
     [Header("Audio")]
     [SerializeField] private AudioClip _reloadSound;
     [SerializeField] private AudioClip _shootingSound;
-    [SerializeField] private AudioSource _gunAudioSource;
+    [SerializeField] private AudioSource _weaponAudioSource;
 
     [Header("Recoil")]
     [SerializeField] private float _recoilBloom;
@@ -40,7 +36,7 @@ public class PlayerGunBehavior : MonoBehaviour, ILethality, IAimSource, ISpeedMo
     {
         _usingGun.WeaponBasicSetup();
         _cooldownTime = CalculateCooldownTime(_usingGun.EffectiveStats.CurrentFireRate);
-        _gunAudioSource ??= GetComponent<AudioSource>();
+        _weaponAudioSource ??= GetComponent<AudioSource>();
         _isReloading = false;
         _aimProgress = 0f;
         _verticalFactor = 0f;
@@ -60,13 +56,13 @@ public class PlayerGunBehavior : MonoBehaviour, ILethality, IAimSource, ISpeedMo
     private void OnEnable()
     {
         Bus<Reload>.OnEvent += HandleReload;
-        Bus<ShootTriggered>.OnEvent += HandleShoot;
+        Bus<AttackTriggered>.OnEvent += HandleShoot;
         Bus<Aim>.OnEvent += HandleAim;
     }
     private void OnDisable()
     {
         Bus<Reload>.OnEvent -= HandleReload;
-        Bus<ShootTriggered>.OnEvent -= HandleShoot;
+        Bus<AttackTriggered>.OnEvent -= HandleShoot;
         Bus<Aim>.OnEvent -= HandleAim;
     }
     public void HandleReload(Reload reloadEvent)
@@ -84,7 +80,7 @@ public class PlayerGunBehavior : MonoBehaviour, ILethality, IAimSource, ISpeedMo
         // Sau đó reset lại số đạn trong băng đạn
         // Unfreeze khả năng bắn
         // Play âm thanh reload
-        _gunAudioSource.PlayOneShot(_reloadSound);
+        _weaponAudioSource.PlayOneShot(_reloadSound);
         _isReloading = true;
         float elapsedTime = 0f;
         while (elapsedTime < _usingGun.EffectiveStats.CurrentReloadTime)
@@ -97,7 +93,7 @@ public class PlayerGunBehavior : MonoBehaviour, ILethality, IAimSource, ISpeedMo
         _isReloading = false;
     }
 
-    public void HandleShoot(ShootTriggered shootEvent)
+    public void HandleShoot(AttackTriggered shootEvent)
     {
         if(Time.time < _nearestAvailableShootingTime || _isReloading)
         {
@@ -115,7 +111,7 @@ public class PlayerGunBehavior : MonoBehaviour, ILethality, IAimSource, ISpeedMo
         Vector3 gunDirection = GetShotDirection();
         BulletManager.Instance.Spawn(_bulletSpawnPoint.position, gunDirection, _usingBullet.BaseStats.Speed, _usingGun.EffectiveStats.CurrentRange, CalculateShootingDamage(), _usingBullet.BaseStats, _usingGun.OwnerDomain);
         _currentAmmoAmount--;
-        _gunAudioSource.PlayOneShot(_shootingSound);
+        _weaponAudioSource.PlayOneShot(_shootingSound);
         Debug.Log("Gun fired. Ammo remaining: " + _currentAmmoAmount);
         ApplyRecoilKick();
 
@@ -163,7 +159,7 @@ public class PlayerGunBehavior : MonoBehaviour, ILethality, IAimSource, ISpeedMo
     }
     private void ApplyRecoilKick()
     {
-        CurrentStats s = _usingGun.EffectiveStats;
+        GunCurrentStats s = _usingGun.EffectiveStats;
         // Aim càng đầy thì recoil càng nhỏ
         float aimMult = Mathf.Lerp(1f, _usingGun.BaseStats.RecoilADSCoefficient, _aimProgress);
         float kick = _usingGun.BaseStats.RecoilToDegreesCoefficient * aimMult;
@@ -203,7 +199,7 @@ public class PlayerGunBehavior : MonoBehaviour, ILethality, IAimSource, ISpeedMo
         {
             float hip = _usingGun.BaseStats.MovementSpeedCoefficient;
             float ads = _usingGun.BaseStats.ADSMovementCoefficient;
-            return hip * Mathf.Lerp(hip, ads, _aimProgress);
+            return hip * Mathf.Lerp(1, ads, _aimProgress);
         }
     }
 

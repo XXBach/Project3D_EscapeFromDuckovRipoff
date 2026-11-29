@@ -1,6 +1,6 @@
 using UnityEngine;
 [System.Serializable]
-public class CurrentStats
+public class GunCurrentStats
 {
     public float CurrentDamage { get; set; }
     public float CurrentOverRangeMultiplier { get; set; }
@@ -22,9 +22,9 @@ public class CurrentStats
 public class RangedWeapon : Item, IRepairable
 {
     [SerializeField] protected FireArmsBaseStats _baseStats;
-    protected CurrentStats _effectiveStats = new CurrentStats();
+    protected GunCurrentStats _effectiveStats = new GunCurrentStats();
 
-    public CurrentStats EffectiveStats
+    public GunCurrentStats EffectiveStats
     {
         get { return this._effectiveStats; }
     }
@@ -32,7 +32,7 @@ public class RangedWeapon : Item, IRepairable
     {
         get { return this._baseStats; }
     }
-    public RangedWeapon (FireArmsBaseStats baseStats, CurrentStats effectiveStats)
+    public RangedWeapon (FireArmsBaseStats baseStats, GunCurrentStats effectiveStats)
     {
         _baseStats = baseStats;
         _effectiveStats = effectiveStats;

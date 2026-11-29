@@ -12,6 +12,7 @@ public class MeleeBaseStats : ScriptableObject
     [SerializeField] private float _critChance;
     [SerializeField] private float _critDamageMultiplier;
     [SerializeField] private float _chanceToBleed;
+    [SerializeField] private float _maxDurability;
 
     public string Name { get { return _name; } }
     public float Weight { get { return _weight; } }
@@ -22,4 +23,5 @@ public class MeleeBaseStats : ScriptableObject
     public float CritChance { get { return _critChance; } }
     public float CritDamageMultiplier { get { return _critDamageMultiplier; } }
     public float ChanceToBleed { get { return _chanceToBleed; } }
+    public float Durability { get { return _maxDurability; } }
 }

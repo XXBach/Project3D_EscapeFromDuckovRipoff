@@ -37,13 +37,13 @@ public class ManualGunBehavior : MonoBehaviour, ILethality
     private void OnEnable()
     {
         Bus<Reload>.OnEvent += HandleReload;
-        Bus<ShootTriggered>.OnEvent += HandleShoot;
+        Bus<AttackTriggered>.OnEvent += HandleShoot;
         Bus<Aim>.OnEvent += HandleAim;
     }
     private void OnDisable()
     {
         Bus<Reload>.OnEvent -= HandleReload;
-        Bus<ShootTriggered>.OnEvent -= HandleShoot;
+        Bus<AttackTriggered>.OnEvent -= HandleShoot;
         Bus<Aim>.OnEvent -= HandleAim;
     }
     public void HandleReload(Reload reloadEvent)
@@ -55,7 +55,7 @@ public class ManualGunBehavior : MonoBehaviour, ILethality
         // Sau đó reset lại số đạn trong băng đạn
         // Unfreeze khả năng bắn
     }
-    public void HandleShoot(ShootTriggered shootEvent)
+    public void HandleShoot(AttackTriggered shootEvent)
     {
         if(Time.time < _nearestShootingTime)
         {

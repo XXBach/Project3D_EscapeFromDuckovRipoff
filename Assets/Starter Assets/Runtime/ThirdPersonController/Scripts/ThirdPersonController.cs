@@ -134,7 +134,7 @@ namespace StarterAssets
         private Animator _animator;
         private CharacterController _controller;
         private StarterAssetsInputs _input;
-        
+        private Coroutine _dodgeRoutine;
 
         private const float _threshold = 0.01f;
 
@@ -189,9 +189,17 @@ namespace StarterAssets
             JumpAndGravity();
             GroundedCheck();
             HandleDodge();
-            Move();
-            AimAndAttack();
 
+            if (MCState == PlayerState.Dodge)
+            {
+                // Dodge tự điều khiển chuyển động; vẫn cập nhật crosshair theo chuột
+                if (Mouse.current != null) UpdateCursorCrosshair(Mouse.current.position.ReadValue());
+            }
+            else
+            {
+                Move();
+            }
+            AimAndAttack();
         }
 
         private void LateUpdate()
@@ -385,28 +393,62 @@ namespace StarterAssets
             if(actions["Aim"].WasReleasedThisFrame())
                 Bus<Aim>.Raise(new Aim(false));
 
-            if (actions["Attack"].IsPressed())
-                Bus<ShootTriggered>.Raise(new ShootTriggered());
+            if (actions["Attack"].IsPressed() && MCState == PlayerState.Normal)
+                Bus<AttackTriggered>.Raise(new AttackTriggered());
         }
         private void HandleDodge()
         {
-            var actions = _playerInput.actions;
-            if (actions["Dodge"].WasPressedThisFrame())
-            {
-                _dodgeStartTime = Time.time;
-                if (_dodgeStartTime >= _nextDodgeAvailableTime)
-                {
-                    MCState = PlayerState.Dodge;
-                    Bus<Dodge>.Raise(new Dodge(IsInvincible));
-                    _nextDodgeAvailableTime = _dodgeStartTime + _dodgeConfig.DodgeTime + _dodgeConfig.DodgeCooldown;
-                    if (actions["Move"].IsPressed()) _dodgeDirection = GetCameraRelativeMoveDirection();
-                    else _dodgeDirection = Vector3.forward;
-                }
-            }
+            if (MCState != PlayerState.Normal) return;
+            if (!_playerInput.actions["Dodge"].WasPressedThisFrame()) return;
+            if (Time.time < _nextDodgeAvailableTime) return;
+
+            // Có input di chuyển thì lăn theo hướng đó, không thì lăn theo hướng đang nhìn
+            Vector3 dir = GetCameraRelativeMoveDirection();
+            if (dir == Vector3.zero) dir = transform.forward;
+            dir.y = 0f;
+            _dodgeDirection = dir.normalized;
+
+            _dodgeRoutine = StartCoroutine(DodgingCoroutine());
         }
         private IEnumerator DodgingCoroutine()
         {
-            
+            MCState = PlayerState.Dodge;
+            _dodgeStartTime = Time.time;
+
+            float duration = Mathf.Max(0.01f, _dodgeConfig.DodgeTime);
+            _nextDodgeAvailableTime = _dodgeStartTime + duration + _dodgeConfig.DodgeCooldown;
+
+            float iFrameDuration = duration * Mathf.Clamp01(_dodgeConfig.IFrameCoefficient);
+            bool invincible = iFrameDuration > 0f;
+            if (invincible) SetInvincible(true);
+
+            transform.rotation = Quaternion.LookRotation(_dodgeDirection);
+
+            float elapsed = 0f;
+            float prevDistance = 0f;
+            while (elapsed < duration)
+            {
+                elapsed += Time.deltaTime;
+                float t = Mathf.Clamp01(elapsed / duration);
+
+                if (invincible && elapsed >= iFrameDuration)
+                {
+                    SetInvincible(false);
+                    invincible = false;
+                }
+
+                // Ease-out: lao nhanh lúc đầu rồi chậm dần; tổng quãng đường luôn = DodgeDistance
+                float distance = _dodgeConfig.DodgeDistance * (1f - (1f - t) * (1f - t));
+                float step = distance - prevDistance;
+                prevDistance = distance;
+
+                _controller.Move(_dodgeDirection * step + Vector3.up * (_verticalVelocity * Time.deltaTime));
+                yield return null;
+            }
+
+            if (invincible) SetInvincible(false);
+            MCState = PlayerState.Normal;
+            _dodgeRoutine = null;
         }
         private static float ClampAngle(float lfAngle, float lfMin, float lfMax)
         {
@@ -523,6 +565,18 @@ namespace StarterAssets
                 MoveSpeed = args._character.GetCurrentSpeed();
                 SprintSpeed = MoveSpeed * 2.0f;
             }
+        }
+        private void SetInvincible(bool value)
+        {
+            IsInvincible = value;
+            Bus<Dodge>.Raise(new Dodge(value));
+        }
+        private void OnDisable()
+        {
+            if (_dodgeRoutine != null) StopCoroutine(_dodgeRoutine);
+            _dodgeRoutine = null;
+            if (IsInvincible) SetInvincible(false);
+            if (MCState == PlayerState.Dodge) MCState = PlayerState.Normal;
         }
     }
 }

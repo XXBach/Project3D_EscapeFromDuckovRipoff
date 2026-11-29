@@ -24,6 +24,8 @@ public class CharacterDataManager : MonoBehaviour, ISpeedSource
     private bool _isAiming;
     private float _weaponSpeedMultiplier = 1f;
     private ISpeedModifierSource[] _speedSources = System.Array.Empty<ISpeedModifierSource>();
+    private bool _isInvincible;
+    public bool IsInvincible => _isInvincible;
     private void Awake()
     {
         _charCurrentStats = new CharacterCurrentStats();
@@ -38,6 +40,7 @@ public class CharacterDataManager : MonoBehaviour, ISpeedSource
         if(_charDomain == Domain.Player)
         {
             Bus<Aim>.OnEvent += HandleAim;
+            Bus<Dodge>.OnEvent += HandleDodge;
         }
     }
     private void Start()
@@ -53,6 +56,7 @@ public class CharacterDataManager : MonoBehaviour, ISpeedSource
         
         if (isTakeDamage)
         {
+            if (IsInvincible) return;
             if(_charCurrentStats.CurrentHealth <= 0)
             {
                 if (_charDomain == Domain.Enemy)
@@ -181,5 +185,18 @@ public class CharacterDataManager : MonoBehaviour, ISpeedSource
         foreach (var source in _speedSources)
             multiplier *= source.SpeedMultiplier;
         return _charCurrentStats.CurrentSpeed * multiplier;
+    }
+    private void OnDestroy()
+    {
+        if (_charDomain == Domain.Player)
+        {
+            Bus<Aim>.OnEvent -= HandleAim;
+            Bus<Dodge>.OnEvent -= HandleDodge;
+        }
+    }
+
+    public void HandleDodge(Dodge dodgeEvent)
+    {
+        _isInvincible = dodgeEvent.IsInvincible;
     }
 }
