@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5368953885473924549}
+  - component: {fileID: 4555968662993101798}
   m_Layer: 0
   m_Name: MeleeWeaponPivot
   m_TagString: Untagged
@@ -32,6 +33,27 @@ Transform:
   - {fileID: 489112109970620302}
   m_Father: {fileID: 2894382720985747203}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4555968662993101798
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1452224897795689102}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 408f0f2b9818af2469956f32e8efb883, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  _usingMeleeWeapon:
+    _baseStats: {fileID: 11400000, guid: fbceb6a548c58434aa583994f8f939ff, type: 2}
+  _pivotTransform: {fileID: 5368953885473924549}
+  _damageDealer: {fileID: 9127592720169846253}
+  _swingSound: {fileID: 8300000, guid: 9fa97f90ac20cbb49ae44a93f0f5b7d5, type: 3}
+  _weaponAudioSource: {fileID: 475806505018488178}
+  _maxSwingY: 30
+  _minSwingY: -30
+  _swingSpeed: 300
 --- !u!1 &1714970787124660970
 GameObject:
   m_ObjectHideFlags: 0
@@ -79,6 +101,7 @@ GameObject:
   - component: {fileID: 5781805992988095378}
   - component: {fileID: 2243727823736996212}
   - component: {fileID: 6506494780614722943}
+  - component: {fileID: 9127592720169846253}
   m_Layer: 3
   m_Name: MeleeWeaponModel
   m_TagString: Untagged
@@ -173,7 +196,7 @@ CapsuleCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
@@ -181,6 +204,22 @@ CapsuleCollider:
   m_Height: 2
   m_Direction: 1
   m_Center: {x: 0.000000059604645, y: 0, z: -0.00000008940697}
+--- !u!114 &9127592720169846253
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5269060271087503025}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2564f0f4ea63c34fa8c35160affee8a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  _hitableLayers:
+    serializedVersion: 2
+    m_Bits: 72
+  _ownerDomain: 1
 --- !u!1001 &1593568942253702786
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -430,20 +469,26 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 3265323244722040769, guid: 2553cec8fdb3eb643bbe9f2ec880c472, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 1714753913317492352, guid: 2553cec8fdb3eb643bbe9f2ec880c472, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5368953885473924549}
     m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 5257875917908961387, guid: 2553cec8fdb3eb643bbe9f2ec880c472, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 5402687539795237000, guid: 2553cec8fdb3eb643bbe9f2ec880c472, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 5861035536089522209}
+      addedObject: {fileID: 5647155145297301648}
   m_SourcePrefab: {fileID: 100100000, guid: 2553cec8fdb3eb643bbe9f2ec880c472, type: 3}
 --- !u!82 &475806505018488178 stripped
 AudioSource:
   m_CorrespondingSourceObject: {fileID: 4142336769960983793, guid: 2553cec8fdb3eb643bbe9f2ec880c472, type: 3}
+  m_PrefabInstance: {fileID: 4604629518976698755}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &877524914487884285 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3732206888502734974, guid: 2553cec8fdb3eb643bbe9f2ec880c472, type: 3}
   m_PrefabInstance: {fileID: 4604629518976698755}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &2894382720985747203 stripped
@@ -461,31 +506,36 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6074239116653777070, guid: 2553cec8fdb3eb643bbe9f2ec880c472, type: 3}
   m_PrefabInstance: {fileID: 4604629518976698755}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &8579731590247686632 stripped
+--- !u!1 &8438863446305329419 stripped
 GameObject:
-  m_CorrespondingSourceObject: {fileID: 5257875917908961387, guid: 2553cec8fdb3eb643bbe9f2ec880c472, type: 3}
+  m_CorrespondingSourceObject: {fileID: 5402687539795237000, guid: 2553cec8fdb3eb643bbe9f2ec880c472, type: 3}
   m_PrefabInstance: {fileID: 4604629518976698755}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &5861035536089522209
+--- !u!114 &5647155145297301648
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8579731590247686632}
+  m_GameObject: {fileID: 8438863446305329419}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 408f0f2b9818af2469956f32e8efb883, type: 3}
+  m_Script: {fileID: 11500000, guid: 51791a3a08c51af42a7731a199538e91, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: '::'
-  _usingMeleeWeapon:
-    _baseStats: {fileID: 11400000, guid: fbceb6a548c58434aa583994f8f939ff, type: 2}
-  _pivotTransform: {fileID: 5368953885473924549}
-  _swingSound: {fileID: 8300000, guid: 9fa97f90ac20cbb49ae44a93f0f5b7d5, type: 3}
+  m_EditorClassIdentifier: Assembly-CSharp::GunBehavior
+  _usingBullet:
+    _baseStats: {fileID: 11400000, guid: 50c37853449bb284ab479b572987008d, type: 2}
+  _usingGun:
+    _baseStats: {fileID: 11400000, guid: 8ab37c9408a37da41ab33e113f133a45, type: 2}
+  _bulletSpawnPoint: {fileID: 877524914487884285}
+  _reloadSound: {fileID: 8300000, guid: 3de7713f7dd4a144fb85bdf1efdc1ead, type: 3}
+  _shootingSound: {fileID: 8300000, guid: 99348524f0ef5b3469b6d1976f17370c, type: 3}
   _weaponAudioSource: {fileID: 475806505018488178}
-  _maxSwingY: 30
-  _minSwingY: -30
-  _swingSpeed: 2
+  _recoilBloom: 0
+  _recoilYawDrift: 0
+  _recoilPitchDrift: 0
+  _bloomPerShot: 0.6
+  _aimProgress: 0
 --- !u!1001 &5791295854877647346
 PrefabInstance:
   m_ObjectHideFlags: 0

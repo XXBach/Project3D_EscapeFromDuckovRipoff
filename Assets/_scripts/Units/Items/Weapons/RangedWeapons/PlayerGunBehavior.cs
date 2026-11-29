@@ -67,7 +67,7 @@ public class PlayerGunBehavior : MonoBehaviour, ILethality, IAimSource, ISpeedMo
     }
     public void HandleReload(Reload reloadEvent)
     {
-        if(!_isReloading)
+        if(_isReloading)
         {
             return;
         }

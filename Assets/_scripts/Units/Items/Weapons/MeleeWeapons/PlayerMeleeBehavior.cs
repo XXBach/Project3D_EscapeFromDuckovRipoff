@@ -6,7 +6,8 @@ public class PlayerMeleeBehavior : MonoBehaviour
     [Header("Prefabs")]
     [SerializeField] private MeleeWeapon _usingMeleeWeapon;
     [SerializeField] private Transform _pivotTransform;
-    
+    [SerializeField] private MeleeDamageDealer _damageDealer;
+
     [Header("Audio")]
     [SerializeField] private AudioClip _swingSound;
     [SerializeField] private AudioSource _weaponAudioSource;
@@ -31,7 +32,7 @@ public class PlayerMeleeBehavior : MonoBehaviour
         _weaponAudioSource ??= GetComponent<AudioSource>();
         _lastHitTime = 0f;
         _nearestAvailableHitTime = 0f;
-        _originalRotation = _pivotTransform.rotation;
+        _originalRotation = _pivotTransform.localRotation;
     }
     private void OnEnable()
     {
@@ -68,6 +69,7 @@ public class PlayerMeleeBehavior : MonoBehaviour
     public IEnumerator AttackCoroutine()
     {
         _weaponAudioSource.PlayOneShot(_swingSound);
+        _damageDealer.BeginSwing();
         float swingingAngle = _minSwingY;
         _pivotTransform.localRotation = Quaternion.Euler(new Vector3(0, swingingAngle, 0));
         while(!(Mathf.Approximately(swingingAngle, _maxSwingY)))
@@ -76,9 +78,9 @@ public class PlayerMeleeBehavior : MonoBehaviour
             _pivotTransform.localRotation = Quaternion.Euler(0f, swingingAngle, 0f);
             yield return null;
         }
+        _damageDealer.EndSwing();
         _pivotTransform.localRotation = _originalRotation;   // trả về vị trí ban đầu khi vung xong
         _swingCoroutine = null;
-        Bus<AttackTriggered>.Raise(new AttackTriggered(false));
     }
     public float CalculateCooldownTime(float attackSpeed, float modifier = 0)
     {

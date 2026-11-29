@@ -10,6 +10,7 @@ namespace StarterAssets
 		[Header("Character Input Values")]
 		public Vector2 move;
 		public Vector2 look;
+		public int weaponSwitch;
 		public bool aim;
 		public bool attack;
 		public bool jump;
@@ -36,6 +37,10 @@ namespace StarterAssets
 				LookInput(value.Get<Vector2>());
 			}
 		}
+		public void OnWeaponSwitch(InputValue value)
+		{
+			WeaponSwitchInput(value.Get<float>());
+		}
 
 		public void OnJump(InputValue value)
 		{
@@ -52,7 +57,6 @@ namespace StarterAssets
 		}
         public void OnAttack(InputValue value)
         {
-            Debug.Log($"OnAttack isPressed={value.isPressed} frame={Time.frameCount}");
             AttackInput(value.isPressed);
         }
 		public void OnDodge(InputValue value)
@@ -71,7 +75,11 @@ namespace StarterAssets
 		{
 			look = newLookDirection;
 		}
-
+		public void WeaponSwitchInput(float newWeaponSlot)
+		{
+			if(newWeaponSlot > 0)
+				weaponSwitch = Mathf.RoundToInt(newWeaponSlot);
+		}
 		public void JumpInput(bool newJumpState)
 		{
 			jump = newJumpState;

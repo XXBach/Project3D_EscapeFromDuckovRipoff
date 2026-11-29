@@ -34,8 +34,6 @@ public struct GameOver : IEvent
 }
 public struct AttackTriggered : IEvent
 {
-    public readonly bool _isAttacking;
-    public AttackTriggered(bool isAttacking) => _isAttacking = isAttacking;
 }
 public struct Reload : IEvent
 {
@@ -83,4 +81,9 @@ public struct Dodge : IEvent
 {
     public readonly bool IsInvincible;
     public Dodge(bool isInvincible) => IsInvincible = isInvincible;
+}
+public struct WeaponSwitch : IEvent
+{
+    public readonly PlayerGunBehavior _switchToWeapon;
+    public WeaponSwitch(PlayerGunBehavior switchToWeapon) => _switchToWeapon = switchToWeapon;
 }

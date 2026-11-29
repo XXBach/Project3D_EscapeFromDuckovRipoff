@@ -7,6 +7,7 @@ public class CrosshairController : MonoBehaviour
     [Header("Components")]
     [SerializeField] private RectTransform _crosshairRectTransform;
     [SerializeField] private Image _crosshairImage;
+    [SerializeField] private CanvasGroup _crosshairCanvasGroup;
 
     [Tooltip("Kéo PlayerGunBehavior (hoặc bất kỳ script implement IAimSource) vào đây")]
     [SerializeField] private MonoBehaviour _aimSourceBehaviour;
@@ -51,5 +52,33 @@ public class CrosshairController : MonoBehaviour
 
         float z = Mathf.LerpAngle(_originalRotation.z, _targetRotation.z, p);
         _crosshairRectTransform.localRotation = Quaternion.Euler(0f, 0f, z);
+    }
+    public void HandleWeaponSwitch(WeaponSwitch args)
+    {
+        if (args._switchToWeapon != null)
+        {
+            ShowCrosshair();
+            _aimSource = args._switchToWeapon;
+        }
+        else
+        {
+            HideCrosshair();
+        }
+    }
+    public void ShowCrosshair()
+    {
+        _crosshairCanvasGroup.alpha = 1;
+    }
+    public void HideCrosshair()
+    {
+        _crosshairCanvasGroup.alpha = 0;
+    }
+    private void OnEnable()
+    {
+        Bus<WeaponSwitch>.OnEvent += HandleWeaponSwitch;
+    }
+    private void OnDisable()
+    {
+        Bus<WeaponSwitch>.OnEvent -= HandleWeaponSwitch;
     }
 }
