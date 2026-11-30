@@ -15,6 +15,7 @@ MonoBehaviour:
   _maxHealth: 50
   _baseSpeed: 3
   _maxWeight: 30
-  _baseEyeSight: 20
   _baseHungryness: 100
   _baseThirstyness: 100
+  _baseEyeSightRadius: 0
+  _baseEyeSightViewAngle: 160

@@ -10,7 +10,8 @@ public class CharacterCurrentStats
     public float CurrentSpeed;
     public float MaxWeight;
     public float CurrentWeight;
-    public float CurrentEyeSight;
+    public float CurrentEyeSightRadius;
+    public float CurrentEyeSightViewAngle;
     public float CurrentHungryness;
     public float CurrentThirstyness;
 }
@@ -34,9 +35,10 @@ public class CharacterDataManager : MonoBehaviour, ISpeedSource
         _charCurrentStats.CurrentSpeed = _charBaseStats.BaseSpeed;
         _charCurrentStats.MaxWeight = _charBaseStats.MaxWeight;
         _charCurrentStats.CurrentWeight = 12.5f;
-        _charCurrentStats.CurrentEyeSight = _charBaseStats.BaseEyeSight;
+        _charCurrentStats.CurrentEyeSightRadius = _charBaseStats.BaseEyeSightRadius;
         _charCurrentStats.CurrentHungryness = _charBaseStats.Hungryness;
         _charCurrentStats.CurrentThirstyness = _charBaseStats.Thirstyness;
+        _charCurrentStats.CurrentEyeSightViewAngle = _charBaseStats.BaseEyeSightViewAngle;
         if(_charDomain == Domain.Player)
         {
             Bus<Aim>.OnEvent += HandleAim;
@@ -113,11 +115,17 @@ public class CharacterDataManager : MonoBehaviour, ISpeedSource
         }
         _charCurrentStats.CurrentWeight = Mathf.Clamp(_charCurrentStats.CurrentWeight, 12.5f, _charCurrentStats.MaxWeight);
     }
-    public void EyeSightChange(float changeAmount, bool isNearerSight)
+    public void EyeSightRadiusChange(float changeAmount, bool isNearerSight)
     {
-        if (isNearerSight) _charCurrentStats.CurrentEyeSight = Mathf.Min(_charCurrentStats.CurrentEyeSight, (_charCurrentStats.CurrentEyeSight - changeAmount));
-        else _charCurrentStats.CurrentEyeSight = Mathf.Max(_charCurrentStats.CurrentEyeSight, (_charCurrentStats.CurrentEyeSight + changeAmount));
-        _charCurrentStats.CurrentEyeSight = Mathf.Clamp(_charCurrentStats.CurrentEyeSight, 1f, 100f);
+        if (isNearerSight) _charCurrentStats.CurrentEyeSightRadius = Mathf.Min(_charCurrentStats.CurrentEyeSightRadius, (_charCurrentStats.CurrentEyeSightRadius - changeAmount));
+        else _charCurrentStats.CurrentEyeSightRadius = Mathf.Max(_charCurrentStats.CurrentEyeSightRadius, (_charCurrentStats.CurrentEyeSightRadius + changeAmount));
+        _charCurrentStats.CurrentEyeSightRadius = Mathf.Clamp(_charCurrentStats.CurrentEyeSightRadius, 1f, 100f);
+    }
+    public void EyeSightViewAngleChange(float changeAmount, bool isNearerSight)
+    {
+        if (isNearerSight) _charCurrentStats.CurrentEyeSightViewAngle = Mathf.Min(_charCurrentStats.CurrentEyeSightViewAngle, (_charCurrentStats.CurrentEyeSightViewAngle - changeAmount));
+        else _charCurrentStats.CurrentEyeSightViewAngle = Mathf.Max(_charCurrentStats.CurrentEyeSightViewAngle, (_charCurrentStats.CurrentEyeSightViewAngle + changeAmount));
+        _charCurrentStats.CurrentEyeSightViewAngle = Mathf.Clamp(_charCurrentStats.CurrentEyeSightViewAngle, 1f, 160f);
     }
     public void HungrinessChange(float changeAmount, bool isMoreHungry)
     {
@@ -133,6 +141,7 @@ public class CharacterDataManager : MonoBehaviour, ISpeedSource
         _charCurrentStats.CurrentThirstyness = Mathf.Clamp(_charCurrentStats.CurrentThirstyness, 0f, 100f);
         if (_charCurrentStats.CurrentThirstyness <= 0f) Bus<CharacterHungryAndThirsty>.Raise(new CharacterHungryAndThirsty(this));
     }
+    
     public float GetMaxHealth()
     {
         return _charCurrentStats.MaxHealth;
@@ -153,9 +162,13 @@ public class CharacterDataManager : MonoBehaviour, ISpeedSource
     {
         return _charCurrentStats.CurrentWeight;
     }
-    public float GetCurrentEyeSight()
+    public float GetCurrentEyeSightRadius()
     {
-        return _charCurrentStats.CurrentEyeSight;
+        return _charCurrentStats.CurrentEyeSightRadius;
+    }
+    public float GetCurrentEyeSightViewAngle()
+    {
+        return _charCurrentStats.CurrentEyeSightViewAngle;
     }
     public float GetCurrentHungryness()
     {

@@ -7,9 +7,12 @@ public class CharacterBaseStats : ScriptableObject
     [SerializeField] private float _maxHealth;
     [SerializeField] private float _baseSpeed;
     [SerializeField] private float _maxWeight;
-    [SerializeField] private float _baseEyeSight;
     [SerializeField] private float _baseHungryness;
     [SerializeField] private float _baseThirstyness;
+
+    [Header("FOV config")]
+    [SerializeField] private float _baseEyeSightRadius;
+    [SerializeField] private float _baseEyeSightViewAngle;
 
     public float MaxHealth {
         get { return _maxHealth; }     
@@ -30,8 +33,12 @@ public class CharacterBaseStats : ScriptableObject
     {
         get { return _maxWeight; }
     }
-    public float BaseEyeSight
+    public float BaseEyeSightRadius
     {
-        get { return _baseEyeSight; }
+        get { return _baseEyeSightRadius; }
+    }
+    public float BaseEyeSightViewAngle
+    {
+        get { return _baseEyeSightViewAngle; }
     }
 }
