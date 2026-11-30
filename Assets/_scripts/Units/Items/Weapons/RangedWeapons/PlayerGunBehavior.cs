@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
-public class PlayerGunBehavior : MonoBehaviour, ILethality, IAimSource, ISpeedModifierSource
+public class PlayerGunBehavior : MonoBehaviour, ILethality, IAimSource, ISpeedModifierSource, IBulletQuantitySource
 {
     [Header("Prefabs")]
     [SerializeField] private Ammo _usingBullet;
@@ -50,15 +50,12 @@ public class PlayerGunBehavior : MonoBehaviour, ILethality, IAimSource, ISpeedMo
     {
         _usingGun.WeaponBasicSetup();
         _cooldownTime = CalculateCooldownTime(_usingGun.EffectiveStats.CurrentFireRate);
-        _weaponAudioSource ??= GetComponent<AudioSource>();
-        _mainCam ??= Camera.main;
+        if (_weaponAudioSource == null) _weaponAudioSource = GetComponent<AudioSource>();
+        if (_mainCam == null) _mainCam = Camera.main;
         _isReloading = false;
         _aimProgress = 0f;
-    }
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
         _currentAmmoAmount = _usingGun.EffectiveStats.CurrentMagazineCapacity;
+        Bus<BulletAmmountChange>.Raise(new BulletAmmountChange(this));
     }
 
     // Update is called once per frame
@@ -78,6 +75,9 @@ public class PlayerGunBehavior : MonoBehaviour, ILethality, IAimSource, ISpeedMo
         Bus<Reload>.OnEvent -= HandleReload;
         Bus<AttackTriggered>.OnEvent -= HandleShoot;
         Bus<Aim>.OnEvent -= HandleAim;
+        _isReloading = false;
+        _isAiming = false;
+        _aimProgress = 0f;
     }
     public void HandleReload(Reload reloadEvent)
     {
@@ -104,6 +104,7 @@ public class PlayerGunBehavior : MonoBehaviour, ILethality, IAimSource, ISpeedMo
             yield return null;
         }
         _currentAmmoAmount = _usingGun.EffectiveStats.CurrentMagazineCapacity;
+        Bus<BulletAmmountChange>.Raise(new BulletAmmountChange(this));
         _isReloading = false;
     }
 
@@ -121,8 +122,12 @@ public class PlayerGunBehavior : MonoBehaviour, ILethality, IAimSource, ISpeedMo
             return;
         }
         Vector3 gunDirection = GetShotDirection(_bulletSpawnPoint.position);
-        BulletManager.Instance.Spawn(_bulletSpawnPoint.position, gunDirection, _usingBullet.BaseStats.Speed, _usingGun.EffectiveStats.CurrentRange, CalculateShootingDamage(), _usingBullet.BaseStats, _usingGun.OwnerDomain, _usingGun.EffectiveStats.CurrentCritDamageMultiplier);
-        if(!CheatFlags.InfiniteAmmo) _currentAmmoAmount--;
+        BulletManager.Instance.Spawn(_bulletSpawnPoint.position, gunDirection, _usingBullet.BaseStats.Speed, _usingGun.EffectiveStats.CurrentRange, CalculateShootingDamage(), _usingBullet.BaseStats, _ownerDomain, _usingGun.EffectiveStats.CurrentCritDamageMultiplier);
+        if (!CheatFlags.InfiniteAmmo)
+        {
+            _currentAmmoAmount--;
+            Bus<BulletAmmountChange>.Raise(new BulletAmmountChange(this));
+        }
         _weaponAudioSource.PlayOneShot(_shootingSound);
         Debug.Log("Gun fired. Ammo remaining: " + _currentAmmoAmount);
         if(!CheatFlags.NoRecoil) ApplyRecoilKick();
@@ -137,10 +142,6 @@ public class PlayerGunBehavior : MonoBehaviour, ILethality, IAimSource, ISpeedMo
     }
     public void HandleAim(Aim aimEvent)
     {
-        if(_isReloading)
-        {
-            return;
-        }
         _isAiming = aimEvent._isAiming;
         // Khi Aim thì sẽ giảm độ giật của Gun
         // Khi Aim thì sẽ giảm tốc độ của Player
@@ -161,7 +162,7 @@ public class PlayerGunBehavior : MonoBehaviour, ILethality, IAimSource, ISpeedMo
     }
     private void UpdateSpread()
     {
-        if(Time.time - _nearestAvailableShootingTime >= _usingGun.BaseStats.RecoilRecoveryDelay)
+        if(Time.time - _lastShotTime >= _usingGun.BaseStats.RecoilRecoveryDelay)
         {
             _recoilBloom = Mathf.MoveTowards(_recoilBloom, 0, _usingGun.BaseStats.RecoilRecoverySpeed * Time.deltaTime);
             _recoilYawDrift = Mathf.MoveTowards(_recoilYawDrift, 0, _usingGun.BaseStats.RecoilRecoverySpeed * Time.deltaTime);
@@ -268,5 +269,8 @@ public class PlayerGunBehavior : MonoBehaviour, ILethality, IAimSource, ISpeedMo
             return hip * Mathf.Lerp(1, ads, _aimProgress);
         }
     }
-
+    public int GetCurrentBulletAmount()
+    {
+        return _currentAmmoAmount;
+    }
 }

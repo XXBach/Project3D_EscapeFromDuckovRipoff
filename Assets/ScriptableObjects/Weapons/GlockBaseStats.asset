@@ -36,5 +36,5 @@ MonoBehaviour:
   _recoilADSCoefficient: 0.5
   _recoilRecoverySpeed: 0.5
   _recoilRecoveryDelay: 0.5
-  _maxSpread: 15
+  _maxSpread: 6
   _recoilToDegreesCoefficient: 0.03

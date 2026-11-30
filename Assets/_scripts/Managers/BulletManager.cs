@@ -128,7 +128,7 @@ public class BulletManager : MonoBehaviour
     private void OnBulletHit(AmmoVisualData b, RaycastHit hit)
     {
         var target = hit.collider.GetComponentInParent<CharacterDataManager>();
-        if (target == null && target.GetDomain() == b.OwnerDomain) return;
+        if (target == null || target.GetDomain() == b.OwnerDomain) return;
         hit.collider.TryGetComponent(out HitZone zone);
         bool isHeadshot = CheatFlags.AlwaysHeadshot || (zone != null && zone.IsHead);
         float damage = b.Damage * (zone != null ? zone.DamageMultiplier : 1f);

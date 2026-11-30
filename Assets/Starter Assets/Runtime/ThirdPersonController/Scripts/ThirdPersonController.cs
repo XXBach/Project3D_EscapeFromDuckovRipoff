@@ -389,12 +389,14 @@ namespace StarterAssets
             if (actions["Aim"].IsPressed())
                 Bus<Aim>.Raise(new Aim(true));
            
-
             if(actions["Aim"].WasReleasedThisFrame())
                 Bus<Aim>.Raise(new Aim(false));
 
             if (actions["Attack"].IsPressed() && MCState == PlayerState.Normal)
                 Bus<AttackTriggered>.Raise(new AttackTriggered());
+            
+            if (actions["Reload"].WasPressedThisFrame() && MCState == PlayerState.Normal)
+                Bus<Reload>.Raise(new Reload());
         }
         private void HandleDodge()
         {

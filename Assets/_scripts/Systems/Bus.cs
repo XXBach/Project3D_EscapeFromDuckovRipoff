@@ -102,3 +102,8 @@ public struct DamageDealt : IEvent
         _isHeadshot = isHeadshot;
     }
 }
+public struct BulletAmmountChange : IEvent
+{
+    public readonly IBulletQuantitySource _source;
+    public BulletAmmountChange(IBulletQuantitySource source) => _source = source;
+}
