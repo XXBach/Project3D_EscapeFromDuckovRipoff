@@ -17,5 +17,5 @@ MonoBehaviour:
   _maxWeight: 30
   _baseHungryness: 100
   _baseThirstyness: 100
-  _baseEyeSightRadius: 0
-  _baseEyeSightViewAngle: 160
+  _baseEyeSightRadius: 10
+  _baseEyeSightViewAngle: 70

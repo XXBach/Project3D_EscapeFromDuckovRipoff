@@ -128,7 +128,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7018858}
-  - component: {fileID: 7018859}
   m_Layer: 0
   m_Name: Manager
   m_TagString: Untagged
@@ -154,19 +153,6 @@ Transform:
   - {fileID: 1671180047}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &7018859
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7018857}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 07aa4095416b8f54a8d2721824ac5408, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  _mainChar: {fileID: 0}
 --- !u!1 &8543278
 GameObject:
   m_ObjectHideFlags: 0
@@ -3733,6 +3719,14 @@ PrefabInstance:
       propertyPath: _crosshair
       value: 
       objectReference: {fileID: 1424446049}
+    - target: {fileID: 3933766606869314161, guid: 9d27e4b6ec55b6e4788d386666d07ef6, type: 3}
+      propertyPath: targetMask.m_Bits
+      value: 64
+      objectReference: {fileID: 0}
+    - target: {fileID: 3933766606869314161, guid: 9d27e4b6ec55b6e4788d386666d07ef6, type: 3}
+      propertyPath: obstacleMask.m_Bits
+      value: 256
+      objectReference: {fileID: 0}
     - target: {fileID: 6579692729032046037, guid: 9d27e4b6ec55b6e4788d386666d07ef6, type: 3}
       propertyPath: m_LocalPosition.x
       value: -4.73

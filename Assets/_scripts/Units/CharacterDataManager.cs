@@ -27,6 +27,7 @@ public class CharacterDataManager : MonoBehaviour, ISpeedSource
     private ISpeedModifierSource[] _speedSources = System.Array.Empty<ISpeedModifierSource>();
     private bool _isInvincible;
     public bool IsInvincible => _isInvincible;
+    public CharacterBaseStats BaseStats => _charBaseStats;
     private void Awake()
     {
         _charCurrentStats = new CharacterCurrentStats();
