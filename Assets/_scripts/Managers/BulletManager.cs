@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Pool;
 [System.Serializable]
@@ -9,6 +10,7 @@ public struct AmmoVisualData
     public float Speed;
     public float RemainingRange;
     public float Damage;
+    public float CritMultiplier;
     public Domain OwnerDomain;
     public AmmoBaseStats AmmoStats;
     public Transform Visual;
@@ -91,14 +93,14 @@ public class BulletManager : MonoBehaviour
         return pool;
     }
     public void Spawn(Vector3 pos, Vector3 dir, float speed, float range,
-                  float gunDamage, AmmoBaseStats ammo, Domain owner)
+                  float gunDamage, AmmoBaseStats ammo, Domain owner, float critMultiplier = 1f)
     {
         Transform prefab = ammo.AmmoVisualPrefab;
         Transform visual = GetBulletVisualPool(prefab).Get();          // lấy "đĩa" từ chồng
         //_bulletAudioSource.PlayOneShot(_bulletFlyingSound);
         visual.SetPositionAndRotation(pos, Quaternion.LookRotation(dir));
         if (visual.TryGetComponent(out TrailRenderer trail)) trail.Clear();   // xóa vệt cũ
-        Debug.Log($"Spawned bullet at {pos} with direction {dir}, speed {speed}, range {range}, damage {gunDamage * ammo.DamageCoefficient}, owner {owner}");
+        Debug.Log($"Spawned bullet at {pos} with direction {dir}, speed {speed}, range {range}, damage {gunDamage * ammo.DamageCoefficient}, owner {owner}, crit multiplier {critMultiplier}");
         _currentBullets.Add(new AmmoVisualData
         {
             CurrentPosition = pos,
@@ -109,7 +111,8 @@ public class BulletManager : MonoBehaviour
             OwnerDomain = owner,
             AmmoStats = ammo,
             Visual = visual,
-            VisualPrefab = prefab
+            VisualPrefab = prefab,
+            CritMultiplier = critMultiplier
         });
     }
     private void RemoveBullet(int index)
@@ -125,21 +128,24 @@ public class BulletManager : MonoBehaviour
     private void OnBulletHit(AmmoVisualData b, RaycastHit hit)
     {
         var target = hit.collider.GetComponentInParent<CharacterDataManager>();
-
-        if (target != null && target.GetDomain() != b.OwnerDomain)
+        if (target == null && target.GetDomain() == b.OwnerDomain) return;
+        hit.collider.TryGetComponent(out HitZone zone);
+        bool isHeadshot = CheatFlags.AlwaysHeadshot || (zone != null && zone.IsHead);
+        float damage = b.Damage * (zone != null ? zone.DamageMultiplier : 1f);
+        if (CheatFlags.OneHitKill) damage = CheatFlags.OneHitKillDamage;
+        if (isHeadshot) damage *= Mathf.Max(1f, b.CritMultiplier);
+        target.HealthChange(damage, true);
+        Bus<DamageDealt>.Raise(new DamageDealt(target, damage, isHeadshot, isHeadshot));
+        if (target.GetDomain() == Domain.Player)
         {
-            target.HealthChange(b.Damage, true);
-            if(target.GetDomain() == Domain.Player)
-            {
-                Bus<BulletHitPlayer>.Raise(new BulletHitPlayer(target));
-            }
-            else
-            {
-                Bus<BulletHitEnemy>.Raise(new BulletHitEnemy(target));
-            }
-            _bulletAudioSource.PlayOneShot(_bulletHitSound);
+            Bus<BulletHitPlayer>.Raise(new BulletHitPlayer(target));
+        }
+        else
+        {
+            Bus<BulletHitEnemy>.Raise(new BulletHitEnemy(target));
+        }
+        _bulletAudioSource.PlayOneShot(_bulletHitSound);
             // Sau này: xuyên giáp (b.Ammo.ArmorPenetrationLevel),
             // chảy máu (b.Ammo.ChanceToBleed), hiệu ứng va chạm tại hit.point...
-        }
     }
 }   // hết class BulletManager

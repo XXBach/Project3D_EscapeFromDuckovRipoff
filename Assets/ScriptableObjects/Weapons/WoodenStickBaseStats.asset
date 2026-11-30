@@ -19,6 +19,6 @@ MonoBehaviour:
   _staminaCost: 0
   _armorPenetrationLevel: 0
   _critChance: 40
-  _critDamageMultiplier: 140
+  _critDamageMultiplier: 1.4
   _chanceToBleed: 5
   _maxDurability: 100

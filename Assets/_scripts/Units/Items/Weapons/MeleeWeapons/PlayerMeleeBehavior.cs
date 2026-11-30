@@ -93,6 +93,16 @@ public class PlayerMeleeBehavior : MonoBehaviour
     }
     public void HandleDamageDeal(MeleeHit hitArgs)
     {
-        hitArgs._target.HealthChange(CalculateHitDamage(0), true);
+        if (hitArgs._target == null) return;
+
+        var s = _usingMeleeWeapon.EffectiveStats;
+        bool isCrit = CheatFlags.AlwaysMeleeCrit || Random.value * 100f < s.CurrentCritChance;
+
+        float damage = CalculateHitDamage(0);
+        if (isCrit) damage *= Mathf.Max(1f, s.CurrentCritDamageMultiplier);
+        if (CheatFlags.OneHitKill) damage = CheatFlags.OneHitKillDamage;
+
+        hitArgs._target.HealthChange(damage, true);
+        Bus<DamageDealt>.Raise(new DamageDealt(hitArgs._target, damage, isCrit, false));
     }
 }

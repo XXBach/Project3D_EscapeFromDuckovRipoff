@@ -87,3 +87,18 @@ public struct WeaponSwitch : IEvent
     public readonly PlayerGunBehavior _switchToWeapon;
     public WeaponSwitch(PlayerGunBehavior switchToWeapon) => _switchToWeapon = switchToWeapon;
 }
+public struct DamageDealt : IEvent
+{
+    public readonly CharacterDataManager _target;
+    public readonly float _amount;
+    public readonly bool _isCrit;        // headshot (gun) hoặc crit roll (melee)
+    public readonly bool _isHeadshot;    // chỉ gun
+
+    public DamageDealt(CharacterDataManager target, float amount, bool isCrit, bool isHeadshot)
+    {
+        _target = target;
+        _amount = amount;
+        _isCrit = isCrit;
+        _isHeadshot = isHeadshot;
+    }
+}
