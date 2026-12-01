@@ -22,6 +22,8 @@ public class BulletManager : MonoBehaviour
     public static BulletManager Instance { get; private set; }
     [Tooltip("Hitable Mask")]
     [SerializeField] private LayerMask _hitableMask;
+    [Tooltip("Obstacle Mask")]
+    [SerializeField] private LayerMask _obstacleMask;
     [Tooltip("Current Bullets On Scene")]
     private readonly List<AmmoVisualData> _currentBullets = new List<AmmoVisualData>();
     [Tooltip("Bullet Visual Pool")]
@@ -30,9 +32,11 @@ public class BulletManager : MonoBehaviour
     [SerializeField] private AudioClip _bulletFlyingSound;
     [SerializeField] private AudioClip _bulletHitSound;
     [SerializeField] private AudioSource _bulletAudioSource;
+    private int _collisionMask;
     private void Awake()
     {
         _bulletAudioSource ??= GetComponent<AudioSource>();
+        _collisionMask = _hitableMask.value | _obstacleMask.value;
         if (Instance == null)
         {
             Instance = this;
@@ -54,7 +58,7 @@ public class BulletManager : MonoBehaviour
 
             // Raycast đúng đoạn đường sắp đi
             if (Physics.Raycast(b.CurrentPosition, b.FiredDirection, out RaycastHit hit,
-                                stepLength, _hitableMask, QueryTriggerInteraction.Ignore))
+                                stepLength, _collisionMask, QueryTriggerInteraction.Ignore))
             {
                 OnBulletHit(b, hit);
                 RemoveBullet(i);
@@ -127,6 +131,11 @@ public class BulletManager : MonoBehaviour
     }
     private void OnBulletHit(AmmoVisualData b, RaycastHit hit)
     {
+        if (((1 << hit.collider.gameObject.layer) & _obstacleMask.value) != 0)
+        {
+            _bulletAudioSource.PlayOneShot(_bulletHitSound);
+            return;
+        }
         var target = hit.collider.GetComponentInParent<CharacterDataManager>();
         if (target == null || target.GetDomain() == b.OwnerDomain) return;
         hit.collider.TryGetComponent(out HitZone zone);
