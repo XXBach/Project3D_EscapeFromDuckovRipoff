@@ -1,6 +1,6 @@
 using UnityEngine;
 using UnityEngine.Events;
-public class ManualGunBehavior : MonoBehaviour, ILethality
+public class ManualGunBehavior : MonoBehaviour
 {
     [Header("Prefabs")]
     [SerializeField] private Ammo _usingBullet;

@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.AI;
-
+using UnityEngine;
 public class EnemyBehavior : MonoBehaviour
 {
     [Header("Enemy Managers")]
@@ -101,7 +101,7 @@ public class EnemyBehavior : MonoBehaviour
     }
     private void SearchWalkPoint()
     {
-        float randomZ = Random.Range(-_walkPointRange, _walkPointRange);
+        float randomZ =     Random.Range(-_walkPointRange, _walkPointRange);
         float randomX = Random.Range(-_walkPointRange, _walkPointRange);
         _walkPoint = new Vector3(transform.position.x + randomX, transform.position.y, transform.position.z + randomZ);
         if (Physics.Raycast(_walkPoint, -transform.up, 2f, _ground))
