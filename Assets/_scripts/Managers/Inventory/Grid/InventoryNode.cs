@@ -52,7 +52,7 @@ public class InventoryNode
     {
         ItemCoordinates = new Vector2Int(0, 0);
         StoredItem = null;
-        Grid = Grid;
+        Grid = grid;   // SỬA: trước đây viết "Grid = Grid;" (tự gán chính nó) nên grid truyền vào bị bỏ mất
     }
     public void SetItem(Item storedItem)
     {

@@ -1,8 +1,6 @@
-using Unity.AppUI.UI;
 using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
-using UnityEditor;
 [System.Serializable]
 public struct ViewCastInfo
 {
@@ -152,20 +150,18 @@ public class FieldOfView : MonoBehaviour
     }
     public void DrawFOV()
     {
-        float radius = _mainChar.GetCurrentEyeSightRadius();
-        float viewAngle = _mainChar.GetCurrentEyeSightViewAngle() * 0.5f;
-        float halfAngle = viewAngle / 2;
-        List<Vector3> viewPoints = new List<Vector3>();
-        int rayCounts = Mathf.RoundToInt(viewAngle * MeshResolution);
+        float viewAngle = _mainChar.GetCurrentEyeSightViewAngle();
+        float halfAngle = viewAngle * 0.5f;
+        int rayCounts = Mathf.Max(1, Mathf.RoundToInt(viewAngle * MeshResolution));
         float rayAngleSize = viewAngle / rayCounts;
+        List<Vector3> viewPoints = new List<Vector3>();
         ViewCastInfo oldViewCast = new ViewCastInfo();
         for (int i = 0; i <= rayCounts; i++)
         {
             float angle = transform.eulerAngles.y - halfAngle + rayAngleSize * i;
-            //Debug.DrawLine(transform.position, transform.position + DirectionFromAngle(angle, true) * radius, Color.red);
             ViewCastInfo viewCastInfo = ViewCast(angle);
-            
-            if(i > 0)
+
+            if (i > 0)
             {
                 bool edgeDstThresholdExceeded = Mathf.Abs(oldViewCast.Distance - viewCastInfo.Distance) > EdgeDstThreshold;
                 if (oldViewCast.Hit != viewCastInfo.Hit || (oldViewCast.Hit && viewCastInfo.Hit && edgeDstThresholdExceeded))

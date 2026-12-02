@@ -1,6 +1,4 @@
 using UnityEngine;
-using UnityEngine.TextCore.Text;
-
 public class TextUtils
 {
     public static TextMesh CreateWorldText(Transform parent, string text, Vector3 localposition, int fontSize, Color color, TextAnchor textAnchor, TextAlignment textAlignment, Font font)

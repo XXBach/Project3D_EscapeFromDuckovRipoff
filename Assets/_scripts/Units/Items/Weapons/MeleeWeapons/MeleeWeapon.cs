@@ -16,7 +16,7 @@ public class MeleeWeaponCurrentStats
 public class MeleeWeapon : Item, IRepairable, ILethality
 {
     [SerializeField] protected MeleeBaseStats _baseStats;
-    [SerializeField] protected Collider _weaponCollider;
+    [SerializeField] private Collider _weaponCollider;
     protected MeleeWeaponCurrentStats _effectiveStats = new MeleeWeaponCurrentStats();
     public MeleeWeaponCurrentStats EffectiveStats
     {
@@ -56,6 +56,6 @@ public class MeleeWeapon : Item, IRepairable, ILethality
     }
     public float GetAttackRange()
     {
-        return _weaponCollider.bounds.extents.x;
+        return _weaponCollider.bounds.extents.y;
     }
 }
