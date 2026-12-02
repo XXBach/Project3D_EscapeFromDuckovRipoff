@@ -1,4 +1,4 @@
-Shader "Custom/NewUnlitUniversalRenderPipelineShader"
+Shader "Custom/StencilMask"
 {
     Properties
     {
@@ -8,16 +8,19 @@ Shader "Custom/NewUnlitUniversalRenderPipelineShader"
 
     SubShader
     {
-        Tags { "RenderType" = "Opaque" "Queue" = "Geometry" }
-        ColorMask 0
-        ZWrite Off
-        Stencil{
-            Ref 1
-            Comp Always
-            Pass Replace
-        }
+        Tags { "RenderType"="Opaque" "RenderPipeline"="UniversalPipeline" "Queue"="Geometry-1" }
         Pass
         {
+            Name "StencilMask"
+            ColorMask 0
+            ZWrite Off
+            ZTest Always
+            Cull Off
+            Stencil { 
+                Ref 1 
+                Comp Always 
+                Pass Replace 
+            }
             HLSLPROGRAM
 
             #pragma vertex vert
@@ -28,35 +31,36 @@ Shader "Custom/NewUnlitUniversalRenderPipelineShader"
             struct Attributes
             {
                 float4 positionOS : POSITION;
-                float2 uv : TEXCOORD0;
+                //float2 uv : TEXCOORD0;
             };
 
             struct Varyings
             {
                 float4 positionHCS : SV_POSITION;
-                float2 uv : TEXCOORD0;
+                //float2 uv : TEXCOORD0;
             };
 
-            TEXTURE2D(_BaseMap);
-            SAMPLER(sampler_BaseMap);
+            //TEXTURE2D(_BaseMap);
+            //SAMPLER(sampler_BaseMap);
 
-            CBUFFER_START(UnityPerMaterial)
-                half4 _BaseColor;
-                float4 _BaseMap_ST;
-            CBUFFER_END
+            //CBUFFER_START(UnityPerMaterial)
+                //half4 _BaseColor;
+                //float4 _BaseMap_ST;
+            //CBUFFER_END
 
             Varyings vert(Attributes IN)
             {
                 Varyings OUT;
                 OUT.positionHCS = TransformObjectToHClip(IN.positionOS.xyz);
-                OUT.uv = TRANSFORM_TEX(IN.uv, _BaseMap);
+                //OUT.uv = TRANSFORM_TEX(IN.uv, _BaseMap);
                 return OUT;
             }
 
             half4 frag(Varyings IN) : SV_Target
             {
-                half4 color = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, IN.uv) * _BaseColor;
-                return color;
+                //half4 color = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, IN.uv) * _BaseColor;
+                //return color;
+                return 0;
             }
             ENDHLSL
         }

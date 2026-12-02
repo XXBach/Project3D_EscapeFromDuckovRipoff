@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
-public class PlayerGunBehavior : MonoBehaviour, ILethality, IAimSource, ISpeedModifierSource, IBulletQuantitySource
+public class PlayerGunBehavior : MonoBehaviour, IAimSource, ISpeedModifierSource, IBulletQuantitySource
 {
     [Header("Prefabs")]
     [SerializeField] private Ammo _usingBullet;

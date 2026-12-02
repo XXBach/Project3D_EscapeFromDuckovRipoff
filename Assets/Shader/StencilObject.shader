@@ -8,13 +8,17 @@ Shader "Custom/StencilObject"
 
     SubShader
     {
-        Tags { "RenderType" = "Opaque" "RenderPipeline" = "UniversalPipeline" }
+        Tags { "RenderType"="Opaque" "RenderPipeline"="UniversalPipeline" "Queue"="Geometry+1"}
         Stencil{
             Ref 1
             Comp equal
         }
         Pass
         {
+            Stencil { 
+                Ref 1 
+                Comp Equal 
+            }
             HLSLPROGRAM
 
             #pragma vertex vert

@@ -19,7 +19,7 @@ public class GunCurrentStats
     public float CurrentChanceToBleed { get; set; }
 }
 [System.Serializable]
-public class RangedWeapon : Item, IRepairable
+public class RangedWeapon : Item, IRepairable, ILethality
 {
     [SerializeField] protected FireArmsBaseStats _baseStats;
     protected GunCurrentStats _effectiveStats = new GunCurrentStats();
@@ -63,6 +63,10 @@ public class RangedWeapon : Item, IRepairable
     public virtual void Repair(float repairAmount)
     {
         _effectiveStats.CurrentDurability += repairAmount;
+    }
+    public float GetAttackRange()
+    {
+        return _effectiveStats.CurrentRange;
     }
 }
 

@@ -13,9 +13,10 @@ public class MeleeWeaponCurrentStats
     public float CurrentDurability { get; set; }
 }
 [System.Serializable]
-public class MeleeWeapon : Item, IRepairable
+public class MeleeWeapon : Item, IRepairable, ILethality
 {
     [SerializeField] protected MeleeBaseStats _baseStats;
+    [SerializeField] protected Collider _weaponCollider;
     protected MeleeWeaponCurrentStats _effectiveStats = new MeleeWeaponCurrentStats();
     public MeleeWeaponCurrentStats EffectiveStats
     {
@@ -52,5 +53,9 @@ public class MeleeWeapon : Item, IRepairable
     public virtual void Repair(float repairAmount)
     {
         _effectiveStats.CurrentDurability += repairAmount;
+    }
+    public float GetAttackRange()
+    {
+        return _weaponCollider.bounds.extents.x;
     }
 }
