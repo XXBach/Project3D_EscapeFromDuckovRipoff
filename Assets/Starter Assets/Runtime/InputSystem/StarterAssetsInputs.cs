@@ -16,8 +16,10 @@ namespace StarterAssets
 		public bool jump;
 		public bool sprint;
 		public bool dodge;
+		public bool interact;
+		public bool toggleInventory;
 
-		[Header("Movement Settings")]
+        [Header("Movement Settings")]
 		public bool analogMovement;
 
 		[Header("Mouse Cursor Settings")]
@@ -63,6 +65,14 @@ namespace StarterAssets
 		{
 			DodgeInput(value.isPressed);
 		}
+		public void OnInteract(InputValue value)
+        {
+            InteractInput(value.isPressed);
+        }
+        public void OnToggleInventory(InputValue value)
+        {
+            ToggleInventoryInput(value.isPressed);
+        }
 #endif
 
 
@@ -101,7 +111,15 @@ namespace StarterAssets
 		{
 			dodge = newDodgeState;
 		}
-		private void OnApplicationFocus(bool hasFocus)
+        public void InteractInput(bool newInteractState)
+        {
+            interact = newInteractState;
+        }
+        public void ToggleInventoryInput(bool newToggleInventoryState)
+        {
+            toggleInventory = newToggleInventoryState;
+        }
+        private void OnApplicationFocus(bool hasFocus)
 		{
 			SetCursorState(cursorLocked);
 		}

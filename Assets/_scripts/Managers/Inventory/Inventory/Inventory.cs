@@ -1,55 +1,123 @@
 using UnityEngine;
 
-abstract class Inventory 
+public class Inventory
 {
-    private int _width = 20;
-    private int _height = 20;
-    private int _cellSize = 1;
-    // Inventory không phải MonoBehaviour nên [SerializeField] ở đây không có tác dụng (đã bỏ).
-    // Khi cần font cho debug, hãy truyền từ class MonoBehaviour bên ngoài vào.
-    private Font _font;
-    public Grid<InventoryNode> _inventoryGrid;
-
-    public virtual void GridSetup()
+    [SerializeField] protected InventoryConfig _inventoryConfig;
+    private ItemInstance[] _items;
+    public InventoryConfig InventoryConfig => _inventoryConfig;
+    public Inventory(InventoryConfig inventoryConfig)
     {
-        _inventoryGrid = new Grid<InventoryNode>(_width, _height, _cellSize, _font, Vector3.zero, (Grid<InventoryNode> g, int x, int y) => CreateInventoryNode(g, x, y));
+        _inventoryConfig = inventoryConfig;
+        _items = new ItemInstance[_inventoryConfig.InventorySize];
     }
-    //AddItem chia ra co vi tri va khong co vi tri
-    public virtual void AddItem(Grid<InventoryNode> _grid, int XCoordinate, int YCoordinate, Item storedItem)
+    public Inventory()
     {
-        InventoryNode _wantsToStore = _grid.GetGridObject(XCoordinate, YCoordinate);
-        if (_wantsToStore == null)
-        {
-            Debug.Log("Position is out of the inventory grid");   // SỬA: ô nằm ngoài lưới trả về null -> trước đây gây NullReferenceException
-            return;
-        }
-        if(_wantsToStore.StoredItem == null)
-        {
-            _grid.SetGridObject(XCoordinate, YCoordinate, new InventoryNode(new Vector2Int(XCoordinate, YCoordinate), storedItem, _grid));
-            _grid.TriggerGridObjectChanged(XCoordinate, YCoordinate);
-        }
-        else
-        {
-            Debug.Log("Another Item is already in place");
-        }
+        _inventoryConfig = null;
+        _items = new ItemInstance[0];
     }
-    public virtual void AddItem(Grid<InventoryNode> _grid, Item storedItem)
+    public ItemInstance[] GetItems()
     {
-        foreach(InventoryNode node in _grid.GridArray)
+        return _items;
+    }
+    public void SetItems(ItemInstance[] items)
+    {
+        _items = items;
+    }
+    public void AddItem(ItemInstance item)
+    {
+        for (int i = 0; i < _items.Length; i++)
         {
-            if (node.StoredItem == null)
+            if (_items[i] != null)
             {
-                _grid.SetGridObject(node.ItemCoordinates.x, node.ItemCoordinates.y, new InventoryNode(new Vector2Int(node.ItemCoordinates.x, node.ItemCoordinates.y), storedItem, _grid));
-                _grid.TriggerGridObjectChanged(node.ItemCoordinates.x, node.ItemCoordinates.y);
-                return;   // SỬA: code cũ không dừng nên nhét cùng 1 item vào TẤT CẢ các ô trống
+                if ((_items[i].ItemInstanceData._currentStack < item.ItemInstanceData._itemIdentifier.MaxStackSize) && (item.ItemInstanceData._itemIdentifier == _items[i].ItemInstanceData._itemIdentifier))
+                {
+                    int remainingStack = item.ItemInstanceData._itemIdentifier.MaxStackSize - _items[i].ItemInstanceData._currentStack;
+                    if(item.ItemInstanceData._currentStack < remainingStack)
+                    {
+                        _items[i].ItemInstanceData._currentStack += remainingStack;
+                        item.ItemInstanceData._currentStack -= remainingStack;
+                        if(item.ItemInstanceData._currentStack <= 0)
+                        {
+                            return;
+                        }
+                        else
+                        {
+                            continue;
+                        }
+                    }
+                    else
+                    {
+                        continue;
+                    }
+                }
+                else continue;
+            }
+            else
+            {
+                _items[i] = item;
+                return;
             }
         }
-        Debug.Log("Inventory is full");
     }
-    public virtual InventoryNode CreateInventoryNode(Grid<InventoryNode> _grid, int XCoordinate, int YCoordinate)
+    public void AddItem(ItemInstance item, int index)
     {
-        // SỬA: dùng _grid được truyền vào. _inventoryGrid vẫn còn null vì lưới đang trong quá trình được tạo.
-        InventoryNode newNode = new InventoryNode(new Vector2Int(XCoordinate, YCoordinate), _grid);
-        return newNode;
+        if (index < 0 || index >= _items.Length)
+        {
+            Debug.LogError("Index out of bounds");
+            return;
+        }
+        else if(_items[index] != null)
+        {
+            Debug.LogError("Slot is already occupied");
+            return;
+        }
+
+        if ((_items[index].ItemInstanceData._currentStack < item.ItemInstanceData._itemIdentifier.MaxStackSize) && (item.ItemInstanceData._itemIdentifier == _items[index].ItemInstanceData._itemIdentifier))
+        {
+            int remainingStack = item.ItemInstanceData._itemIdentifier.MaxStackSize - _items[index].ItemInstanceData._currentStack;
+            if (item.ItemInstanceData._currentStack < remainingStack)
+            {
+                _items[index].ItemInstanceData._currentStack += remainingStack;
+                item.ItemInstanceData._currentStack -= remainingStack;
+                return;
+            }
+            return;
+        }
+        else _items[index] = item;
+    }
+    public ItemInstance GetItem(ItemInstance item)
+    {
+        for (int i = 0; i < _items.Length; i++)
+        {
+            if (_items[i] == item)
+            {
+                _items[i] = null;
+                return item;
+            }
+        }
+        return null;
+    }
+    public ItemInstance GetItem(int index)
+    {
+        if (index < 0 || index >= _items.Length)
+        {
+            Debug.LogError("Index out of bounds");
+            return null;
+        }
+        ItemInstance item = _items[index];
+        _items[index] = null;
+        return item;
+    }
+    public float GetCurrentWeight()
+    {
+        float totalWeight = 0;
+        foreach (ItemInstance item in _items)
+        {
+            if (item != null)
+            {
+                totalWeight += item.GetTotalWeight();
+            }
+        }
+        return totalWeight;
     }
 }

@@ -19,9 +19,15 @@ public class GunCurrentStats
     public float CurrentChanceToBleed { get; set; }
 }
 [System.Serializable]
-public class RangedWeapon : Item, IRepairable, ILethality
+public class RangedWeapon : IRepairable, ILethality
 {
     [SerializeField] protected FireArmsBaseStats _baseStats;
+    [SerializeField] protected Domain _ownerDomain;
+    public Domain OwnerDomain
+    {
+        get { return this._ownerDomain; }
+        set { this._ownerDomain = value; }
+    }
     protected GunCurrentStats _effectiveStats = new GunCurrentStats();
 
     public GunCurrentStats EffectiveStats

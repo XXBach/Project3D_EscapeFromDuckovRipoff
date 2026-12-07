@@ -1,6 +1,6 @@
 using UnityEngine;
 [System.Serializable]
-public class Ammo : Item
+public class Ammo
 {
     [SerializeField] protected AmmoBaseStats _baseStats;
     public AmmoBaseStats BaseStats

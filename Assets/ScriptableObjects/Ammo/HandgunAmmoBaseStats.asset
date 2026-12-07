@@ -12,9 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 99d9a617a107cb74a8b8b1a93d2d504d, type: 3}
   m_Name: HandgunAmmoBaseStats
   m_EditorClassIdentifier: Assembly-CSharp::AmmoBaseStats
-  _name: HandgunAmmo
+  _itemID: 595
+  _itemValue: 5
+  _maxStackSize: 240
+  _isStackable: 1
+  _itemName: 'Standard Bullet[S]'
+  _itemDescription: Standard bullet used for handguns
+  _itemWeight: 0.1
+  _itemCategory: 2
+  _itemIcon: {fileID: 21300000, guid: da40601c4669b5b49af377795aad4be0, type: 3}
+  _itemRarity: 0
   _damageCoefficient: 1
-  _moneyValue: 5
   _speed: 40
   _armorPenetrationLevel: 1
   _armorBreak: 0.72

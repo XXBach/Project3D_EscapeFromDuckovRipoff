@@ -107,3 +107,12 @@ public struct BulletAmmountChange : IEvent
     public readonly IBulletQuantitySource _source;
     public BulletAmmountChange(IBulletQuantitySource source) => _source = source;
 }
+public struct InventoryChanged : IEvent
+{
+    public readonly Inventory _inventory;
+    public readonly int _slotIndex;
+    public InventoryChanged(Inventory inventory, int slotIndex) {
+        _inventory = inventory;
+        _slotIndex = slotIndex;
+    }
+}

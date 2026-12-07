@@ -13,7 +13,7 @@ public class MeleeWeaponCurrentStats
     public float CurrentDurability { get; set; }
 }
 [System.Serializable]
-public class MeleeWeapon : Item, IRepairable, ILethality
+public class MeleeWeapon : IRepairable, ILethality
 {
     [SerializeField] protected MeleeBaseStats _baseStats;
     [SerializeField] private Collider _weaponCollider;

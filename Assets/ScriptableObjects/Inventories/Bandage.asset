@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 095ba308a07f8bc48aa29c285c4960f1, type: 3}
+  m_Name: Bandage
+  m_EditorClassIdentifier: Assembly-CSharp::ItemIdentifier
+  _itemID: 10
+  _itemValue: 37
+  _maxStackSize: 3
+  _isStackable: 1
+  _itemName: Bandage
+  _itemDescription: One is needed to stop bleeding
+  _itemWeight: 0.2
+  _itemCategory: 4
+  _itemIcon: {fileID: 21300000, guid: 4ca92ab293420ed43880e3ae721ff4e7, type: 3}
+  _itemRarity: 0

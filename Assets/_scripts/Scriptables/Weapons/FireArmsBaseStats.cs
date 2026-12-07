@@ -1,11 +1,9 @@
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "FireArmsBaseStats", menuName = "Scriptable Objects/FireArmsBaseStats")]
-public class FireArmsBaseStats : ScriptableObject
+public class FireArmsBaseStats : ItemIdentifier
 {
     [Header("Base Stats")]
-    [SerializeField] private string _name;
-    [SerializeField] private float _weight;
     [SerializeField] private float _baseDamage;
     [SerializeField] private float _overRangeMultiplier;
     [SerializeField] private float _fireRate;
@@ -33,8 +31,6 @@ public class FireArmsBaseStats : ScriptableObject
     [SerializeField] private float _maxSpread;
     [SerializeField] private float _recoilToDegreesCoefficient;
 
-    public string Name { get { return _name; } }
-    public float Weight { get { return _weight; } }
     public float BaseDamage { get { return _baseDamage; } }
     public float OverRangeMultiplier { get { return _overRangeMultiplier; } }
     public float FireRate { get { return _fireRate; } }
