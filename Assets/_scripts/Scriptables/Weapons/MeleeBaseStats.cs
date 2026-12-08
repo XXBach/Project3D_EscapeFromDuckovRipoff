@@ -12,6 +12,7 @@ public class MeleeBaseStats : ItemIdentifier
     [SerializeField] private float _critDamageMultiplier;
     [SerializeField] private float _chanceToBleed;
     [SerializeField] private float _maxDurability;
+    [SerializeField] private float _soundRange;
 
     public float BaseDamage { get { return _baseDamage; } }
     public float AttackSpeed { get { return _attackSpeed; } }
@@ -21,4 +22,5 @@ public class MeleeBaseStats : ItemIdentifier
     public float CritDamageMultiplier { get { return _critDamageMultiplier; } }
     public float ChanceToBleed { get { return _chanceToBleed; } }
     public float Durability { get { return _maxDurability; } }
+    public float SoundRange { get { return _soundRange; } }
 }

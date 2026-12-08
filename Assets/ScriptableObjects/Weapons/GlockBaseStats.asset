@@ -30,7 +30,7 @@ MonoBehaviour:
   _bulletSpeed: 68
   _range: 17
   _critDamageMultiplier: 1.2
-  _soundRange: 3
+  _soundRange: 25
   _adsTime: 0.3
   _movementSpeedCoefficient: 1
   _adsMovementCoefficient: 0.4

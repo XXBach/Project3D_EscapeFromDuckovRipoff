@@ -672,7 +672,7 @@ RectTransform:
   m_Father: {fileID: 1086738345336265008}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 10, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -736,7 +736,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &2233274219709209305
 Transform:
   m_ObjectHideFlags: 0
@@ -770,15 +770,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   _enemyDataManager: {fileID: 2474405195517858859}
   _enemyNavMeshAgent: {fileID: 245343688966573686}
-  _enemyWeaponBehaviour: {fileID: 0}
+  _enemyWeaponBehaviour: {fileID: 4673531295567623062}
   _eyes: {fileID: 6901515931135505712}
+  _aiConfig: {fileID: 11400000, guid: b67a05a6840ab9b49a6381d79af68699, type: 2}
   _ground:
     serializedVersion: 2
     m_Bits: 128
   _obstacle:
     serializedVersion: 2
     m_Bits: 256
-  _walkPointRange: 8
   _patrolWaitTime: 1
   _player: {fileID: 0}
   _closeSenseRadius: 2.5
@@ -818,6 +818,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InventoryOwner
   _config: {fileID: 11400000, guid: 2e2067f24031e62468507f74e539baca, type: 2}
   _isPlayerBackpack: 0
+  _isPlayerEquipment: 0
   _startingItems: []
   _saveId: 
   _itemDatabase: {fileID: 0}

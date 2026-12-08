@@ -116,3 +116,21 @@ public struct InventoryStateChanged : IEvent
     public readonly bool _isOpen;
     public InventoryStateChanged(bool isOpen) => _isOpen = isOpen;
 }
+public struct NoiseEmitted : IEvent
+{
+    public readonly Vector3 _position;
+    public readonly float _radius;
+    public readonly Domain _sourceDomain;
+
+    public NoiseEmitted(Vector3 position, float radius, Domain sourceDomain)
+    {
+        _position = position; _radius = radius; _sourceDomain = sourceDomain;
+    }
+
+    /// <summary>Phát tiếng động. radius &lt;= 0 = im lặng.</summary>
+    public static void Emit(Vector3 position, float radius, Domain domain = Domain.Player)
+    {
+        if (radius <= 0f) return;
+        Bus<NoiseEmitted>.Raise(new NoiseEmitted(position, radius, domain));
+    }
+}

@@ -21,5 +21,6 @@ public enum EnemyState
     Patrol = 1,
     Chase = 2,
     Attack = 3,
-    Dead = 4
+    Dead = 4,
+    Return = 5     // quay về điểm xuất phát
 }

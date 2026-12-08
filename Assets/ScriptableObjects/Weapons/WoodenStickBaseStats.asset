@@ -30,3 +30,4 @@ MonoBehaviour:
   _critDamageMultiplier: 1.4
   _chanceToBleed: 5
   _maxDurability: 100
+  _soundRange: 2

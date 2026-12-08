@@ -71,6 +71,7 @@ public class PlayerMeleeBehavior : MonoBehaviour
         if (!_hasWeapon || Time.time < _nearestAvailableHitTime) return;
         _nearestAvailableHitTime = Time.time + _cooldownTime;
         _lastHitTime = Time.time;
+        NoiseEmitted.Emit(transform.position, _usingMeleeWeapon.BaseStats.SoundRange, Domain.Player);
         if (_swingCoroutine != null)
         {
             StopCoroutine(_swingCoroutine);

@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36f04320bcfdee2448737345aa0033b6, type: 3}
+  m_Name: PlayerNoiseConfiguration
+  m_EditorClassIdentifier: Assembly-CSharp::NoiseConfiguration
+  _walkRadius: 4
+  _sprintRadius: 9
+  _dodgeRadius: 6
+  _reloadRadius: 5
+  _footstepInterval: 0.45
+  _minSpeedToEmit: 0.5

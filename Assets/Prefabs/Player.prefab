@@ -905,6 +905,7 @@ MonoBehaviour:
   _usingGun:
     _baseStats: {fileID: 11400000, guid: 8ab37c9408a37da41ab33e113f133a45, type: 2}
     _ownerDomain: 1
+  _useBackpackAmmo: 1
   _bulletSpawnPoint: {fileID: 4762989907829723746}
   _reloadSound: {fileID: 8300000, guid: 3de7713f7dd4a144fb85bdf1efdc1ead, type: 3}
   _shootingSound: {fileID: 8300000, guid: 0910b552636052c42a5d5fb6d168dc27, type: 3}
@@ -1178,6 +1179,10 @@ PrefabInstance:
       propertyPath: _groundMask.m_Bits
       value: 128
       objectReference: {fileID: 0}
+    - target: {fileID: 1925873226565265913, guid: 2553cec8fdb3eb643bbe9f2ec880c472, type: 3}
+      propertyPath: GroundLayers.m_Bits
+      value: 128
+      objectReference: {fileID: 0}
     - target: {fileID: 3265323244722040769, guid: 2553cec8fdb3eb643bbe9f2ec880c472, type: 3}
       propertyPath: m_Enabled
       value: 0
@@ -1229,6 +1234,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1925873226565265906, guid: 2553cec8fdb3eb643bbe9f2ec880c472, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7031541087388945358}
+    - targetCorrespondingSourceObject: {fileID: 1925873226565265906, guid: 2553cec8fdb3eb643bbe9f2ec880c472, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 415327272780316372}
     - targetCorrespondingSourceObject: {fileID: 1845061872443247481, guid: 2553cec8fdb3eb643bbe9f2ec880c472, type: 3}
       insertIndex: -1
       addedObject: {fileID: 540906247074218928}
@@ -1340,6 +1348,20 @@ MonoBehaviour:
   _primaryGun: {fileID: 5647155145297301648}
   _secondaryGun: {fileID: 4702122304318091629}
   _meleeWeapon: {fileID: 4555968662993101798}
+--- !u!114 &415327272780316372
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2692305233257291889}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73cc06cbfbe8440459521fb035779114, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  _config: {fileID: 11400000, guid: 6461c63f66007e840a32402b0465d89a, type: 2}
+  _domain: 1
 --- !u!1 &2773117695212290810 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1845061872443247481, guid: 2553cec8fdb3eb643bbe9f2ec880c472, type: 3}
@@ -1416,6 +1438,7 @@ MonoBehaviour:
   _usingGun:
     _baseStats: {fileID: 11400000, guid: 8ab37c9408a37da41ab33e113f133a45, type: 2}
     _ownerDomain: 1
+  _useBackpackAmmo: 1
   _bulletSpawnPoint: {fileID: 877524914487884285}
   _reloadSound: {fileID: 8300000, guid: 3de7713f7dd4a144fb85bdf1efdc1ead, type: 3}
   _shootingSound: {fileID: 8300000, guid: 99348524f0ef5b3469b6d1976f17370c, type: 3}

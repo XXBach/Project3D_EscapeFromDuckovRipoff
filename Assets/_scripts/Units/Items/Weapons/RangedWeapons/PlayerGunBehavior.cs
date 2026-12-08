@@ -51,6 +51,8 @@ public class PlayerGunBehavior : MonoBehaviour, IAimSource, ISpeedModifierSource
     private static readonly RaycastHit[] _aimHits = new RaycastHit[16];
 
     private bool UsesInfiniteAmmo => !_useBackpackAmmo || CheatFlags.InfiniteAmmo;
+    public bool HasWeapon => _hasWeapon;
+    public float CurrentRange => _hasWeapon ? _usingGun.EffectiveStats.CurrentRange : 0f;
 
     private void Awake()
     {
@@ -208,6 +210,7 @@ public class PlayerGunBehavior : MonoBehaviour, IAimSource, ISpeedModifierSource
         }
         Vector3 gunDirection = GetShotDirection(_bulletSpawnPoint.position);
         BulletManager.Instance.Spawn(_bulletSpawnPoint.position, gunDirection, _usingBullet.BaseStats.Speed, _usingGun.EffectiveStats.CurrentRange, CalculateShootingDamage(), _usingBullet.BaseStats, _ownerDomain, _usingGun.EffectiveStats.CurrentCritDamageMultiplier);
+        NoiseEmitted.Emit(_bulletSpawnPoint.position, _usingGun.BaseStats.SoundRange, _ownerDomain);
         if (!CheatFlags.InfiniteAmmo)
         {
             _currentAmmoAmount--;
