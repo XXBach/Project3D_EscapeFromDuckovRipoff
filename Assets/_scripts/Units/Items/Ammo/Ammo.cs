@@ -6,5 +6,6 @@ public class Ammo
     public AmmoBaseStats BaseStats
     {
         get { return _baseStats; }
+        set { _baseStats = value; }
     }
 }

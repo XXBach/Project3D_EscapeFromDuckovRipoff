@@ -1,7 +1,5 @@
-using System.Runtime.CompilerServices;
-using TMPro;
 using UnityEngine;
-using UnityEngine.Events;
+
 [System.Serializable]
 public class CharacterCurrentStats
 {
@@ -24,10 +22,14 @@ public class CharacterDataManager : MonoBehaviour, ISpeedSource
     private CharacterCurrentStats _charCurrentStats;
     private bool _isAiming;
     private float _weaponSpeedMultiplier = 1f;
+    private float _weightSpeedMultiplier = 1f;
     private ISpeedModifierSource[] _speedSources = System.Array.Empty<ISpeedModifierSource>();
     private bool _isInvincible;
+    private bool _isDead;
     public bool IsInvincible => _isInvincible;
+    public bool IsDead => _isDead;
     public CharacterBaseStats BaseStats => _charBaseStats;
+
     private void Awake()
     {
         _charCurrentStats = new CharacterCurrentStats();
@@ -35,12 +37,12 @@ public class CharacterDataManager : MonoBehaviour, ISpeedSource
         _charCurrentStats.CurrentHealth = _charBaseStats.MaxHealth;
         _charCurrentStats.CurrentSpeed = _charBaseStats.BaseSpeed;
         _charCurrentStats.MaxWeight = _charBaseStats.MaxWeight;
-        _charCurrentStats.CurrentWeight = 12.5f;
+        _charCurrentStats.CurrentWeight = 0f;     // trước đây gán cứng 12.5; giờ do InventoryOwner của balo đặt
         _charCurrentStats.CurrentEyeSightRadius = _charBaseStats.BaseEyeSightRadius;
         _charCurrentStats.CurrentHungryness = _charBaseStats.Hungryness;
         _charCurrentStats.CurrentThirstyness = _charBaseStats.Thirstyness;
         _charCurrentStats.CurrentEyeSightViewAngle = _charBaseStats.BaseEyeSightViewAngle;
-        if(_charDomain == Domain.Player)
+        if (_charDomain == Domain.Player)
         {
             Bus<Aim>.OnEvent += HandleAim;
             Bus<Dodge>.OnEvent += HandleDodge;
@@ -54,68 +56,63 @@ public class CharacterDataManager : MonoBehaviour, ISpeedSource
     {
         _speedSources = GetComponentsInChildren<ISpeedModifierSource>(true);
     }
+
     public void HealthChange(float changeAmount, bool isTakeDamage)
     {
-        
+        if (_isDead) return;      // đã chết thì không nhận thêm sát thương/hồi máu và không bắn CharacterDied lần nữa
+
         if (isTakeDamage)
         {
             if (IsInvincible) return;
-            if(_charCurrentStats.CurrentHealth <= 0)
-            {
-                if (_charDomain == Domain.Enemy)
-                {
-                    Destroy(this.gameObject);
-                    Bus<CharacterDied>.Raise(new CharacterDied(this));
-                }
-                else
-                {
-                    Bus<GameOver>.Raise();
-                    Bus<CharacterDied>.Raise(new CharacterDied(this));
-                }
-            }
-            else
-            {
-                _charCurrentStats.CurrentHealth -= changeAmount;
-                if (_charCurrentStats.CurrentHealth <= 0)
-                {
-                    if (_charDomain == Domain.Enemy)
-                    {
-                        Destroy(this.gameObject);
-                        Bus<CharacterDied>.Raise(new CharacterDied(this));
-                    }
-                    else
-                    {
-                        Bus<GameOver>.Raise();
-                        Bus<CharacterDied>.Raise(new CharacterDied(this));
-                    }
-                }
-            }
-            Debug.Log($"Health changed for character: {this.name}, new health: {_charCurrentStats.CurrentHealth}");
+            _charCurrentStats.CurrentHealth = Mathf.Max(0f, _charCurrentStats.CurrentHealth - changeAmount);
             Bus<HealthChanged>.Raise(new HealthChanged(this));
+            if (_charCurrentStats.CurrentHealth <= 0f) Die();
         }
         else
         {
-            _charCurrentStats.CurrentHealth += changeAmount;
+            _charCurrentStats.CurrentHealth = Mathf.Min(_charCurrentStats.MaxHealth, _charCurrentStats.CurrentHealth + changeAmount);
             Bus<HealthChanged>.Raise(new HealthChanged(this));
         }
     }
-    public void SpeedChange (float changeMultiplier, bool isSlowdown)
+
+    private void Die()
+    {
+        _isDead = true;
+        if (_charDomain == Domain.Player)
+        {
+            Bus<GameOver>.Raise();
+            Bus<CharacterDied>.Raise(new CharacterDied(this));
+        }
+        else
+        {
+            // Enemy: KHÔNG Destroy ở đây nữa để EnemyDeathHandler kịp rớt loot.
+            // Enemy nào chưa có EnemyDeathHandler thì vẫn bị hủy như cũ.
+            Bus<CharacterDied>.Raise(new CharacterDied(this));
+            if (GetComponent<EnemyDeathHandler>() == null) Destroy(gameObject);
+        }
+    }
+
+    public void SpeedChange(float changeMultiplier, bool isSlowdown)
     {
         if (isSlowdown) _charCurrentStats.CurrentSpeed = Mathf.Min(_charCurrentStats.CurrentSpeed, (_charCurrentStats.CurrentSpeed * changeMultiplier));
         else _charCurrentStats.CurrentSpeed = Mathf.Max(_charCurrentStats.CurrentSpeed, (_charCurrentStats.CurrentSpeed * changeMultiplier));
         _charCurrentStats.CurrentSpeed = Mathf.Clamp(_charCurrentStats.CurrentSpeed, 0f, 30f);
         Bus<SpeedChange>.Raise(new SpeedChange(this));
     }
-    public void WeightChange(float changeAmount, bool isHeavier)
+
+    /// <summary>
+    /// Đặt thẳng cân nặng (thay cho WeightChange cũ: nó gán cứng 12.5 và gọi SpeedChange(CurrentSpeed, true)
+    /// nên tốc độ bị nhân với chính nó). Quá MaxWeight thì giảm tốc độ qua hệ số riêng.
+    /// </summary>
+    public void SetCurrentWeight(float weight)
     {
-        if (!isHeavier) _charCurrentStats.CurrentWeight = Mathf.Min(_charCurrentStats.CurrentWeight, (_charCurrentStats.CurrentWeight - changeAmount));
-        else
-        {
-            _charCurrentStats.CurrentWeight = Mathf.Max(_charCurrentStats.CurrentWeight, (_charCurrentStats.CurrentWeight + changeAmount));
-            if (_charCurrentStats.CurrentWeight >= _charCurrentStats.MaxWeight) SpeedChange(_charCurrentStats.CurrentSpeed, true);
-        }
-        _charCurrentStats.CurrentWeight = Mathf.Clamp(_charCurrentStats.CurrentWeight, 12.5f, _charCurrentStats.MaxWeight);
+        _charCurrentStats.CurrentWeight = Mathf.Max(0f, weight);
+        float max = Mathf.Max(0.01f, _charCurrentStats.MaxWeight);
+        _weightSpeedMultiplier = _charCurrentStats.CurrentWeight <= max
+            ? 1f
+            : Mathf.Clamp(max / _charCurrentStats.CurrentWeight, 0.4f, 1f);
     }
+
     public void EyeSightRadiusChange(float changeAmount, bool isNearerSight)
     {
         if (isNearerSight) _charCurrentStats.CurrentEyeSightRadius = Mathf.Min(_charCurrentStats.CurrentEyeSightRadius, (_charCurrentStats.CurrentEyeSightRadius - changeAmount));
@@ -142,47 +139,18 @@ public class CharacterDataManager : MonoBehaviour, ISpeedSource
         _charCurrentStats.CurrentThirstyness = Mathf.Clamp(_charCurrentStats.CurrentThirstyness, 0f, 100f);
         if (_charCurrentStats.CurrentThirstyness <= 0f) Bus<CharacterHungryAndThirsty>.Raise(new CharacterHungryAndThirsty(this));
     }
-    
-    public float GetMaxHealth()
-    {
-        return _charCurrentStats.MaxHealth;
-    }
-    public float GetCurrentHealth()
-    {
-        return _charCurrentStats.CurrentHealth;
-    }
-    public float GetCurrentSpeed()
-    {
-        return _charCurrentStats.CurrentSpeed;
-    }
-    public float GetMaxWeight()
-    {
-        return _charCurrentStats.MaxWeight;
-    }
-    public float GetCurrentWeight()
-    {
-        return _charCurrentStats.CurrentWeight;
-    }
-    public float GetCurrentEyeSightRadius()
-    {
-        return _charCurrentStats.CurrentEyeSightRadius;
-    }
-    public float GetCurrentEyeSightViewAngle()
-    {
-        return _charCurrentStats.CurrentEyeSightViewAngle;
-    }
-    public float GetCurrentHungryness()
-    {
-        return _charCurrentStats.CurrentHungryness;
-    }
-    public float GetCurrentThirstyness()
-    {
-        return _charCurrentStats.CurrentThirstyness;
-    }
-    public Domain GetDomain()
-    {
-        return this._charDomain;
-    }
+
+    public float GetMaxHealth() => _charCurrentStats.MaxHealth;
+    public float GetCurrentHealth() => _charCurrentStats.CurrentHealth;
+    public float GetCurrentSpeed() => _charCurrentStats.CurrentSpeed;
+    public float GetMaxWeight() => _charCurrentStats.MaxWeight;
+    public float GetCurrentWeight() => _charCurrentStats.CurrentWeight;
+    public float GetCurrentEyeSightRadius() => _charCurrentStats.CurrentEyeSightRadius;
+    public float GetCurrentEyeSightViewAngle() => _charCurrentStats.CurrentEyeSightViewAngle;
+    public float GetCurrentHungryness() => _charCurrentStats.CurrentHungryness;
+    public float GetCurrentThirstyness() => _charCurrentStats.CurrentThirstyness;
+    public Domain GetDomain() => this._charDomain;
+
     public void HandleAim(Aim aimEvent)
     {
         _isAiming = aimEvent._isAiming;
@@ -192,10 +160,10 @@ public class CharacterDataManager : MonoBehaviour, ISpeedSource
         _weaponSpeedMultiplier = Mathf.Max(0f, multiplier);
     }
 
-    // Tốc độ thực tế = tốc độ gốc (đã tính cân nặng/debuff) × hệ số vũ khí
+    // Tốc độ thực tế = tốc độ gốc × hệ số vũ khí × hệ số quá tải cân nặng
     public float GetEffectiveSpeed()
     {
-        float multiplier = 1f;
+        float multiplier = _weightSpeedMultiplier;
         foreach (var source in _speedSources)
             multiplier *= source.SpeedMultiplier;
         return _charCurrentStats.CurrentSpeed * multiplier;

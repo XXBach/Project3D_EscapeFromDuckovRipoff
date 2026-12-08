@@ -58,4 +58,8 @@ public class MeleeWeapon : IRepairable, ILethality
     {
         return _weaponCollider.bounds.extents.y;
     }
+    public void SetBaseStats(MeleeBaseStats stats) 
+    { 
+        _baseStats = stats; 
+    }
 }

@@ -4,18 +4,10 @@ using UnityEngine.Events;
 public class Bus<T> where T : struct, IEvent
 {
     public static event UnityAction<T> OnEvent;
-    public static void Raise(T _event)
-    {
-        Debug.Log($"Event Raised: {typeof(T).Name}");
-        OnEvent?.Invoke(_event);
-    }
+    // Đã bỏ Debug.Log ở đây: các event như Aim/HealthChanged bắn mỗi frame sẽ làm Console ngập log và chậm game.
+    public static void Raise(T _event) => OnEvent?.Invoke(_event);
     public static void Raise() => OnEvent?.Invoke(default);
     public static void Reset() => OnEvent = null;
-//#if UNITY_EDITOR
-//    // Reset khi tắt Domain Reload
-//    [UnityEngine.RuntimeInitializeOnLoadMethod(
-//        UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
-//#endif
 }
 
 public struct CharacterDied : IEvent
@@ -28,15 +20,15 @@ public struct CharacterHungryAndThirsty : IEvent
     public readonly CharacterDataManager _character;
     public CharacterHungryAndThirsty(CharacterDataManager character) => _character = character;
 }
-public struct GameOver : IEvent
-{
-
-}
-public struct AttackTriggered : IEvent
-{
+public struct GameOver : IEvent { }
+public struct AttackTriggered : IEvent { }
+public struct ReloadStarted : IEvent { 
+    public readonly float _duration;
+    public ReloadStarted(float duration) => _duration = duration;
 }
 public struct Reload : IEvent
 {
+
 }
 public struct Aim : IEvent
 {
@@ -46,26 +38,17 @@ public struct Aim : IEvent
 public struct BulletHitEnemy : IEvent
 {
     public readonly CharacterDataManager _target;
-    public BulletHitEnemy(CharacterDataManager target)
-    {
-        _target = target;
-    }
+    public BulletHitEnemy(CharacterDataManager target) { _target = target; }
 }
 public struct BulletHitPlayer : IEvent
 {
     public readonly CharacterDataManager _target;
-    public BulletHitPlayer(CharacterDataManager target)
-    {
-        _target = target;
-    }
+    public BulletHitPlayer(CharacterDataManager target) { _target = target; }
 }
 public struct MeleeHit : IEvent
 {
     public readonly CharacterDataManager _target;
-    public MeleeHit(CharacterDataManager target)
-    {
-        _target = target;
-    }
+    public MeleeHit(CharacterDataManager target) { _target = target; }
 }
 public struct HealthChanged : IEvent
 {
@@ -93,13 +76,9 @@ public struct DamageDealt : IEvent
     public readonly float _amount;
     public readonly bool _isCrit;        // headshot (gun) hoặc crit roll (melee)
     public readonly bool _isHeadshot;    // chỉ gun
-
     public DamageDealt(CharacterDataManager target, float amount, bool isCrit, bool isHeadshot)
     {
-        _target = target;
-        _amount = amount;
-        _isCrit = isCrit;
-        _isHeadshot = isHeadshot;
+        _target = target; _amount = amount; _isCrit = isCrit; _isHeadshot = isHeadshot;
     }
 }
 public struct BulletAmmountChange : IEvent
@@ -107,12 +86,33 @@ public struct BulletAmmountChange : IEvent
     public readonly IBulletQuantitySource _source;
     public BulletAmmountChange(IBulletQuantitySource source) => _source = source;
 }
+
+// ---------------- Inventory ----------------
 public struct InventoryChanged : IEvent
 {
     public readonly Inventory _inventory;
     public readonly int _slotIndex;
-    public InventoryChanged(Inventory inventory, int slotIndex) {
-        _inventory = inventory;
-        _slotIndex = slotIndex;
+    public InventoryChanged(Inventory inventory, int slotIndex) { _inventory = inventory; _slotIndex = slotIndex; }
+}
+/// <summary>Yêu cầu bật/tắt balo (phím Tab).</summary>
+public struct ToggleInventoryRequest : IEvent { }
+/// <summary>Yêu cầu đóng mọi panel inventory.</summary>
+public struct CloseInventoryRequest : IEvent { }
+/// <summary>Yêu cầu mở inventory bên ngoài (stash / xác enemy) ở panel phải.</summary>
+public struct OpenExternalInventoryRequest : IEvent
+{
+    public readonly Inventory _inventory;
+    public readonly string _title;
+    public readonly Transform _source;      // vật chứa, dùng để kiểm tra khoảng cách tự đóng
+    public readonly float _maxDistance;
+    public OpenExternalInventoryRequest(Inventory inventory, string title, Transform source, float maxDistance)
+    {
+        _inventory = inventory; _title = title; _source = source; _maxDistance = maxDistance;
     }
+}
+/// <summary>Trạng thái đóng/mở inventory (true = đang mở). Dùng để khóa chiến đấu, đổi con trỏ.</summary>
+public struct InventoryStateChanged : IEvent
+{
+    public readonly bool _isOpen;
+    public InventoryStateChanged(bool isOpen) => _isOpen = isOpen;
 }

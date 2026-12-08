@@ -104,7 +104,7 @@ public class BulletManager : MonoBehaviour
         //_bulletAudioSource.PlayOneShot(_bulletFlyingSound);
         visual.SetPositionAndRotation(pos, Quaternion.LookRotation(dir));
         if (visual.TryGetComponent(out TrailRenderer trail)) trail.Clear();   // xóa vệt cũ
-        Debug.Log($"Spawned bullet at {pos} with direction {dir}, speed {speed}, range {range}, damage {gunDamage * ammo.DamageCoefficient}, owner {owner}, crit multiplier {critMultiplier}");
+        //Debug.Log($"Spawned bullet at {pos} with direction {dir}, speed {speed}, range {range}, damage {gunDamage * ammo.DamageCoefficient}, owner {owner}, crit multiplier {critMultiplier}");
         _currentBullets.Add(new AmmoVisualData
         {
             CurrentPosition = pos,

@@ -1,45 +1,46 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.Events;
 using UnityEngine.UI;
+
+/// <summary>Thanh tiến độ reload. Nghe ReloadStarted (thời gian reload thật của súng); duration &lt;= 0 = hủy.</summary>
 public class ReloadBar : MonoBehaviour
 {
     [SerializeField] private Slider _reloadBar;
+    [SerializeField] private CanvasGroup _reloadBarCanvasGroup;
+    private Coroutine _routine;
 
     private void Awake()
     {
-        _reloadBar ??= GetComponent<Slider>();
+        if (_reloadBar == null) _reloadBar = GetComponent<Slider>();
         HideReloadBar();
-        Bus<Reload>.OnEvent += OnReload;
+        Bus<ReloadStarted>.OnEvent += OnReloadStarted;
     }
-    public void UpdateReloadBar(float progress)
+    private void OnDestroy() => Bus<ReloadStarted>.OnEvent -= OnReloadStarted;
+
+    public void UpdateReloadBar(float progress) => _reloadBar.value = progress;
+    public void ShowReloadBar() => _reloadBarCanvasGroup.alpha = 1f;
+    public void HideReloadBar() => _reloadBarCanvasGroup.alpha = 0f;
+
+    private void OnReloadStarted(ReloadStarted e)
     {
-        _reloadBar.value = progress;
-    }
-    public void ShowReloadBar()
-    {
-        _reloadBar.gameObject.SetActive(true);
-    }
-    public void HideReloadBar()
-    {
-        _reloadBar.gameObject.SetActive(false);
-    }
-    public void OnReload(Reload reload)
-    {
+        if (_routine != null) { StopCoroutine(_routine); _routine = null; }
+        if (e._duration <= 0f) { HideReloadBar(); return; }
+
         ShowReloadBar();
-        StartCoroutine(ReloadCoroutine(2f)); // Assuming a reload duration of 2 seconds
+        _routine = StartCoroutine(ReloadCoroutine(e._duration));
     }
-    public IEnumerator ReloadCoroutine(float reloadDuration)
+
+    private IEnumerator ReloadCoroutine(float reloadDuration)
     {
         float elapsedTime = 0f;
-        ShowReloadBar();
+        UpdateReloadBar(0f);
         while (elapsedTime < reloadDuration)
         {
             elapsedTime += Time.deltaTime;
-            float progress = Mathf.Clamp01(elapsedTime / reloadDuration);
-            UpdateReloadBar(progress);
+            UpdateReloadBar(Mathf.Clamp01(elapsedTime / reloadDuration));
             yield return null;
         }
+        _routine = null;
         HideReloadBar();
     }
 }

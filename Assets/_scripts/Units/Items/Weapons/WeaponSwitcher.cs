@@ -36,7 +36,11 @@ public class WeaponSwitcher : MonoBehaviour
     {
         SetCurrentWeaponSwitcherState();
         if (_currentWeaponSwitcherState == _previousWeaponSwitcherState) return;
-        if(_input.weaponSwitch > 0)
+        if (InventoryPanelManager.IsInventoryOpen) { 
+            _input.weaponSwitch = 0; 
+            return; 
+        }
+        if (_input.weaponSwitch > 0)
         {
             switch (_currentWeaponSwitcherState)
             {

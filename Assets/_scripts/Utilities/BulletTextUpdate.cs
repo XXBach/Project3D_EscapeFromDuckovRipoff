@@ -18,7 +18,6 @@ public class BulletTextUpdate : MonoBehaviour
 
     private void OnValidate()
     {
-        // Cảnh báo ngay trong Editor nếu kéo nhầm script không implement interface
         if (_bulletSourceBehaviour != null && !(_bulletSourceBehaviour is IBulletQuantitySource))
         {
             Debug.LogWarning($"{_bulletSourceBehaviour.name} không implement IBulletQuantitySource", this);
@@ -30,32 +29,38 @@ public class BulletTextUpdate : MonoBehaviour
     {
         Bus<BulletAmmountChange>.OnEvent += HandleAmmoChange;
         Bus<WeaponSwitch>.OnEvent += HandleWeaponSwitch;
+        Bus<InventoryChanged>.OnEvent += HandleInventoryChanged;     // đạn dự trữ trong balo đổi
     }
 
     private void OnDisable()
     {
         Bus<BulletAmmountChange>.OnEvent -= HandleAmmoChange;
         Bus<WeaponSwitch>.OnEvent -= HandleWeaponSwitch;
+        Bus<InventoryChanged>.OnEvent -= HandleInventoryChanged;
     }
 
     private void HandleAmmoChange(BulletAmmountChange args)
     {
-        // Chỉ cập nhật khi đúng súng đang hiển thị (súng ẩn không raise, nhưng kiểm tra cho chắc)
         if (args._source != _bulletQuantitySource) return;
         Refresh();
     }
 
     private void HandleWeaponSwitch(WeaponSwitch args)
     {
-        // Đổi sang melee thì _switchToWeapon = null
-        _bulletQuantitySource = args._switchToWeapon;
+        _bulletQuantitySource = args._switchToWeapon;   // đổi sang melee thì null
         Refresh();
+    }
+
+    private void HandleInventoryChanged(InventoryChanged args)
+    {
+        if (_bulletQuantitySource != null) Refresh();
     }
 
     private void Refresh()
     {
-        _bulletText.text = _bulletQuantitySource != null
-            ? _bulletQuantitySource.GetCurrentBulletAmount().ToString()
-            : string.Empty;
+        if (_bulletQuantitySource == null) { _bulletText.text = string.Empty; return; }
+        int magazine = _bulletQuantitySource.GetCurrentBulletAmount();
+        int reserve = _bulletQuantitySource.GetReserveBulletAmount();
+        _bulletText.text = reserve < 0 ? $"{magazine} / INF" : $"{magazine} / {reserve}";
     }
 }

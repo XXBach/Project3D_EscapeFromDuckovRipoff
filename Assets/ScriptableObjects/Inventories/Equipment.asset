@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35b2a4122815a4b4ab1f30080f4baa78, type: 3}
+  m_Name: Equipment
+  m_EditorClassIdentifier: Assembly-CSharp::InventoryConfig
+  _inventoryName: Equipment
+  _inventorySize: 3
+  _numberOfColumns: 3
+  _isWeightBased: 0
+  _maxWeight: 0
+  _slotFilters: 010000000100000001000000
+  _slotTypes: 010000000100000002000000
+  _slotLabels:
+  - Main Gun
+  - Secondary Gun
+  - Melee Weapon

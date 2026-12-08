@@ -74,5 +74,9 @@ public class RangedWeapon : IRepairable, ILethality
     {
         return _effectiveStats.CurrentRange;
     }
+    public void SetBaseStats(FireArmsBaseStats stats) 
+    { 
+        _baseStats = stats; 
+    }
 }
 

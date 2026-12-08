@@ -1,7 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
-using DG.Tweening;
-using Unity.VisualScripting;
+
 public class CrosshairController : MonoBehaviour
 {
     [Header("Components")]
@@ -17,31 +16,32 @@ public class CrosshairController : MonoBehaviour
     [SerializeField] private Color _targetColor;
     [SerializeField] private Vector3 _targetRotation;
 
-    [Header("Original Settings")]
     private Vector3 _originalScale;
     private Color _originalColor;
     private Vector3 _originalRotation;
 
-    [Header("AimSource")]
     private IAimSource _aimSource;
+    private bool _hiddenByWeapon;
+    private bool _hiddenByInventory;
 
     private void Awake()
     {
-        _crosshairRectTransform ??= GetComponent<RectTransform>();
-        _crosshairImage ??= GetComponent<Image>();
+        // Không dùng ??= với UnityEngine.Object: trong Editor field chưa gán là "fake null" nên ??= không chạy
+        if (_crosshairRectTransform == null) _crosshairRectTransform = GetComponent<RectTransform>();
+        if (_crosshairImage == null) _crosshairImage = GetComponent<Image>();
+        if (_crosshairCanvasGroup == null) _crosshairCanvasGroup = GetComponent<CanvasGroup>();
         _aimSource = _aimSourceBehaviour as IAimSource;
         if (_aimSource == null)
         {
             Debug.LogError("CrosshairController: chưa gán IAimSource hợp lệ");
         }
     }
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Start()
     {
         _originalScale = _crosshairRectTransform.localScale;
         _originalColor = _crosshairImage.color;
         _originalRotation = _crosshairRectTransform.eulerAngles;
-        _targetColor.a = 1f; // Set the alpha value to 1 for full opacity
+        _targetColor.a = 1f;
     }
     private void LateUpdate()
     {
@@ -57,28 +57,35 @@ public class CrosshairController : MonoBehaviour
     {
         if (args._switchToWeapon != null)
         {
-            ShowCrosshair();
+            _hiddenByWeapon = false;
             _aimSource = args._switchToWeapon;
         }
         else
         {
-            HideCrosshair();
+            _hiddenByWeapon = true;
         }
+        ApplyVisibility();
     }
-    public void ShowCrosshair()
+    private void HandleInventoryState(InventoryStateChanged args)
     {
-        _crosshairCanvasGroup.alpha = 1;
+        _hiddenByInventory = args._isOpen;
+        ApplyVisibility();
     }
-    public void HideCrosshair()
+    // Hai nguồn ẩn độc lập (đổi sang cận chiến, mở inventory) nên đóng inventory không làm hiện crosshair khi đang cầm gậy
+    private void ApplyVisibility()
     {
-        _crosshairCanvasGroup.alpha = 0;
+        _crosshairCanvasGroup.alpha = (_hiddenByWeapon || _hiddenByInventory) ? 0f : 1f;
     }
+    public void ShowCrosshair() { _hiddenByWeapon = false; ApplyVisibility(); }
+    public void HideCrosshair() { _hiddenByWeapon = true; ApplyVisibility(); }
     private void OnEnable()
     {
         Bus<WeaponSwitch>.OnEvent += HandleWeaponSwitch;
+        Bus<InventoryStateChanged>.OnEvent += HandleInventoryState;
     }
     private void OnDisable()
     {
         Bus<WeaponSwitch>.OnEvent -= HandleWeaponSwitch;
+        Bus<InventoryStateChanged>.OnEvent -= HandleInventoryState;
     }
 }

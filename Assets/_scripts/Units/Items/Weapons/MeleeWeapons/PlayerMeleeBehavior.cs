@@ -11,25 +11,28 @@ public class PlayerMeleeBehavior : MonoBehaviour
     [Header("Audio")]
     [SerializeField] private AudioClip _swingSound;
     [SerializeField] private AudioSource _weaponAudioSource;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    
+
     [Header("Configuration")]
     [SerializeField] private float _maxSwingY;
     [SerializeField] private float _minSwingY;
     [SerializeField] private float _swingSpeed;
 
-    
     private float _cooldownTime;
     private float _lastHitTime;
     private float _nearestAvailableHitTime;
     private Quaternion _originalRotation;
     private Coroutine _swingCoroutine;
+    private bool _hasWeapon;
 
     public void Awake()
     {
-        _usingMeleeWeapon.WeaponBasicSetup();
-        _cooldownTime = CalculateCooldownTime(_usingMeleeWeapon.EffectiveStats.CurrentAttackSpeed);
-        _weaponAudioSource ??= GetComponent<AudioSource>();
+        _hasWeapon = _usingMeleeWeapon.BaseStats != null;
+        if (_hasWeapon)
+        {
+            _usingMeleeWeapon.WeaponBasicSetup();
+            _cooldownTime = CalculateCooldownTime(_usingMeleeWeapon.EffectiveStats.CurrentAttackSpeed);
+        }
+        if (_weaponAudioSource == null) _weaponAudioSource = GetComponent<AudioSource>();
         _lastHitTime = 0f;
         _nearestAvailableHitTime = 0f;
         _originalRotation = _pivotTransform.localRotation;
@@ -44,47 +47,57 @@ public class PlayerMeleeBehavior : MonoBehaviour
         Bus<AttackTriggered>.OnEvent -= HandleAttack;
         Bus<MeleeHit>.OnEvent -= HandleDamageDeal;
     }
-    void Start()
+
+    /// <summary>Đổi vũ khí cận chiến từ ô trang bị. null = tay không (không đánh được).</summary>
+    public void SetWeapon(MeleeBaseStats stats)
     {
-        
+        if (_swingCoroutine != null)
+        {
+            StopCoroutine(_swingCoroutine);
+            _swingCoroutine = null;
+            if (_damageDealer != null) _damageDealer.EndSwing();
+        }
+        _usingMeleeWeapon.SetBaseStats(stats);
+        _hasWeapon = stats != null;
+        if (_hasWeapon)
+        {
+            _usingMeleeWeapon.WeaponBasicSetup();
+            CalculateCooldownTime(_usingMeleeWeapon.EffectiveStats.CurrentAttackSpeed);
+        }
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
     public void HandleAttack(AttackTriggered attackEvent)
     {
-        if (Time.time < _nearestAvailableHitTime)
-        {
-            return;
-        }
+        if (!_hasWeapon || Time.time < _nearestAvailableHitTime) return;
         _nearestAvailableHitTime = Time.time + _cooldownTime;
         _lastHitTime = Time.time;
-        if (_swingCoroutine != null) StopCoroutine(nameof(AttackCoroutine));
-        _swingCoroutine = StartCoroutine(nameof(AttackCoroutine));
-        _pivotTransform.rotation = _originalRotation;
+        if (_swingCoroutine != null)
+        {
+            StopCoroutine(_swingCoroutine);
+            _damageDealer.EndSwing();
+        }
+        _pivotTransform.localRotation = _originalRotation;
+        _swingCoroutine = StartCoroutine(AttackCoroutine());
     }
     public IEnumerator AttackCoroutine()
     {
-        _weaponAudioSource.PlayOneShot(_swingSound);
+        if (_weaponAudioSource != null && _swingSound != null) _weaponAudioSource.PlayOneShot(_swingSound);
         _damageDealer.BeginSwing();
         float swingingAngle = _minSwingY;
         _pivotTransform.localRotation = Quaternion.Euler(new Vector3(0, swingingAngle, 0));
-        while(!(Mathf.Approximately(swingingAngle, _maxSwingY)))
+        while (!(Mathf.Approximately(swingingAngle, _maxSwingY)))
         {
             swingingAngle = Mathf.MoveTowards(swingingAngle, _maxSwingY, _swingSpeed * Time.deltaTime);
             _pivotTransform.localRotation = Quaternion.Euler(0f, swingingAngle, 0f);
             yield return null;
         }
         _damageDealer.EndSwing();
-        _pivotTransform.localRotation = _originalRotation;   // trả về vị trí ban đầu khi vung xong
+        _pivotTransform.localRotation = _originalRotation;
         _swingCoroutine = null;
     }
     public float CalculateCooldownTime(float attackSpeed, float modifier = 0)
     {
-        _cooldownTime = 1f / (attackSpeed + modifier);
+        _cooldownTime = 1f / Mathf.Max(0.01f, attackSpeed + modifier);
         return _cooldownTime;
     }
     public float CalculateHitDamage(float modifier = 0)
@@ -93,7 +106,7 @@ public class PlayerMeleeBehavior : MonoBehaviour
     }
     public void HandleDamageDeal(MeleeHit hitArgs)
     {
-        if (hitArgs._target == null) return;
+        if (!_hasWeapon || hitArgs._target == null) return;
 
         var s = _usingMeleeWeapon.EffectiveStats;
         bool isCrit = CheatFlags.AlwaysMeleeCrit || Random.value * 100f < s.CurrentCritChance;

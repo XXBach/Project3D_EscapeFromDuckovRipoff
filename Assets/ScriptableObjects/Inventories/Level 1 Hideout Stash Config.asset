@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: Level 1 Hideout Stash Config
   m_EditorClassIdentifier: Assembly-CSharp::InventoryConfig
   _inventoryName: Level 1 Hideout Stash
-  _inventorySize: 100
+  _inventorySize: 40
   _numberOfColumns: 5
   _isWeightBased: 0
   _maxWeight: 0
+  _slotFilters: 

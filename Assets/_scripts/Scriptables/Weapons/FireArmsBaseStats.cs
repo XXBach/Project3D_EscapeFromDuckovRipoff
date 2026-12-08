@@ -1,5 +1,6 @@
+using NUnit.Framework;
 using UnityEngine;
-
+using System.Collections.Generic;
 [CreateAssetMenu(fileName = "FireArmsBaseStats", menuName = "Scriptable Objects/FireArmsBaseStats")]
 public class FireArmsBaseStats : ItemIdentifier
 {
@@ -23,6 +24,7 @@ public class FireArmsBaseStats : ItemIdentifier
     [SerializeField] private float _horizontalRecoil;
     [SerializeField] private float _durability;
     [SerializeField] private float _chanceToBleed;
+    [SerializeField] private List<AmmoBaseStats> _compatibleAmmo = new List<AmmoBaseStats>();
 
     [Header("Configurations")]
     [SerializeField] private float _recoilADSCoefficient;
@@ -55,5 +57,6 @@ public class FireArmsBaseStats : ItemIdentifier
     public float RecoilRecoveryDelay { get { return _recoilRecoveryDelay; } }
     public float MaxSpread { get { return _maxSpread; } }
     public float RecoilToDegreesCoefficient { get { return _recoilToDegreesCoefficient; } }
+    public List<AmmoBaseStats> CompatibleAmmo { get { return _compatibleAmmo; } }
 
 }

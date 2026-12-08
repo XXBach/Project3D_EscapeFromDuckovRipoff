@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 618324d6965bb6f4596bba87bab42770, type: 3}
+  m_Name: LootTable
+  m_EditorClassIdentifier: Assembly-CSharp::LootTable
+  _minRolls: 1
+  _maxRolls: 5
+  _allowDuplicateEntries: 0
+  _entries:
+  - _item: {fileID: 11400000, guid: 8ab37c9408a37da41ab33e113f133a45, type: 2}
+    _weight: 20
+    _minAmount: 1
+    _maxAmount: 1
+  - _item: {fileID: 11400000, guid: 50c37853449bb284ab479b572987008d, type: 2}
+    _weight: 10
+    _minAmount: 1
+    _maxAmount: 30
+  - _item: {fileID: 11400000, guid: 1360630ee6f83ef4886f6232aa256eab, type: 2}
+    _weight: 5
+    _minAmount: 0
+    _maxAmount: 3
+  - _item: {fileID: 11400000, guid: ab097c5b60035564aba5757afe9d4f7d, type: 2}
+    _weight: 1
+    _minAmount: 0
+    _maxAmount: 3

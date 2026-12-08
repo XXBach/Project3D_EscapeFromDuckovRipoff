@@ -1,54 +1,86 @@
 using UnityEngine;
 
+/// <summary>Nơi duy nhất chứa luật kéo thả / chuyển item giữa hai ô.</summary>
 public static class InventoryTransferService
-{ 
-    public static void TransferItem(Inventory sourceInventory, int sourceSlotIndex, Inventory targetInventory, int targetSlotIndex)
+{
+    /// <param name="amount">Số lượng muốn chuyển (mặc định: cả stack). Nhỏ hơn stack = chia stack.</param>
+    public static bool TransferItem(Inventory source, int sourceIndex, Inventory target, int targetIndex, int amount = int.MaxValue)
     {
-        ItemInstance sourceItem = sourceInventory.GetItems()[sourceSlotIndex];
-        ItemInstance targetItem = targetInventory.GetItems()[targetSlotIndex];
-        if (sourceItem == null)
+        if (source == null || target == null) return false;
+        if (!source.IsValidIndex(sourceIndex) || !target.IsValidIndex(targetIndex)) return false;
+        if (source == target && sourceIndex == targetIndex) return false;          // nguồn trùng đích
+
+        ItemInstance s = source.GetItemAt(sourceIndex);
+        if (s == null || s.Definition == null) return false;                       // ô nguồn rỗng
+        ItemInstance d = target.GetItemAt(targetIndex);
+
+        bool cross = source != target;
+        int move = Mathf.Clamp(amount, 1, s.Stack);
+
+        // --- Ô đích trống: chuyển sang
+        if (d == null)
         {
-            Debug.LogWarning("Source slot is empty. Cannot transfer item.");
-            return;
-        }
-        if(sourceInventory == targetInventory && sourceSlotIndex == targetSlotIndex)
-        {
-            Debug.LogWarning("Source and target slots are the same. Cannot transfer item.");
-            return;
-        }
-        if(targetInventory.InventoryConfig.IsWeightBased && targetInventory.InventoryConfig.MaxWeight < targetInventory.GetCurrentWeight() + sourceItem.ItemInstanceData._itemIdentifier.ItemWeight)
-        {
-            Debug.LogWarning("Target inventory cannot hold the item due to weight limit.");
-            return;
-        }
-        if (targetItem == null)
-        {
-            targetInventory.AddItem(sourceItem, targetSlotIndex);
-            sourceInventory.GetItems()[sourceSlotIndex] = null;
-            Bus<InventoryChanged>.Raise(new InventoryChanged(sourceInventory, sourceSlotIndex));
-            Bus<InventoryChanged>.Raise(new InventoryChanged(targetInventory, targetSlotIndex));
-        }
-        else if (sourceItem.ItemInstanceData._itemIdentifier == targetItem.ItemInstanceData._itemIdentifier)
-        {
-            int baseSourceStack = sourceItem.ItemInstanceData._currentStack;
-            int baseTargetStack = targetItem.ItemInstanceData._currentStack;
-            targetInventory.AddItem(sourceItem, targetSlotIndex);
-            if (baseSourceStack != sourceItem.ItemInstanceData._currentStack)
+            if (!target.CanPlace(targetIndex, s)) return false;
+            if (cross) move = Mathf.Min(move, target.GetAddableAmount(s.Definition));
+            if (move <= 0) return false;
+
+            if (move >= s.Stack)
             {
-                Bus<InventoryChanged>.Raise(new InventoryChanged(sourceInventory, sourceSlotIndex));
+                source.SetSlot(sourceIndex, null);
+                target.SetSlot(targetIndex, s);
             }
-            if(baseTargetStack != targetItem.ItemInstanceData._currentStack)
+            else
             {
-                Bus<InventoryChanged>.Raise(new InventoryChanged(targetInventory, targetSlotIndex));
+                target.SetSlot(targetIndex, s.Split(move));
+                source.NotifyChanged(sourceIndex);
             }
+            return true;
         }
-        else
+
+        // --- Cùng loại và stack được: gộp tới MaxStack, phần dư ở lại nguồn
+        if (d.CanStackWith(s))
         {
-            ItemInstance tempItemInstance = targetItem;
-            targetInventory.GetItems()[targetSlotIndex] = sourceItem;
-            sourceInventory.GetItems()[sourceSlotIndex] = tempItemInstance;
-            Bus<InventoryChanged>.Raise(new InventoryChanged(sourceInventory, sourceSlotIndex));
-            Bus<InventoryChanged>.Raise(new InventoryChanged(targetInventory, targetSlotIndex));
+            int room = d.FreeSpace;
+            if (cross) room = Mathf.Min(room, target.GetAddableAmount(s.Definition));
+            int moved = Mathf.Min(move, room);
+            if (moved <= 0) return false;
+
+            d.SetStack(d.Stack + moved);
+            s.SetStack(s.Stack - moved);
+            if (s.Stack <= 0) source.SetSlot(sourceIndex, null);
+            else source.NotifyChanged(sourceIndex);
+            target.NotifyChanged(targetIndex);
+            return true;
         }
+
+        // --- Khác loại: hoán đổi (chỉ hoán đổi khi kéo cả stack)
+        if (move < s.Stack) return false;
+        if (!target.CanPlace(targetIndex, s) || !source.CanPlace(sourceIndex, d)) return false;
+        if (cross)
+        {
+            float sw = s.GetTotalWeight();
+            float dw = d.GetTotalWeight();
+            if (target.WouldExceedWeight(sw - dw)) return false;
+            if (source.WouldExceedWeight(dw - sw)) return false;
+        }
+        source.SetSlot(sourceIndex, d);
+        target.SetSlot(targetIndex, s);
+        return true;
+    }
+
+    /// <summary>Chuyển nhanh (chuột phải): nhét vào ô phù hợp đầu tiên của inventory kia.</summary>
+    public static bool QuickTransfer(Inventory source, int sourceIndex, Inventory target)
+    {
+        if (source == null || target == null || source == target) return false;
+        ItemInstance s = source.GetItemAt(sourceIndex);
+        if (s == null || s.Definition == null) return false;
+
+        int before = s.Stack;
+        int leftover = target.AddItem(s);           // AddItem trừ phần đã nhét khỏi s.Stack
+        if (leftover == before) return false;       // không nhét được gì
+
+        if (leftover <= 0) source.SetSlot(sourceIndex, null);
+        else source.NotifyChanged(sourceIndex);
+        return true;
     }
 }

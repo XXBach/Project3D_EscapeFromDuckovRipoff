@@ -95,7 +95,9 @@ namespace StarterAssets
         private Vector3 _dodgeDirection;
         private float _nextDodgeAvailableTime;
         public bool IsInvincible;
-        
+        [Header("Inventory")]
+        private bool _inventoryOpen;
+
 
         // cinemachine
         private float _cinemachineTargetYaw;
@@ -290,7 +292,7 @@ namespace StarterAssets
             if (_animationBlend < 0.01f) _animationBlend = 0f;
 
             // Xoay theo con trỏ chuột
-            if (TryGetAimDirection(out Vector3 aimDir))
+            if (MCState != PlayerState.Looting && TryGetAimDirection(out Vector3 aimDir))
             {
                 _targetRotation = Mathf.Atan2(aimDir.x, aimDir.z) * Mathf.Rad2Deg;
 
@@ -385,17 +387,17 @@ namespace StarterAssets
         private void AimAndAttack()
         {
             var actions = _playerInput.actions;
-
-            if (actions["Aim"].IsPressed())
+            bool _aimAllow = MCState != PlayerState.Looting && MCState != PlayerState.Dead;
+            if (_aimAllow && actions["Aim"].IsPressed())
                 Bus<Aim>.Raise(new Aim(true));
            
             if(actions["Aim"].WasReleasedThisFrame())
                 Bus<Aim>.Raise(new Aim(false));
 
-            if (actions["Attack"].IsPressed() && MCState == PlayerState.Normal)
+            if (actions["Attack"].IsPressed() && MCState == PlayerState.Normal && _aimAllow)
                 Bus<AttackTriggered>.Raise(new AttackTriggered());
             
-            if (actions["Reload"].WasPressedThisFrame() && MCState == PlayerState.Normal)
+            if (actions["Reload"].WasPressedThisFrame() && MCState == PlayerState.Normal && _aimAllow)
                 Bus<Reload>.Raise(new Reload());
         }
         private void HandleDodge()
@@ -449,7 +451,7 @@ namespace StarterAssets
             }
 
             if (invincible) SetInvincible(false);
-            MCState = PlayerState.Normal;
+            if (MCState == PlayerState.Dodge) MCState = _inventoryOpen ? PlayerState.Looting : PlayerState.Normal;
             _dodgeRoutine = null;
         }
         private static float ClampAngle(float lfAngle, float lfMin, float lfMax)
@@ -579,6 +581,25 @@ namespace StarterAssets
             _dodgeRoutine = null;
             if (IsInvincible) SetInvincible(false);
             if (MCState == PlayerState.Dodge) MCState = PlayerState.Normal;
+            Bus<InventoryStateChanged>.OnEvent -= HandleInventoryState;
+            Bus<GameOver>.OnEvent -= HandleGameOver;
         }
+        private void OnEnable()
+        {
+            Bus<InventoryStateChanged>.OnEvent += HandleInventoryState;
+            Bus<GameOver>.OnEvent += HandleGameOver;
+        }
+        private void HandleInventoryState(InventoryStateChanged e)
+        {
+            _inventoryOpen = e._isOpen;
+            if (MCState == PlayerState.Dead) return;
+            if (e._isOpen)
+            {
+                Bus<Aim>.Raise(new Aim(false));
+                if (MCState == PlayerState.Normal) MCState = PlayerState.Looting;
+            }
+            else if (MCState == PlayerState.Looting) MCState = PlayerState.Normal;
+        }
+        private void HandleGameOver(GameOver _) { MCState = PlayerState.Dead; }
     }
 }

@@ -36,7 +36,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 657.4099, y: 825.8953}
+  m_SizeDelta: {x: 537.2595, y: 713.9557}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3761657407277245880
 CanvasRenderer:
@@ -93,11 +93,11 @@ MonoBehaviour:
     m_Right: 0
     m_Top: 0
     m_Bottom: 0
-  m_ChildAlignment: 0
+  m_ChildAlignment: 4
   m_StartCorner: 0
   m_StartAxis: 0
-  m_CellSize: {x: 80, y: 80}
-  m_Spacing: {x: 6, y: 6}
+  m_CellSize: {x: 100, y: 100}
+  m_Spacing: {x: 10, y: 10}
   m_Constraint: 1
   m_ConstraintCount: 4
 --- !u!1 &4892782166562342218
@@ -134,7 +134,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -12, y: 373.9486}
+  m_AnchoredPosition: {x: -12, y: 436}
   m_SizeDelta: {x: 408.3039, y: 50.2688}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7222303600534185411
@@ -287,3 +287,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e9a15a5098f20be4fb7a6acc40b15648, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  _title: {fileID: 3028616923546608182}
+  _cellSize: {x: 100, y: 100}
+  _spacing: {x: 10, y: 10}
+  _padding: 16
+  _titleHeight: 56
+  _titleFontSize: 28
+  _maxPanelHeight: 700
+  _scrollSensitivity: 30
