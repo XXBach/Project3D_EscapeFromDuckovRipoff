@@ -27,7 +27,7 @@ MonoBehaviour:
   _fireRate: 4
   _magazineCapacity: 13
   _reloadTime: 1.1
-  _bulletSpeed: 68
+  _bulletSpeed: 40
   _range: 17
   _critDamageMultiplier: 1.2
   _soundRange: 25

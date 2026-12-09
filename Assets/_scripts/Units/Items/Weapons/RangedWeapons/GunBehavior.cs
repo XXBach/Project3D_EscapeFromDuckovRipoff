@@ -62,7 +62,7 @@ public class ManualGunBehavior : MonoBehaviour
             return;
         }
         _nearestShootingTime = Time.time + _cooldownTime;
-        BulletManager.Instance.Spawn(_bulletSpawnPoint.position, _bulletSpawnPoint.forward, _usingBullet.BaseStats.Speed, _usingGun.EffectiveStats.CurrentRange, CalculateShootingDamage(), _usingBullet.BaseStats, _usingGun.OwnerDomain);
+        BulletManager.Instance.Spawn(_bulletSpawnPoint.position, _bulletSpawnPoint.forward, _usingBullet.BaseStats.Speed * _usingGun.BaseStats.BulletSpeed, _usingGun.EffectiveStats.CurrentRange, CalculateShootingDamage(), _usingBullet.BaseStats, _usingGun.OwnerDomain);
         _currentAmmoAmount--;
         _gunAudioSource.PlayOneShot(_shootingSound);
         Debug.Log("Gun fired. Ammo remaining: " + _currentAmmoAmount);

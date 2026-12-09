@@ -87,7 +87,7 @@ public class EnemyGunBehavior : MonoBehaviour, IEnemyWeapon
         BulletManager.Instance.Spawn(
             origin,
             direction,
-            _usingBullet.BaseStats.Speed,
+            _usingBullet.BaseStats.Speed * _usingGun.BaseStats.BulletSpeed,
             _usingGun.EffectiveStats.CurrentRange,
             CalculateShootingDamage(),
             _usingBullet.BaseStats,
