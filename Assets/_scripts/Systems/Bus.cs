@@ -76,9 +76,10 @@ public struct DamageDealt : IEvent
     public readonly float _amount;
     public readonly bool _isCrit;        // headshot (gun) hoặc crit roll (melee)
     public readonly bool _isHeadshot;    // chỉ gun
-    public DamageDealt(CharacterDataManager target, float amount, bool isCrit, bool isHeadshot)
+    public readonly float _multiflier;
+    public DamageDealt(CharacterDataManager target, float amount, bool isCrit, bool isHeadshot, float multiplier = 1.0f)
     {
-        _target = target; _amount = amount; _isCrit = isCrit; _isHeadshot = isHeadshot;
+        _target = target; _amount = amount; _isCrit = isCrit; _isHeadshot = isHeadshot; _multiflier = multiplier;   
     }
 }
 public struct BulletAmmountChange : IEvent
@@ -132,5 +133,11 @@ public struct NoiseEmitted : IEvent
     {
         if (radius <= 0f) return;
         Bus<NoiseEmitted>.Raise(new NoiseEmitted(position, radius, domain));
+    }
+    public struct BleedChanged : IEvent
+    {
+        public readonly CharacterDataManager _character;
+        public readonly int _stacks;        // 0 = hết chảy máu
+        public BleedChanged(CharacterDataManager character, int stacks) { _character = character; _stacks = stacks; }
     }
 }

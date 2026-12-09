@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using static NoiseEmitted;
 
 /// <summary>
 /// Gắn vào 1 GameObject bất kỳ trong scene (vd. "Cheats").
@@ -15,8 +16,16 @@ public class CheatOverlay : MonoBehaviour
     private readonly Queue<string> _log = new Queue<string>();
     private GUIStyle _style;
 
-    private void OnEnable() => Bus<DamageDealt>.OnEvent += OnDamageDealt;
-    private void OnDisable() => Bus<DamageDealt>.OnEvent -= OnDamageDealt;
+    private void OnEnable()
+    {
+        Bus<DamageDealt>.OnEvent += OnDamageDealt;
+        Bus<BleedChanged>.OnEvent += OnBleedChanged;
+    }
+    private void OnDisable()
+    {
+        Bus<DamageDealt>.OnEvent -= OnDamageDealt;
+        Bus<BleedChanged>.OnEvent -= OnBleedChanged;
+    }
 
     private void Update()
     {
@@ -41,7 +50,14 @@ public class CheatOverlay : MonoBehaviour
         _log.Enqueue($"{tag}  {e._amount:0.#}  ->  {target}");
         while (_log.Count > _maxLogLines) _log.Dequeue();
     }
-
+    private void OnBleedChanged(BleedChanged e)
+    {
+        string target = e._character != null ? e._character.name : "?";
+        _log.Enqueue(e._stacks > 0
+            ? $"<color=red>BLEEDING x{e._stacks}</color>  ->  {target}"
+            : $"bleed ended  ->  {target}");
+        while (_log.Count > _maxLogLines) _log.Dequeue();
+    }
     private void OnGUI()
     {
         if (!_showOverlay) return;

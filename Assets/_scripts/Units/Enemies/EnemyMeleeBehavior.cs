@@ -131,8 +131,21 @@ public class EnemyMeleeBehavior : MonoBehaviour, IEnemyWeapon
         float damage = s.CurrentDamage * _damageMultiplier;
         if (isCrit) damage *= Mathf.Max(1f, s.CurrentCritDamageMultiplier);
 
-        target.HealthChange(damage, true);
-        Bus<DamageDealt>.Raise(new DamageDealt(target, damage, isCrit, false));
+        DamageCalculator.GetArmorPen(Mathf.RoundToInt(s.CurrentArmorPenetrationLevel), out float penPercent, out float penFlat);
+
+        target.TakeHit(new HitInfo
+        {
+            Damage = damage,
+            ArmorPenPercent = penPercent,
+            ArmorPenFlat = penFlat,
+            BleedChance = Mathf.Clamp01(s.CurrentChanceToBleed / 100f),
+            IsHeadshot = false,
+            IsCrit = isCrit,
+            Zone = HitZoneType.Body,
+            SourceDomain = _owner != null ? _owner.GetDomain() : Domain.Enemy,
+            Point = target.transform.position,
+            Direction = toTarget.normalized
+        });
     }
 
     public float CalculateCooldownTime(float attackSpeed, float modifier = 0)

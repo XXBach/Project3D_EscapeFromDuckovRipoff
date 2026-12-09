@@ -92,7 +92,8 @@ public class EnemyGunBehavior : MonoBehaviour, IEnemyWeapon
             CalculateShootingDamage(),
             _usingBullet.BaseStats,
             ownerDomain,
-            _usingGun.EffectiveStats.CurrentCritDamageMultiplier);
+            _usingGun.EffectiveStats.CurrentCritDamageMultiplier,
+            _usingGun.EffectiveStats.CurrentChanceToBleed);
         NoiseEmitted.Emit(transform.position, _usingGun.BaseStats.SoundRange, Domain.Enemy);
         _currentAmmoAmount--;
         if (_weaponAudioSource != null && _shootingSound != null) _weaponAudioSource.PlayOneShot(_shootingSound);

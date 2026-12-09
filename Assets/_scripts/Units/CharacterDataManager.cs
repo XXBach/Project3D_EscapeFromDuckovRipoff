@@ -14,10 +14,12 @@ public class CharacterCurrentStats
     public float CurrentThirstyness;
 }
 
-public class CharacterDataManager : MonoBehaviour, ISpeedSource
+public class CharacterDataManager : MonoBehaviour, ISpeedSource, IDamageable
 {
     [SerializeField] private CharacterBaseStats _charBaseStats;
     [SerializeField] private Domain _charDomain = Domain.None;
+    [SerializeField] private CharacterArmor _armor;
+    [SerializeField] private StatusEffectController _statusEffects;
     public float EffectiveSpeed => GetEffectiveSpeed();
     private CharacterCurrentStats _charCurrentStats;
     private bool _isAiming;
@@ -29,6 +31,7 @@ public class CharacterDataManager : MonoBehaviour, ISpeedSource
     public bool IsInvincible => _isInvincible;
     public bool IsDead => _isDead;
     public CharacterBaseStats BaseStats => _charBaseStats;
+
 
     private void Awake()
     {
@@ -47,6 +50,9 @@ public class CharacterDataManager : MonoBehaviour, ISpeedSource
             Bus<Aim>.OnEvent += HandleAim;
             Bus<Dodge>.OnEvent += HandleDodge;
         }
+        _armor ??= GetComponent<CharacterArmor>();                       // null = giáp 0
+        _statusEffects ??= GetComponent<StatusEffectController>();
+        if (_statusEffects == null) _statusEffects = gameObject.AddComponent<StatusEffectController>();
     }
     private void Start()
     {
@@ -74,7 +80,22 @@ public class CharacterDataManager : MonoBehaviour, ISpeedSource
             Bus<HealthChanged>.Raise(new HealthChanged(this));
         }
     }
+    public void TakeHit(HitInfo hit)
+    {
+        if (_isDead || _isInvincible) return;       // đang lăn né: không mất máu, không dính bleed
 
+        float armor = _armor != null ? _armor.GetArmor(hit.Zone) : 0f;
+        float mult = DamageCalculator.ArmorMultiplier(armor, hit.ArmorPenPercent, hit.ArmorPenFlat);
+        float finalDamage = hit.Damage * mult;
+
+        HealthChange(finalDamage, true);
+
+        // Giáp càng dày càng khó chảy máu
+        if (!_isDead && hit.BleedChance > 0f && Random.value < hit.BleedChance * mult)
+            _statusEffects.ApplyBleeding();
+
+        Bus<DamageDealt>.Raise(new DamageDealt(this, finalDamage, hit.IsCrit, hit.IsHeadshot, mult));
+    }
     private void Die()
     {
         _isDead = true;

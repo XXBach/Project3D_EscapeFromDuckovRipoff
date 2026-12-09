@@ -15,6 +15,8 @@ public struct AmmoVisualData
     public AmmoBaseStats AmmoStats;
     public Transform Visual;
     public Transform VisualPrefab;
+    public float ArmorPenetrationPercent;
+    public float ArmorPenetrationFlat;
 }
 public class BulletManager : MonoBehaviour
 {
@@ -97,8 +99,10 @@ public class BulletManager : MonoBehaviour
         return pool;
     }
     public void Spawn(Vector3 pos, Vector3 dir, float speed, float range,
-                  float gunDamage, AmmoBaseStats ammo, Domain owner, float critMultiplier = 1f)
+                  float gunDamage, AmmoBaseStats ammo, Domain owner, float critMultiplier = 1f,
+                  float bleedChance = -1f)
     {
+        DamageCalculator.GetArmorPen(ammo.ArmorPenetrationLevel, out float penPercent, out float penFlat);
         Transform prefab = ammo.AmmoVisualPrefab;
         Transform visual = GetBulletVisualPool(prefab).Get();          // lấy "đĩa" từ chồng
         //_bulletAudioSource.PlayOneShot(_bulletFlyingSound);
@@ -114,6 +118,7 @@ public class BulletManager : MonoBehaviour
             Damage = gunDamage,   // sát thương súng × hệ số đạn
             OwnerDomain = owner,
             AmmoStats = ammo,
+
             Visual = visual,
             VisualPrefab = prefab,
             CritMultiplier = critMultiplier
@@ -138,23 +143,33 @@ public class BulletManager : MonoBehaviour
         }
         var target = hit.collider.GetComponentInParent<CharacterDataManager>();
         if (target == null || target.GetDomain() == b.OwnerDomain) return;
+
         hit.collider.TryGetComponent(out HitZone zone);
-        bool isHeadshot = CheatFlags.AlwaysHeadshot || (zone != null && zone.IsHead);
+        bool fromPlayer = b.OwnerDomain == Domain.Player;   // cheat chỉ dành cho Player
+        bool isHeadshot = (fromPlayer && CheatFlags.AlwaysHeadshot) || (zone != null && zone.IsHead);
+
         float damage = b.Damage * (zone != null ? zone.DamageMultiplier : 1f);
-        if (CheatFlags.OneHitKill) damage = CheatFlags.OneHitKillDamage;
         if (isHeadshot) damage *= Mathf.Max(1f, b.CritMultiplier);
-        target.HealthChange(damage, true);
-        Bus<DamageDealt>.Raise(new DamageDealt(target, damage, isHeadshot, isHeadshot));
-        if (target.GetDomain() == Domain.Player)
+        if (fromPlayer && CheatFlags.OneHitKill) damage = CheatFlags.OneHitKillDamage;
+
+        target.TakeHit(new HitInfo
         {
-            Bus<BulletHitPlayer>.Raise(new BulletHitPlayer(target));
-        }
-        else
-        {
-            Bus<BulletHitEnemy>.Raise(new BulletHitEnemy(target));
-        }
+            Damage = damage,
+            ArmorPenPercent = b.ArmorPenetrationPercent,
+            ArmorPenFlat = b.ArmorPenetrationFlat,
+            BleedChance = b.AmmoStats.ChanceToBleed,
+            IsHeadshot = isHeadshot,
+            IsCrit = isHeadshot,
+            Zone = zone != null ? zone.Type : HitZoneType.Body,
+            SourceDomain = b.OwnerDomain,
+            Point = hit.point,
+            Direction = b.FiredDirection
+        });
+
+        if (target.GetDomain() == Domain.Player) Bus<BulletHitPlayer>.Raise(new BulletHitPlayer(target));
+        else Bus<BulletHitEnemy>.Raise(new BulletHitEnemy(target));
         _bulletAudioSource.PlayOneShot(_bulletHitSound);
-            // Sau này: xuyên giáp (b.Ammo.ArmorPenetrationLevel),
-            // chảy máu (b.Ammo.ChanceToBleed), hiệu ứng va chạm tại hit.point...
+        // Sau này: xuyên giáp (b.Ammo.ArmorPenetrationLevel),
+        // chảy máu (b.Ammo.ChanceToBleed), hiệu ứng va chạm tại hit.point...
     }
 }   // hết class BulletManager

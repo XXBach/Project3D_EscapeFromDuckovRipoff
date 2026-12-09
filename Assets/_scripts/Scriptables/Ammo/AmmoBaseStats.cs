@@ -14,7 +14,7 @@ public class AmmoBaseStats : ItemIdentifier
 
     [Header("Ammo Visual Data")]
     [SerializeField] private Transform _ammoVisualPrefab;
-    
+
     public float DamageCoefficient { get { return _damageCoefficient; } }
     public float Speed { get { return _speed; } }
     public int ArmorPenetrationLevel { get { return _armorPenetrationLevel; } }

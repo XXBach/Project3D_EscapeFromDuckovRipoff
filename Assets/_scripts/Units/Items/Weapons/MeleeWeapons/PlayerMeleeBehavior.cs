@@ -116,7 +116,19 @@ public class PlayerMeleeBehavior : MonoBehaviour
         if (isCrit) damage *= Mathf.Max(1f, s.CurrentCritDamageMultiplier);
         if (CheatFlags.OneHitKill) damage = CheatFlags.OneHitKillDamage;
 
-        hitArgs._target.HealthChange(damage, true);
-        Bus<DamageDealt>.Raise(new DamageDealt(hitArgs._target, damage, isCrit, false));
+        DamageCalculator.GetArmorPen(Mathf.RoundToInt(s.CurrentArmorPenetrationLevel), out float penPercent, out float penFlat);
+        hitArgs._target.TakeHit(new HitInfo
+        {
+            Damage = damage,
+            ArmorPenPercent = penPercent,
+            ArmorPenFlat = penFlat,
+            BleedChance = Mathf.Clamp01(s.CurrentChanceToBleed / 100f),   // MeleeBaseStats dùng thang 0..100
+            IsHeadshot = false,
+            IsCrit = isCrit,
+            Zone = HitZoneType.Body,
+            SourceDomain = Domain.Player,
+            Point = hitArgs._target.transform.position,
+            Direction = transform.forward
+        });
     }
 }

@@ -210,7 +210,7 @@ public class PlayerGunBehavior : MonoBehaviour, IAimSource, ISpeedModifierSource
             return;
         }
         Vector3 gunDirection = GetShotDirection(_bulletSpawnPoint.position);
-        BulletManager.Instance.Spawn(_bulletSpawnPoint.position, gunDirection, _usingBullet.BaseStats.Speed * _usingGun.BaseStats.BulletSpeed, _usingGun.EffectiveStats.CurrentRange, CalculateShootingDamage(), _usingBullet.BaseStats, _ownerDomain, _usingGun.EffectiveStats.CurrentCritDamageMultiplier);
+        BulletManager.Instance.Spawn(_bulletSpawnPoint.position, gunDirection, _usingBullet.BaseStats.Speed * _usingGun.BaseStats.BulletSpeed, _usingGun.EffectiveStats.CurrentRange, CalculateShootingDamage(), _usingBullet.BaseStats, _ownerDomain, _usingGun.EffectiveStats.CurrentCritDamageMultiplier, _usingGun.EffectiveStats.CurrentChanceToBleed);
         NoiseEmitted.Emit(_bulletSpawnPoint.position, _usingGun.BaseStats.SoundRange, _ownerDomain);
         if (!CheatFlags.InfiniteAmmo)
         {
