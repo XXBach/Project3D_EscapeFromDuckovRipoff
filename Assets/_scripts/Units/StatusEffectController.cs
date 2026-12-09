@@ -45,12 +45,14 @@ public class StatusEffectController : MonoBehaviour
         int stacks = 0;
         for (int i = _effects.Count - 1; i >= 0; i--)
         {
+            _effects[i].Tick(dt);                                   // dòng bị thiếu
             if (_effects[i].IsExpired)
             {
                 if (_effects[i] is BleedingEffect) Bus<BleedChanged>.Raise(new BleedChanged(_owner, 0));
                 _effects.RemoveAt(i);
                 continue;
             }
+            if (_effects[i] is BleedingEffect b) stacks = b.Stacks;
         }
         _debugBleedStacks = stacks;
     }

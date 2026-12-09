@@ -3875,6 +3875,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1424446049}
     - target: {fileID: 4702122304318091629, guid: 9d27e4b6ec55b6e4788d386666d07ef6, type: 3}
+      propertyPath: _usingGun._baseStats
+      value: 
+      objectReference: {fileID: 11400000, guid: 8738e9faf9e768a4687cdf33f7efacf8, type: 2}
+    - target: {fileID: 4702122304318091629, guid: 9d27e4b6ec55b6e4788d386666d07ef6, type: 3}
       propertyPath: _usingBullet._baseStats
       value: 
       objectReference: {fileID: 11400000, guid: 3688762afa959b04bb70689efa383cf8, type: 2}

@@ -17,6 +17,7 @@ public struct AmmoVisualData
     public Transform VisualPrefab;
     public float ArmorPenetrationPercent;
     public float ArmorPenetrationFlat;
+    public float BleedChance;
 }
 public class BulletManager : MonoBehaviour
 {
@@ -118,7 +119,9 @@ public class BulletManager : MonoBehaviour
             Damage = gunDamage,   // sát thương súng × hệ số đạn
             OwnerDomain = owner,
             AmmoStats = ammo,
-
+            ArmorPenetrationPercent = penPercent,
+            ArmorPenetrationFlat = penFlat,
+            BleedChance = bleedChance,
             Visual = visual,
             VisualPrefab = prefab,
             CritMultiplier = critMultiplier
@@ -157,7 +160,7 @@ public class BulletManager : MonoBehaviour
             Damage = damage,
             ArmorPenPercent = b.ArmorPenetrationPercent,
             ArmorPenFlat = b.ArmorPenetrationFlat,
-            BleedChance = b.AmmoStats.ChanceToBleed,
+            BleedChance = b.BleedChance,
             IsHeadshot = isHeadshot,
             IsCrit = isHeadshot,
             Zone = zone != null ? zone.Type : HitZoneType.Body,

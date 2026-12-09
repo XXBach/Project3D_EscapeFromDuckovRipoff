@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f472a6828cd34654b92149b12106969d, type: 3}
+  m_Name: PMBaseStats
+  m_EditorClassIdentifier: Assembly-CSharp::FireArmsBaseStats
+  _itemID: 784
+  _itemValue: 84
+  _maxStackSize: 1
+  _isStackable: 0
+  _itemName: 'PM '
+  _itemDescription: Light and portable standard pistol.
+  _itemWeight: 0.9
+  _itemCategory: 1
+  _itemIcon: {fileID: 21300000, guid: 6ce95363d967ddf4b9cade335bbe29e8, type: 3}
+  _itemRarity: 1
+  _baseDamage: 12.5
+  _overRangeMultiplier: 0
+  _fireRate: 4
+  _magazineCapacity: 8
+  _reloadTime: 1.8
+  _bulletSpeed: 72
+  _range: 15.5
+  _critDamageMultiplier: 1.2
+  _soundRange: 25
+  _adsTime: 0.35
+  _movementSpeedCoefficient: 1
+  _adsMovementCoefficient: 0.4
+  _explosionDamageCoefficient: 1
+  _hipFireSpread: 16
+  _adsSpread: 9.8
+  _verticalRecoil: 31.5
+  _horizontalRecoil: 26
+  _durability: 100
+  _chanceToBleed: 1
+  _compatibleAmmo:
+  - {fileID: 11400000, guid: 3688762afa959b04bb70689efa383cf8, type: 2}
+  _recoilADSCoefficient: 0.5
+  _recoilRecoverySpeed: 0.5
+  _recoilRecoveryDelay: 0.5
+  _maxSpread: 6
+  _recoilToDegreesCoefficient: 0.03
