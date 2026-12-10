@@ -47,7 +47,7 @@ public class PlayerGunBehavior : MonoBehaviour, IAimSource, ISpeedModifierSource
     private float _baseSpread;
     private bool _hasWeapon;
     private bool _ammoInitialized;
-    private bool _isAmmoValid;
+
     private static readonly RaycastHit[] _aimHits = new RaycastHit[16];
 
     private bool UsesInfiniteAmmo => !_useBackpackAmmo || CheatFlags.InfiniteAmmo;
@@ -72,7 +72,6 @@ public class PlayerGunBehavior : MonoBehaviour, IAimSource, ISpeedModifierSource
             _currentAmmoAmount = (_hasWeapon && !_useBackpackAmmo) ? _usingGun.EffectiveStats.CurrentMagazineCapacity : 0;
 
         Bus<BulletAmmountChange>.Raise(new BulletAmmountChange(this));
-        _isAmmoValid = false;
     }
 
     void Update()
@@ -113,24 +112,7 @@ public class PlayerGunBehavior : MonoBehaviour, IAimSource, ISpeedModifierSource
         ReturnMagazineToBackpack();
 
         _usingGun.SetBaseStats(stats);
-        if (stats != null && stats.CompatibleAmmo != null)
-        {
-            foreach(var ammo in stats.CompatibleAmmo)
-            {
-                if (ammo == _usingBullet.BaseStats)
-                {
-                    _isAmmoValid = true;
-                    break;
-                }
-                else _isAmmoValid = false;
-            }
-            if (_isAmmoValid == false)
-            {
-                Debug.LogWarning($"Súng {stats.name} không tương thích với loại đạn {_usingBullet.BaseStats.name}. Đổi sang loại đạn đầu tiên trong danh sách CompatibleAmmo.");
-                _usingBullet.BaseStats = stats.CompatibleAmmo[0];
-                _isAmmoValid = true;
-            }
-        }
+        if (stats != null && stats.CompatibleAmmo != null) _usingBullet.BaseStats = stats.CompatibleAmmo[0];
         _hasWeapon = stats != null;
         _ammoInitialized = true;
 

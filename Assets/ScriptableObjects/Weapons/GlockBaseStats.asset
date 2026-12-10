@@ -43,7 +43,6 @@ MonoBehaviour:
   _chanceToBleed: 0
   _compatibleAmmo:
   - {fileID: 11400000, guid: 50c37853449bb284ab479b572987008d, type: 2}
-  - {fileID: 11400000, guid: 3688762afa959b04bb70689efa383cf8, type: 2}
   _recoilADSCoefficient: 0.5
   _recoilRecoverySpeed: 0.5
   _recoilRecoveryDelay: 0.5

@@ -1,5 +1,5 @@
 using UnityEngine;
-#if ENABLE_INPUT_SYSTEM && STARTER_ASSETS_PACKAGES_CHECKED
+#if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 #endif
 
@@ -10,19 +10,23 @@ namespace StarterAssets
 		[Header("Character Input Values")]
 		public Vector2 move;
 		public Vector2 look;
+		public int weaponSwitch;
+		public bool aim;
+		public bool attack;
 		public bool jump;
 		public bool sprint;
+		public bool dodge;
+		public bool interact;
+		public bool toggleInventory;
 
-		[Header("Movement Settings")]
+        [Header("Movement Settings")]
 		public bool analogMovement;
 
-#if !UNITY_IOS || !UNITY_ANDROID
 		[Header("Mouse Cursor Settings")]
 		public bool cursorLocked = true;
 		public bool cursorInputForLook = true;
-#endif
 
-#if ENABLE_INPUT_SYSTEM && STARTER_ASSETS_PACKAGES_CHECKED
+#if ENABLE_INPUT_SYSTEM
 		public void OnMove(InputValue value)
 		{
 			MoveInput(value.Get<Vector2>());
@@ -35,6 +39,10 @@ namespace StarterAssets
 				LookInput(value.Get<Vector2>());
 			}
 		}
+		public void OnWeaponSwitch(InputValue value)
+		{
+			WeaponSwitchInput(value.Get<float>());
+		}
 
 		public void OnJump(InputValue value)
 		{
@@ -45,12 +53,30 @@ namespace StarterAssets
 		{
 			SprintInput(value.isPressed);
 		}
-#else
-	// old input sys if we do decide to have it (most likely wont)...
+		public void OnAim(InputValue value)
+		{
+			AimInput(value.isPressed);
+		}
+        public void OnAttack(InputValue value)
+        {
+            AttackInput(value.isPressed);
+        }
+		public void OnDodge(InputValue value)
+		{
+			DodgeInput(value.isPressed);
+		}
+		public void OnInteract(InputValue value)
+        {
+            InteractInput(value.isPressed);
+        }
+        public void OnToggleInventory(InputValue value)
+        {
+            ToggleInventoryInput(value.isPressed);
+        }
 #endif
 
 
-		public void MoveInput(Vector2 newMoveDirection)
+        public void MoveInput(Vector2 newMoveDirection)
 		{
 			move = newMoveDirection;
 		} 
@@ -59,7 +85,11 @@ namespace StarterAssets
 		{
 			look = newLookDirection;
 		}
-
+		public void WeaponSwitchInput(float newWeaponSlot)
+		{
+			if(newWeaponSlot > 0)
+				weaponSwitch = Mathf.RoundToInt(newWeaponSlot);
+		}
 		public void JumpInput(bool newJumpState)
 		{
 			jump = newJumpState;
@@ -69,21 +99,35 @@ namespace StarterAssets
 		{
 			sprint = newSprintState;
 		}
-
-#if !UNITY_IOS || !UNITY_ANDROID
-
-		private void OnApplicationFocus(bool hasFocus)
+		public void AimInput(bool newAimState)
+		{
+			aim = newAimState;
+		}
+		public void AttackInput(bool newAttackState)
+		{
+			attack = newAttackState;
+		}
+		public void DodgeInput(bool newDodgeState)
+		{
+			dodge = newDodgeState;
+		}
+        public void InteractInput(bool newInteractState)
+        {
+            interact = newInteractState;
+        }
+        public void ToggleInventoryInput(bool newToggleInventoryState)
+        {
+            toggleInventory = newToggleInventoryState;
+        }
+        private void OnApplicationFocus(bool hasFocus)
 		{
 			SetCursorState(cursorLocked);
 		}
 
 		private void SetCursorState(bool newState)
 		{
-			Cursor.lockState = newState ? CursorLockMode.Locked : CursorLockMode.None;
+			Cursor.lockState = newState ? CursorLockMode.Confined : CursorLockMode.None;
 		}
-
-#endif
-
 	}
 	
 }

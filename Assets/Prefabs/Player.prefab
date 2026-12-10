@@ -533,7 +533,7 @@ MonoBehaviour:
   _minOffset: 1.5
   _maxOffsetCap: 9
   _verticalRatio: 0.8
-  _deadZone: 0.25
+  _deadZone: 0.1
   _smoothTime: 0.2
   _aimMultiplier: 1.4
   _aimBlendSpeed: 6
@@ -644,7 +644,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &5453952023450419377
 Transform:
   m_ObjectHideFlags: 0
@@ -1257,14 +1257,6 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 5977904279409851425, guid: 2553cec8fdb3eb643bbe9f2ec880c472, type: 3}
-      propertyPath: _armor
-      value: 
-      objectReference: {fileID: 2714003526791389922}
-    - target: {fileID: 5977904279409851425, guid: 2553cec8fdb3eb643bbe9f2ec880c472, type: 3}
-      propertyPath: _statusEffects
-      value: 
-      objectReference: {fileID: 1317689343356294916}
     - target: {fileID: 8764205413801321729, guid: 2553cec8fdb3eb643bbe9f2ec880c472, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -1310,9 +1302,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1925873226565265906, guid: 2553cec8fdb3eb643bbe9f2ec880c472, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1317689343356294916}
-    - targetCorrespondingSourceObject: {fileID: 1925873226565265906, guid: 2553cec8fdb3eb643bbe9f2ec880c472, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2714003526791389922}
     - targetCorrespondingSourceObject: {fileID: 1845061872443247481, guid: 2553cec8fdb3eb643bbe9f2ec880c472, type: 3}
       insertIndex: -1
       addedObject: {fileID: 540906247074218928}
@@ -1402,7 +1391,7 @@ MonoBehaviour:
   _startingItems:
   - _item: {fileID: 11400000, guid: 8ab37c9408a37da41ab33e113f133a45, type: 2}
     _amount: 1
-  - _item: {fileID: 11400000, guid: 8738e9faf9e768a4687cdf33f7efacf8, type: 2}
+  - _item: {fileID: 11400000, guid: 8ab37c9408a37da41ab33e113f133a45, type: 2}
     _amount: 1
   - _item: {fileID: 11400000, guid: fbceb6a548c58434aa583994f8f939ff, type: 2}
     _amount: 1
@@ -1455,20 +1444,6 @@ MonoBehaviour:
   _bleedMaxStacks: 5
   _bleedTickInterval: 1
   _debugBleedStacks: 0
---- !u!114 &2714003526791389922
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2692305233257291889}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7fb5b3ad2a0f1f64eb329e687e149e88, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CharacterArmor
-  _headArmor: 10
-  _bodyArmor: 10
 --- !u!1 &2773117695212290810 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1845061872443247481, guid: 2553cec8fdb3eb643bbe9f2ec880c472, type: 3}
