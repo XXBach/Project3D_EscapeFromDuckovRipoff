@@ -730,6 +730,8 @@ GameObject:
   - component: {fileID: -6982349220314131825}
   - component: {fileID: 245343688966573686}
   - component: {fileID: 58143997734726996}
+  - component: {fileID: 710979268513041158}
+  - component: {fileID: 2867900073612269669}
   m_Layer: 6
   m_Name: Target
   m_TagString: Untagged
@@ -804,6 +806,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CharacterDataManager
   _charBaseStats: {fileID: 11400000, guid: 18788b93d913cc8449523a441755b5cb, type: 2}
   _charDomain: 2
+  _armor: {fileID: 0}
+  _statusEffects: {fileID: 0}
 --- !u!114 &7490978050032835910
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -900,6 +904,37 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &710979268513041158
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5219303985712962956}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7fb5b3ad2a0f1f64eb329e687e149e88, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterArmor
+  _headArmor: 0
+  _bodyArmor: 0
+--- !u!114 &2867900073612269669
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5219303985712962956}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48c44f9ec6096bd448d941288f002e22, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StatusEffectController
+  _bleedDamagePerSecond: 200
+  _bleedDuration: 10
+  _bleedMaxStacks: 3
+  _bleedTickInterval: 1
+  _debugBleedStacks: 3
 --- !u!1 &5859240946458081448
 GameObject:
   m_ObjectHideFlags: 0
