@@ -1,0 +1,304 @@
+{
+ "SM_PJ_Cells_WallSteelBunk_clean": {
+  "name": "SM_PJ_Cells_WallSteelBunk_clean",
+  "tris": 4660,
+  "size_m": [
+   1.98,
+   0.76,
+   0.377
+  ],
+  "materials": [
+   "M_PJ_Cells_WallSteelBunk_clean"
+  ],
+  "movable_parts": [],
+  "family": "Cells",
+  "texture": 2048,
+  "alpha": [
+   "opaque"
+  ],
+  "glow": 0.0,
+  "min_z": -0.1885
+ },
+ "SM_PJ_Cells_WallSteelBunk_abandoned": {
+  "name": "SM_PJ_Cells_WallSteelBunk_abandoned",
+  "tris": 4944,
+  "size_m": [
+   1.9584,
+   0.76,
+   0.7135
+  ],
+  "materials": [
+   "M_PJ_Cells_WallSteelBunk_abandoned"
+  ],
+  "movable_parts": [],
+  "family": "Cells",
+  "texture": 2048,
+  "alpha": [
+   "opaque"
+  ],
+  "glow": 0.0,
+  "min_z": -0.3567
+ },
+ "SM_PJ_Cells_ToiletSinkCombo_clean": {
+  "name": "SM_PJ_Cells_ToiletSinkCombo_clean",
+  "tris": 5192,
+  "size_m": [
+   0.61,
+   0.75,
+   1.15
+  ],
+  "materials": [
+   "M_PJ_Cells_ToiletSinkCombo_clean"
+  ],
+  "movable_parts": [],
+  "family": "Cells",
+  "texture": 2048,
+  "alpha": [
+   "opaque"
+  ],
+  "glow": 0.0,
+  "min_z": 0.0
+ },
+ "SM_PJ_Cells_ToiletSinkCombo_dirty": {
+  "name": "SM_PJ_Cells_ToiletSinkCombo_dirty",
+  "tris": 5420,
+  "size_m": [
+   0.61,
+   0.75,
+   1.15
+  ],
+  "materials": [
+   "M_PJ_Cells_ToiletSinkCombo_dirty"
+  ],
+  "movable_parts": [],
+  "family": "Cells",
+  "texture": 2048,
+  "alpha": [
+   "opaque"
+  ],
+  "glow": 0.0,
+  "min_z": 0.0
+ },
+ "SM_PJ_Cells_Mattress_clean": {
+  "name": "SM_PJ_Cells_Mattress_clean",
+  "tris": 2288,
+  "size_m": [
+   0.753,
+   1.893,
+   0.132
+  ],
+  "materials": [
+   "M_PJ_Cells_Mattress_clean"
+  ],
+  "movable_parts": [],
+  "family": "Cells",
+  "texture": 2048,
+  "alpha": [
+   "opaque"
+  ],
+  "glow": 0.0,
+  "min_z": 0.0
+ },
+ "SM_PJ_Cells_Mattress_abandoned": {
+  "name": "SM_PJ_Cells_Mattress_abandoned",
+  "tris": 4302,
+  "size_m": [
+   0.9492,
+   1.893,
+   0.1466
+  ],
+  "materials": [
+   "M_PJ_Cells_Mattress_abandoned"
+  ],
+  "movable_parts": [],
+  "family": "Cells",
+  "texture": 2048,
+  "alpha": [
+   "opaque"
+  ],
+  "glow": 0.0,
+  "min_z": 0.0
+ },
+ "SM_PJ_Cells_Bedroll_clean": {
+  "name": "SM_PJ_Cells_Bedroll_clean",
+  "tris": 1772,
+  "size_m": [
+   0.6695,
+   0.4187,
+   0.158
+  ],
+  "materials": [
+   "M_PJ_Cells_Bedroll_clean"
+  ],
+  "movable_parts": [],
+  "family": "Cells",
+  "texture": 1024,
+  "alpha": [
+   "opaque"
+  ],
+  "glow": 0.0,
+  "min_z": 0.0
+ },
+ "SM_PJ_Cells_WallSteelMirror_dirty": {
+  "name": "SM_PJ_Cells_WallSteelMirror_dirty",
+  "tris": 932,
+  "size_m": [
+   0.3051,
+   0.0195,
+   0.4571
+  ],
+  "materials": [
+   "M_PJ_Cells_WallSteelMirror_dirty"
+  ],
+  "movable_parts": [],
+  "family": "Cells",
+  "texture": 1024,
+  "alpha": [
+   "opaque"
+  ],
+  "glow": 0.0,
+  "min_z": -0.2285
+ },
+ "SM_PJ_Cells_WallCellShelf_clean": {
+  "name": "SM_PJ_Cells_WallCellShelf_clean",
+  "tris": 1336,
+  "size_m": [
+   0.6,
+   0.2516,
+   0.26
+  ],
+  "materials": [
+   "M_PJ_Cells_WallCellShelf_clean"
+  ],
+  "movable_parts": [],
+  "family": "Cells",
+  "texture": 1024,
+  "alpha": [
+   "opaque"
+  ],
+  "glow": 0.0,
+  "min_z": -0.13
+ },
+ "SM_PJ_Cells_CellStool_clean": {
+  "name": "SM_PJ_Cells_CellStool_clean",
+  "tris": 1172,
+  "size_m": [
+   0.33,
+   0.33,
+   0.458
+  ],
+  "materials": [
+   "M_PJ_Cells_CellStool_clean"
+  ],
+  "movable_parts": [],
+  "family": "Cells",
+  "texture": 1024,
+  "alpha": [
+   "opaque"
+  ],
+  "glow": 0.0,
+  "min_z": -0.0
+ },
+ "SM_PJ_Cells_SolidCellDoor_clean": {
+  "name": "SM_PJ_Cells_SolidCellDoor_clean",
+  "tris": 2372,
+  "size_m": [
+   1.1,
+   0.2619,
+   2.2
+  ],
+  "materials": [
+   "M_PJ_Cells_SolidCellDoor_clean",
+   "M_PJ_Cells_SolidCellDoor_clean_Blend"
+  ],
+  "movable_parts": [],
+  "family": "Cells",
+  "texture": 2048,
+  "alpha": [
+   "blend",
+   "opaque"
+  ],
+  "glow": 0.0,
+  "min_z": 0.0
+ },
+ "SM_PJ_Records_ArchiveBoxClosed_clean": {
+  "name": "SM_PJ_Records_ArchiveBoxClosed_clean",
+  "tris": 340,
+  "size_m": [
+   0.313,
+   0.389,
+   0.258
+  ],
+  "materials": [
+   "M_PJ_Records_ArchiveBoxClosed_clean"
+  ],
+  "movable_parts": [],
+  "family": "Records",
+  "texture": 1024,
+  "alpha": [
+   "opaque"
+  ],
+  "glow": 0.0,
+  "min_z": 0.0
+ },
+ "SM_PJ_Records_EvidenceBagKraft_clean": {
+  "name": "SM_PJ_Records_EvidenceBagKraft_clean",
+  "tris": 1892,
+  "size_m": [
+   0.2412,
+   0.1074,
+   0.3511
+  ],
+  "materials": [
+   "M_PJ_Records_EvidenceBagKraft_clean"
+  ],
+  "movable_parts": [],
+  "family": "Records",
+  "texture": 1024,
+  "alpha": [
+   "opaque"
+  ],
+  "glow": 0.0,
+  "min_z": 0.0
+ },
+ "SM_PJ_Interrogation_CaseFile_clean": {
+  "name": "SM_PJ_Interrogation_CaseFile_clean",
+  "tris": 880,
+  "size_m": [
+   0.4873,
+   0.3187,
+   0.0153
+  ],
+  "materials": [
+   "M_PJ_Interrogation_CaseFile_clean"
+  ],
+  "movable_parts": [],
+  "family": "Interrogation",
+  "texture": 1024,
+  "alpha": [
+   "opaque"
+  ],
+  "glow": 0.0,
+  "min_z": 0.0
+ },
+ "SM_PJ_Interrogation_DeskLamp_dirty": {
+  "name": "SM_PJ_Interrogation_DeskLamp_dirty",
+  "tris": 4400,
+  "size_m": [
+   0.184,
+   0.7572,
+   0.4322
+  ],
+  "materials": [
+   "M_PJ_Interrogation_DeskLamp_dirty"
+  ],
+  "movable_parts": [],
+  "family": "Interrogation",
+  "texture": 1024,
+  "alpha": [
+   "opaque"
+  ],
+  "glow": 6.0,
+  "min_z": 0.0
+ }
+}
