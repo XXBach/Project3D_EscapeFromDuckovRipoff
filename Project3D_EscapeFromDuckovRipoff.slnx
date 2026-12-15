@@ -10,11 +10,13 @@
   <Project Path="Unity.ProBuilder.Poly2Tri.csproj" />
   <Project Path="Unity.VisualScripting.Core.Editor.csproj" />
   <Project Path="Unity.PerformanceTesting.Editor.csproj" />
+  <Project Path="glTFast.Editor.csproj" />
   <Project Path="Unity.Splines.csproj" />
   <Project Path="Unity.AppUI.Redux.csproj" />
   <Project Path="Unity.Burst.csproj" />
-  <Project Path="Unity.Behavior.csproj" />
+  <Project Path="glTFast.csproj" />
   <Project Path="Unity.VisualScripting.Flow.Editor.csproj" />
+  <Project Path="Unity.Behavior.csproj" />
   <Project Path="Unity.ProBuilder.Csg.csproj" />
   <Project Path="Unity.VisualStudio.Editor.csproj" />
   <Project Path="Unity.InputSystem.csproj" />
@@ -30,6 +32,7 @@
   <Project Path="Unity.VisualScripting.Flow.csproj" />
   <Project Path="Unity.Splines.Editor.csproj" />
   <Project Path="Unity.PerformanceTesting.csproj" />
+  <Project Path="glTFast.Export.csproj" />
   <Project Path="Unity.AppUI.Navigation.Editor.csproj" />
   <Project Path="Unity.Burst.Editor.csproj" />
   <Project Path="Unity.AppUI.InternalAPIBridge.csproj" />
@@ -37,6 +40,8 @@
   <Project Path="Unity.VisualScripting.State.csproj" />
   <Project Path="Unity.AI.Navigation.Updater.csproj" />
   <Project Path="Assembly-CSharp.csproj" />
+  <Project Path="glTFast.Newtonsoft.csproj" />
+  <Project Path="glTFast.Documentation.Examples.csproj" />
   <Project Path="Unity.AppUI.TextMateLib.csproj" />
   <Project Path="Unity.AI.Navigation.Editor.csproj" />
   <Project Path="Unity.AppUI.MVVM.csproj" />
@@ -61,9 +66,11 @@
   <Project Path="com.williamschack.Repetitionless.Runtime.csproj" />
   <Project Path="UnityTechnologies.ParticlePack.csproj" />
   <Project Path="Unity.CollabProxy.Editor.csproj" />
+  <Project Path="glTFast.Editor.Documentation.Examples.csproj" />
   <Project Path="Unity.Behavior.Editor.csproj" />
   <Project Path="UnityTechnologies.ParticlePack.Editor.csproj" />
   <Project Path="Unity.Behavior.Serialization.Editor.csproj" />
+  <Project Path="glTFast.dots.csproj" />
   <Project Path="Unity.InputSystem.DocCodeSamples.csproj" />
   <Project Path="Unity.ProBuilder.Stl.csproj" />
   <Project Path="OccaSoftware.Crosshairs.Editor.csproj" />

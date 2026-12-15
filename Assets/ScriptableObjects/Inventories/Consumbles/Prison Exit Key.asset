@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 789c1ba9495a7e1418c355d73d6dc236, type: 3}
+  m_Name: Prison Exit Key
+  m_EditorClassIdentifier: Assembly-CSharp::KeyStats
+  _itemID: 901
+  _itemValue: 5
+  _maxStackSize: 1
+  _isStackable: 0
+  _itemName: Prison Exit Key
+  _itemDescription: A key to Escape Prison
+  _itemWeight: 0.01
+  _itemCategory: 4
+  _itemIcon: {fileID: 21300000, guid: b39ffa95aa213d148b474acb80baa06c, type: 3}
+  _itemRarity: 0
+  _keyID: 901
