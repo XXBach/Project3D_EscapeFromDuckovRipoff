@@ -40,4 +40,6 @@ public class ItemIdentifier : ScriptableObject
     public Category ItemCategory => _itemCategory;
     public Sprite ItemIcon => _itemIcon;
     public Rarity ItemRarity => _itemRarity;
+    /// <summary>Mô tả chỉ số riêng của từng loại item (tooltip dùng). Mặc định rỗng.</summary>
+    public virtual string GetStatsDescription() => string.Empty;
 }

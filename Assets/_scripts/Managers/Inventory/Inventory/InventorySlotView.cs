@@ -163,15 +163,33 @@ public class InventorySlotView : MonoBehaviour,
         if (eventData.button != PointerEventData.InputButton.Right || _belongInventory == null) return;
         if (InventoryPanelManager.Instance == null) return;
 
-        // Ưu tiên panel phải (stash/xác). Không có thì lắp/tháo trang bị (balo <-> ô trang bị)
+        // Ưu tiên panel phải (stash/xác). Không có thì thử dùng consumable, rồi mới tới lắp/tháo trang bị
         Inventory other = InventoryPanelManager.Instance.GetOtherInventory(_belongInventory);
+        if (other == null && TryUseConsumable()) return;
         if (other == null) other = InventoryPanelManager.Instance.GetEquipmentCounterpart(_belongInventory);
         if (other == null) return;
 
         if (InventoryTooltip.Instance != null) InventoryTooltip.Instance.Hide();
         InventoryTransferService.QuickTransfer(_belongInventory, _slotIndex, other);
     }
+    /// <returns>true nếu ô này là consumable trong balo người chơi (đã xử lý, dù dùng được hay không).</returns>
+    private bool TryUseConsumable()
+    {
+        InventoryOwner backpack = InventoryOwner.PlayerBackpack;
+        if (backpack == null || _belongInventory != backpack.Inventory) return false;
 
+        ItemInstance item = _belongInventory.GetItemAt(_slotIndex);
+        if (item == null || !(item.Definition is ConsumableStats consumable)) return false;
+
+        if (consumable.Use(backpack.Character))
+        {
+            item.SetStack(item.Stack - 1);
+            if (item.Stack <= 0) _belongInventory.SetSlot(_slotIndex, null);
+            else _belongInventory.NotifyChanged(_slotIndex);
+            if (InventoryTooltip.Instance != null) InventoryTooltip.Instance.Hide();
+        }
+        return true;
+    }
     // ------------------------------------------------------------------ Tooltip
     public void OnPointerEnter(PointerEventData eventData)
     {

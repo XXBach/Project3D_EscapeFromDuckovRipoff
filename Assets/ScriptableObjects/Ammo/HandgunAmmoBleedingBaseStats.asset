@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 99d9a617a107cb74a8b8b1a93d2d504d, type: 3}
   m_Name: HandgunAmmoBleedingBaseStats
   m_EditorClassIdentifier: Assembly-CSharp::AmmoBaseStats
-  _itemID: 595
+  _itemID: 1000
   _itemValue: 5
   _maxStackSize: 240
   _isStackable: 1

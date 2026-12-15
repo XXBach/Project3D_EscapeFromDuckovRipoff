@@ -31,6 +31,7 @@ public class CharacterDataManager : MonoBehaviour, ISpeedSource, IDamageable
     public bool IsInvincible => _isInvincible;
     public bool IsDead => _isDead;
     public CharacterBaseStats BaseStats => _charBaseStats;
+    public StatusEffectController StatusEffects => _statusEffects;
 
 
     private void Awake()
@@ -50,7 +51,8 @@ public class CharacterDataManager : MonoBehaviour, ISpeedSource, IDamageable
             Bus<Aim>.OnEvent += HandleAim;
             Bus<Dodge>.OnEvent += HandleDodge;
         }
-        _armor ??= GetComponent<CharacterArmor>();                       // null = giáp 0
+        if (_armor == null) _armor = GetComponent<CharacterArmor>();
+        if (_armor == null) _armor = gameObject.AddComponent<CharacterArmor>();  
         _statusEffects ??= GetComponent<StatusEffectController>();
         if (_statusEffects == null) _statusEffects = gameObject.AddComponent<StatusEffectController>();
     }

@@ -17,9 +17,11 @@ MonoBehaviour:
   _numberOfColumns: 3
   _isWeightBased: 0
   _maxWeight: 0
-  _slotFilters: 010000000100000001000000
-  _slotTypes: 010000000100000002000000
+  _slotFilters: 0100000001000000010000000300000003000000
+  _slotTypes: 0100000001000000020000000300000004000000
   _slotLabels:
   - Main Gun
   - Secondary Gun
   - Melee Weapon
+  - Head Armor
+  - Body Armor

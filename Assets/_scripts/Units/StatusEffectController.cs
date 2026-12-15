@@ -36,6 +36,31 @@ public class StatusEffectController : MonoBehaviour
     }
 
     public void ClearAll() => _effects.Clear();     // dùng cho băng gạc sau này
+    public bool IsBleeding
+    {
+        get
+        {
+            for (int i = 0; i < _effects.Count; i++)
+                if (_effects[i] is BleedingEffect) return true;
+            return false;
+        }
+    }
+
+    /// <returns>true nếu đang chảy máu và đã cầm được.</returns>
+    public bool StopBleeding()
+    {
+        bool removed = false;
+        for (int i = _effects.Count - 1; i >= 0; i--)
+        {
+            if (_effects[i] is BleedingEffect) { _effects.RemoveAt(i); removed = true; }
+        }
+        if (removed)
+        {
+            _debugBleedStacks = 0;
+            Bus<BleedChanged>.Raise(new BleedChanged(_owner, 0));
+        }
+        return removed;
+    }
 
     private void Update()
     {

@@ -4,7 +4,9 @@ public enum EquipSlotType
 {
     Any = 0,       // nhận mọi loại
     Firearm = 1,   // chỉ nhận FireArmsBaseStats (súng)
-    Melee = 2      // chỉ nhận MeleeBaseStats (cận chiến)
+    Melee = 2,     // chỉ nhận MeleeBaseStats (cận chiến)
+    HeadArmor = 3,   // chỉ nhận ArmorStats có Zone = Head
+    BodyArmor = 4    // chỉ nhận ArmorStats có Zone = Body
 }
 
 [CreateAssetMenu(fileName = "InventoryConfig", menuName = "Scriptable Objects/InventoryConfig")]

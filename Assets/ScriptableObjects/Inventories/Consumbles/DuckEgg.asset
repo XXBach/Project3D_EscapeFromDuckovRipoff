@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 095ba308a07f8bc48aa29c285c4960f1, type: 3}
+  m_Script: {fileID: 11500000, guid: dd9b664d301a1574cb613e60e197a28e, type: 3}
   m_Name: DuckEgg
   m_EditorClassIdentifier: Assembly-CSharp::ItemIdentifier
   _itemID: 84
@@ -22,3 +22,7 @@ MonoBehaviour:
   _itemCategory: 4
   _itemIcon: {fileID: 21300000, guid: 97f65a2d452c86b4e8ead21e9e1dad8d, type: 3}
   _itemRarity: 0
+  _healAmount: 10
+  _hungerRestore: 20
+  _thirstRestore: 0
+  _stopsBleeding: 0

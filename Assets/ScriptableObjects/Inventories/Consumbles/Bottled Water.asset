@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 095ba308a07f8bc48aa29c285c4960f1, type: 3}
+  m_Script: {fileID: 11500000, guid: dd9b664d301a1574cb613e60e197a28e, type: 3}
   m_Name: Bottled Water
   m_EditorClassIdentifier: Assembly-CSharp::ItemIdentifier
   _itemID: 107
@@ -22,3 +22,7 @@ MonoBehaviour:
   _itemCategory: 4
   _itemIcon: {fileID: 21300000, guid: edc7dc4a8b2e3a242bdb36099ab659d7, type: 3}
   _itemRarity: 1
+  _healAmount: 0
+  _hungerRestore: 0
+  _thirstRestore: 45
+  _stopsBleeding: 0

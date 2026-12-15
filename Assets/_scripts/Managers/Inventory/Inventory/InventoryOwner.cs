@@ -27,6 +27,7 @@ public class InventoryOwner : MonoBehaviour
     [SerializeField] private ItemDatabase _itemDatabase;
 
     private CharacterDataManager _character;
+    public CharacterDataManager Character => _character;
     private bool _dirty;
 
     /// <summary>Balo / trang bị của người chơi, để script khác (súng, UI) truy cập nhanh.</summary>

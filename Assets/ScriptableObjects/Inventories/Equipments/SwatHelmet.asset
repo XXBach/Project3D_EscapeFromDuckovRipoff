@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 286026ac39d2bc445bc1ac374d2d0366, type: 3}
+  m_Name: SwatHelmet
+  m_EditorClassIdentifier: Assembly-CSharp::ArmorStats
+  _itemID: 1002
+  _itemValue: 1774
+  _maxStackSize: 1
+  _isStackable: 0
+  _itemName: Motorcycle Helmet
+  _itemDescription: Provides basic ballistic protection.
+  _itemWeight: 1.2
+  _itemCategory: 3
+  _itemIcon: {fileID: 21300000, guid: 46729a13479dec6468ed372768620c97, type: 3}
+  _itemRarity: 1
+  _zone: 1
+  _armorValue: 30

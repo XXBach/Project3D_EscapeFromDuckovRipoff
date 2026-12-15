@@ -51,6 +51,8 @@ public class Inventory
         {
             case EquipSlotType.Firearm: return item.Definition is FireArmsBaseStats;
             case EquipSlotType.Melee: return item.Definition is MeleeBaseStats;
+            case EquipSlotType.HeadArmor: return item.Definition is ArmorStats h && h.Zone == HitZoneType.Head;
+            case EquipSlotType.BodyArmor: return item.Definition is ArmorStats b && b.Zone == HitZoneType.Body;
             default: return true;
         }
     }

@@ -59,10 +59,14 @@ public class InventoryTooltip : MonoBehaviour
         ItemIdentifier def = item.Definition;
         string color = ColorUtility.ToHtmlStringRGB(ItemVisuals.GetRarityColor(def.ItemRarity));
 
+        string extra = def.GetStatsDescription();
+        string extraLine = string.IsNullOrEmpty(extra) ? string.Empty : $"<color=#8FD3FF>{extra}</color>\n";
+
         _text.text =
             $"<b><color=#{color}>{def.ItemName}</color></b>\n" +
             $"<size=80%><color=#{color}>{ItemVisuals.GetRarityName(def.ItemRarity)}</color></size>\n" +
             $"{def.ItemDescription}\n" +
+            extraLine +
             $"<size=80%><color=#BBBBBB>Cân nặng: {def.ItemWeight:0.##} kg  |  Giá trị: {def.ItemValue}</color></size>";
 
         gameObject.SetActive(true);
