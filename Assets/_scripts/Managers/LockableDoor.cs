@@ -1,11 +1,11 @@
 using UnityEngine;
 
 /// <summary>
-/// Cửa có bản lề (HingeJoint), mở/đóng bằng phím F qua Interactor (giống InventoryContainer).
+/// Cửa xoay quanh pivot của chính object này (không dùng Joint), mở/đóng bằng phím F qua Interactor.
 /// Khóa: cần chìa KeyItemStats có KeyId trùng Required Key Id nằm trong balo người chơi.
-/// Motor của HingeJoint luôn đẩy cửa về góc mở hoặc góc đóng, giới hạn (limits) giữ cửa dừng đúng chỗ.
+/// Rigidbody kinematic giúp collider của cửa di chuyển đúng với vật lý (Player không đi xuyên qua).
 /// </summary>
-[RequireComponent(typeof(Rigidbody), typeof(HingeJoint))]
+[RequireComponent(typeof(Rigidbody))]
 public class LockableDoor : MonoBehaviour, IInteractable
 {
     [Header("Lock")]
@@ -16,11 +16,11 @@ public class LockableDoor : MonoBehaviour, IInteractable
     [SerializeField] private bool _consumeKey;
     [SerializeField] private bool _startOpen;
 
-    [Header("Hinge")]
-    [Tooltip("Góc mở (độ). Âm = mở về phía ngược lại")]
+    [Header("Rotation")]
+    [Tooltip("Góc mở (độ) quanh trục Y local của pivot. Âm = mở về phía ngược lại")]
     [SerializeField] private float _openAngle = 90f;
-    [SerializeField] private float _motorSpeed = 180f;
-    [SerializeField] private float _motorForce = 500f;
+    [Tooltip("Tốc độ xoay (độ/giây)")]
+    [SerializeField] private float _openSpeed = 150f;
 
     [Header("Prompt")]
     [SerializeField] private string _openPrompt = "Mở cửa";
@@ -30,7 +30,8 @@ public class LockableDoor : MonoBehaviour, IInteractable
     [SerializeField] private float _messageDuration = 1.5f;
 
     private Rigidbody _rb;
-    private HingeJoint _hinge;
+    private Quaternion _closedLocalRotation;
+    private float _currentAngle;
     private bool _isOpen;
     private string _message;
     private float _messageUntil;
@@ -51,25 +52,34 @@ public class LockableDoor : MonoBehaviour, IInteractable
     private void Awake()
     {
         _rb = GetComponent<Rigidbody>();
-        _hinge = GetComponent<HingeJoint>();
+        _rb.isKinematic = true;
         _rb.interpolation = RigidbodyInterpolation.Interpolate;
 
-        _hinge.useLimits = true;
-        _hinge.useMotor = true;
-        JointLimits limits = _hinge.limits;
-        limits.min = Mathf.Min(0f, _openAngle);
-        limits.max = Mathf.Max(0f, _openAngle);
-        _hinge.limits = limits;
-
+        _closedLocalRotation = transform.localRotation;
         _isOpen = _startOpen && !_isLocked;
-        ApplyMotor();
+        _currentAngle = _isOpen ? _openAngle : 0f;
+        ApplyRotation();
+    }
+
+    private void FixedUpdate()
+    {
+        float target = _isOpen ? _openAngle : 0f;
+        if (Mathf.Approximately(_currentAngle, target)) return;
+
+        _currentAngle = Mathf.MoveTowards(_currentAngle, target, _openSpeed * Time.fixedDeltaTime);
+        ApplyRotation();
+    }
+
+    private void ApplyRotation()
+    {
+        Quaternion parent = transform.parent != null ? transform.parent.rotation : Quaternion.identity;
+        _rb.MoveRotation(parent * _closedLocalRotation * Quaternion.Euler(0f, _currentAngle, 0f));
     }
 
     public void Interact(GameObject interactor)
     {
         if (_isLocked && !TryUnlock()) return;
         _isOpen = !_isOpen;
-        ApplyMotor();
     }
 
     private bool TryUnlock()
@@ -99,21 +109,10 @@ public class LockableDoor : MonoBehaviour, IInteractable
         return null;
     }
 
-    private void ApplyMotor()
-    {
-        float dir = Mathf.Sign(_openAngle);
-        JointMotor motor = _hinge.motor;
-        motor.targetVelocity = (_isOpen ? dir : -dir) * _motorSpeed;
-        motor.force = _motorForce;
-        motor.freeSpin = false;
-        _hinge.motor = motor;
-        _rb.WakeUp();       // Rigidbody đang ngủ sẽ không phản ứng với motor
-    }
-
     /// <summary>Gọi từ script khác (công tắc, event...) để khóa lại cửa.</summary>
     public void Lock()
     {
         _isLocked = true;
-        if (_isOpen) { _isOpen = false; ApplyMotor(); }
+        _isOpen = false;
     }
 }

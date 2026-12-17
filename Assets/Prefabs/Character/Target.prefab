@@ -779,7 +779,7 @@ MonoBehaviour:
     m_Bits: 128
   _obstacle:
     serializedVersion: 2
-    m_Bits: 256
+    m_Bits: 1280
   _patrolWaitTime: 1
   _player: {fileID: 0}
   _closeSenseRadius: 2.5

@@ -32,7 +32,7 @@ Transform:
   - {fileID: 1009406409555343144}
   - {fileID: 6123958782804828024}
   - {fileID: 5828197146048611787}
-  - {fileID: 8472735103765656156}
+  - {fileID: 1427967377209797010}
   - {fileID: 8741147158839290238}
   - {fileID: 3708542181215349028}
   - {fileID: 3880290340901404654}
@@ -4287,6 +4287,38 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 0}
+--- !u!1 &5729761957662275472
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1427967377209797010}
+  m_Layer: 0
+  m_Name: DoorPivot
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1427967377209797010
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5729761957662275472}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 9.241, y: -1.132, z: 1.27}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 8472735103765656156}
+  m_Father: {fileID: 1610518447583145068}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7487383936882401708
 GameObject:
   m_ObjectHideFlags: 0
@@ -7712,7 +7744,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 1610518447583145068}
+    m_TransformParent: {fileID: 1427967377209797010}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 4a8d627850a4aa1438630aefff20fe65, type: 3}
       propertyPath: m_LocalScale.x
@@ -7724,15 +7756,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4a8d627850a4aa1438630aefff20fe65, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 9.270981
+      value: 0.029981613
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4a8d627850a4aa1438630aefff20fe65, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.107
+      value: 0.024999976
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4a8d627850a4aa1438630aefff20fe65, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.29000092
+      value: -0.98
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4a8d627850a4aa1438630aefff20fe65, type: 3}
       propertyPath: m_LocalRotation.w

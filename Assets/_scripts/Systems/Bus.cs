@@ -21,7 +21,11 @@ public struct CharacterHungryAndThirsty : IEvent
     public CharacterHungryAndThirsty(CharacterDataManager character) => _character = character;
 }
 public struct GameOver : IEvent { }
-public struct AttackTriggered : IEvent { }
+public struct AttackTriggered : IEvent
+{
+    public readonly bool _isFirstPress;   // true ở frame vừa bấm chuột (Manual / Burst chỉ nhận frame này)
+    public AttackTriggered(bool isFirstPress = false) => _isFirstPress = isFirstPress;
+}
 public struct ReloadStarted : IEvent { 
     public readonly float _duration;
     public ReloadStarted(float duration) => _duration = duration;

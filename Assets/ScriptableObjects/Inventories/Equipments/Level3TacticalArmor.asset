@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 286026ac39d2bc445bc1ac374d2d0366, type: 3}
   m_Name: Level3TacticalArmor
   m_EditorClassIdentifier: Assembly-CSharp::ArmorStats
-  _itemID: 1003
+  _itemID: 1005
   _itemValue: 1700
   _maxStackSize: 1
   _isStackable: 0

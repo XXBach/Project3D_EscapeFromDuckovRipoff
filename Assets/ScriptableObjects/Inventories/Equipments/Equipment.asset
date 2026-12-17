@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Equipment
   m_EditorClassIdentifier: Assembly-CSharp::InventoryConfig
   _inventoryName: Equipment
-  _inventorySize: 3
-  _numberOfColumns: 3
+  _inventorySize: 5
+  _numberOfColumns: 5
   _isWeightBased: 0
   _maxWeight: 0
   _slotFilters: 0100000001000000010000000300000003000000

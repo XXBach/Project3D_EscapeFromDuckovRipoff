@@ -59,7 +59,12 @@ public class EquipmentController : MonoBehaviour
             case BodyArmorSlot: ApplyArmor(HitZoneType.Body, def); break;
         }
     }
-
+    /// <summary>Trả đạn trong băng của cả 2 súng về balo (gọi ngay trước khi lưu).</summary>
+    public void ReturnMagazinesToBackpack()
+    {
+        if (_primaryGun != null) _primaryGun.ReturnMagazineToBackpack();
+        if (_secondaryGun != null) _secondaryGun.ReturnMagazineToBackpack();
+    }
     private void ApplyArmor(HitZoneType zone, ItemIdentifier def)
     {
         if (_armor == null) return;

@@ -395,8 +395,8 @@ namespace StarterAssets
                 Bus<Aim>.Raise(new Aim(false));
 
             if (actions["Attack"].IsPressed() && MCState == PlayerState.Normal && _aimAllow)
-                Bus<AttackTriggered>.Raise(new AttackTriggered());
-            
+                Bus<AttackTriggered>.Raise(new AttackTriggered(actions["Attack"].WasPressedThisFrame()));
+
             if (actions["Reload"].WasPressedThisFrame() && MCState == PlayerState.Normal && _aimAllow)
                 Bus<Reload>.Raise(new Reload());
         }

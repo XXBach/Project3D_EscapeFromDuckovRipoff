@@ -47,6 +47,7 @@ public class PlayerGunBehavior : MonoBehaviour, IAimSource, ISpeedModifierSource
     private float _baseSpread;
     private bool _hasWeapon;
     private bool _ammoInitialized;
+    private bool _isBursting;
 
     private static readonly RaycastHit[] _aimHits = new RaycastHit[16];
 
@@ -96,6 +97,7 @@ public class PlayerGunBehavior : MonoBehaviour, IAimSource, ISpeedModifierSource
         _isAiming = false;
         _aimProgress = 0f;
         StopAllCoroutines();
+        _isBursting = false;
     }
 
     // ------------------------------------------------------------------ Trang bị
@@ -106,6 +108,7 @@ public class PlayerGunBehavior : MonoBehaviour, IAimSource, ISpeedModifierSource
     public void SetWeapon(FireArmsBaseStats stats)
     {
         StopAllCoroutines();
+        _isBursting = false;
         if (_isReloading) Bus<ReloadStarted>.Raise(new ReloadStarted(0f));
         _isReloading = false;
 
@@ -145,7 +148,7 @@ public class PlayerGunBehavior : MonoBehaviour, IAimSource, ISpeedModifierSource
         return inv.RemoveItem(def, amount);
     }
 
-    private void ReturnMagazineToBackpack()
+    public void ReturnMagazineToBackpack()
     {
         if (!_useBackpackAmmo || _currentAmmoAmount <= 0) return;
         Inventory inv = GetBackpack();
@@ -169,7 +172,7 @@ public class PlayerGunBehavior : MonoBehaviour, IAimSource, ISpeedModifierSource
     // ------------------------------------------------------------------ Reload
     public void HandleReload(Reload reloadEvent)
     {
-        if (!_hasWeapon || _isReloading) return;
+        if (!_hasWeapon || _isReloading || _isBursting) return;
         if (_currentAmmoAmount >= _usingGun.EffectiveStats.CurrentMagazineCapacity) return;   // băng đã đầy
         if (GetReserveBulletAmount() == 0) return;                                            // hết đạn dự trữ
         StartCoroutine(ReloadCoroutine());
@@ -198,17 +201,30 @@ public class PlayerGunBehavior : MonoBehaviour, IAimSource, ISpeedModifierSource
     public void HandleShoot(AttackTriggered shootEvent)
     {
         if (!_hasWeapon || _usingBullet.BaseStats == null) return;
-        if (Time.time < _nearestAvailableShootingTime || _isReloading)
+        if (Time.time < _nearestAvailableShootingTime || _isReloading || _isBursting)
         {
             return;
         }
+
+        FireMode mode = _usingGun.BaseStats.FireMode;
+        // Manual / Burst chỉ nhận lần bấm đầu tiên, giữ chuột không bắn tiếp
+        if (mode != FireMode.Auto && !shootEvent._isFirstPress) return;
+
         _nearestAvailableShootingTime = Time.time + _cooldownTime;
-        _lastShotTime = Time.time;
         if (_currentAmmoAmount <= 0)
         {
             Bus<Reload>.Raise();
             return;
         }
+
+        if (mode == FireMode.Burst) StartCoroutine(BurstCoroutine());
+        else FireOneShot();
+    }
+
+    /// <summary>Một phát bắn: spawn đạn, tiếng động, trừ đạn, âm thanh, giật.</summary>
+    private void FireOneShot()
+    {
+        _lastShotTime = Time.time;
         Vector3 gunDirection = GetShotDirection(_bulletSpawnPoint.position);
         BulletManager.Instance.Spawn(_bulletSpawnPoint.position, gunDirection, _usingBullet.BaseStats.Speed * _usingGun.BaseStats.BulletSpeed, _usingGun.EffectiveStats.CurrentRange, CalculateShootingDamage(), _usingBullet.BaseStats, _ownerDomain, _usingGun.EffectiveStats.CurrentCritDamageMultiplier, _usingGun.EffectiveStats.CurrentChanceToBleed);
         NoiseEmitted.Emit(_bulletSpawnPoint.position, _usingGun.BaseStats.SoundRange, _ownerDomain);
@@ -219,6 +235,21 @@ public class PlayerGunBehavior : MonoBehaviour, IAimSource, ISpeedModifierSource
         }
         if (_weaponAudioSource != null && _shootingSound != null) _weaponAudioSource.PlayOneShot(_shootingSound);
         if (!CheatFlags.NoRecoil) ApplyRecoilKick();
+    }
+
+    private IEnumerator BurstCoroutine()
+    {
+        _isBursting = true;
+        int count = Mathf.Max(1, _usingGun.BaseStats.BurstCount);
+        float interval = Mathf.Max(0.01f, _usingGun.BaseStats.BurstInterval);
+        for (int i = 0; i < count; i++)
+        {
+            if (!_hasWeapon || _isReloading || _currentAmmoAmount <= 0) break;   // hết đạn giữa loạt thì dừng
+            FireOneShot();
+            if (i < count - 1) yield return new WaitForSeconds(interval);
+        }
+        _nearestAvailableShootingTime = Time.time + _cooldownTime;   // cooldown tính từ lúc kết thúc loạt
+        _isBursting = false;
     }
     public void HandleAim(Aim aimEvent)
     {

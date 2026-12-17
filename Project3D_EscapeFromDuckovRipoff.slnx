@@ -71,11 +71,16 @@
   <Project Path="UnityTechnologies.ParticlePack.Editor.csproj" />
   <Project Path="Unity.Behavior.Serialization.Editor.csproj" />
   <Project Path="glTFast.dots.csproj" />
+  <Project Path="VoxelLabs.UltimatePreview.CustomPreview.csproj" />
   <Project Path="Unity.InputSystem.DocCodeSamples.csproj" />
   <Project Path="Unity.ProBuilder.Stl.csproj" />
+  <Project Path="VoxelLabs.Shared.UIElements.csproj" />
   <Project Path="OccaSoftware.Crosshairs.Editor.csproj" />
   <Project Path="Unity.VisualScripting.DocCodeExamples.csproj" />
   <Project Path="URPWizard.csproj" />
   <Project Path="Unity.AI.Navigation.Samples.Initialization.Editor.csproj" />
+  <Project Path="VoxelLabs.UltimatePreview.Lib.csproj" />
   <Project Path="Unity.PlasticSCM.Editor.Entities.csproj" />
+  <Project Path="VoxelLabs.Shared.Lib.csproj" />
+  <Project Path="VoxelLabs.UltimatePreview.UIElements.csproj" />
 </Solution>

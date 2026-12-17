@@ -35,8 +35,10 @@ public class EnemyGunBehavior : MonoBehaviour, IEnemyWeapon
     private float _nearestAvailableShootingTime;
     private bool _isReloading;
     private bool _isReady;
+    private bool _isBursting;
+    private Coroutine _burstRoutine;
 
-    public bool CanAttack => _isReady && !_isReloading && Time.time >= _nearestAvailableShootingTime;
+    public bool CanAttack => _isReady && !_isReloading && !_isBursting && Time.time >= _nearestAvailableShootingTime;
 
     public float GetAttackRange() => _usingGun.GetAttackRange();   // CurrentRange của súng
 
@@ -61,6 +63,8 @@ public class EnemyGunBehavior : MonoBehaviour, IEnemyWeapon
     private void OnDisable()
     {
         _isReloading = false;   // coroutine tự dừng khi object bị tắt
+        _isBursting = false;
+        _burstRoutine = null;
     }
 
     public void Attack(CharacterDataManager target, Vector3 aimPoint)
@@ -80,6 +84,13 @@ public class EnemyGunBehavior : MonoBehaviour, IEnemyWeapon
 
         _nearestAvailableShootingTime = Time.time + _cooldownTime;
 
+        // Auto và Manual giống nhau với enemy: AI chỉ bắn tối đa 1 viên mỗi cooldown. Chỉ Burst khác.
+        if (_usingGun.BaseStats.FireMode == FireMode.Burst) _burstRoutine = StartCoroutine(BurstCoroutine(target, aimPoint));
+        else FireOneShot(aimPoint);
+    }
+
+    private void FireOneShot(Vector3 aimPoint)
+    {
         Vector3 origin = _bulletSpawnPoint != null ? _bulletSpawnPoint.position : transform.position;
         Vector3 direction = GetShotDirection(origin, aimPoint);
         Domain ownerDomain = _owner != null ? _owner.GetDomain() : Domain.Enemy;
@@ -101,9 +112,29 @@ public class EnemyGunBehavior : MonoBehaviour, IEnemyWeapon
         if (_currentAmmoAmount <= 0) StartReload();   // hết đạn thì tự reload
     }
 
+    private IEnumerator BurstCoroutine(CharacterDataManager target, Vector3 aimPoint)
+    {
+        _isBursting = true;
+        Vector3 aimOffset = target != null ? aimPoint - target.transform.position : Vector3.zero;
+        int count = Mathf.Max(1, _usingGun.BaseStats.BurstCount);
+        float interval = Mathf.Max(0.01f, _usingGun.BaseStats.BurstInterval);
+        for (int i = 0; i < count; i++)
+        {
+            if (_isReloading || _currentAmmoAmount <= 0) break;
+            Vector3 point = target != null ? target.transform.position + aimOffset : aimPoint;   // bám theo mục tiêu đang di chuyển
+            FireOneShot(point);
+            if (i < count - 1) yield return new WaitForSeconds(interval);
+        }
+        _nearestAvailableShootingTime = Time.time + _cooldownTime;
+        _isBursting = false;
+        _burstRoutine = null;
+    }
+
     public void Cancel()
     {
-        // Súng không có đòn nào đang diễn ra dở dang (đạn đã bắn do BulletManager quản lý), nên không cần làm gì.
+        if (_burstRoutine != null) StopCoroutine(_burstRoutine);
+        _burstRoutine = null;
+        _isBursting = false;
     }
 
     private void StartReload()

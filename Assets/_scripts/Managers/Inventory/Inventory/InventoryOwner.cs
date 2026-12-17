@@ -3,7 +3,7 @@ using UnityEngine;
 
 /// <summary>
 /// Gắn lên object sở hữu một Inventory: Player (balo), HideoutStash, Enemy, LootContainer.
-/// Tạo Inventory từ InventoryConfig ở Awake.
+/// Tạo Inventory từ InventoryConfig ở Awake. KHÔNG tự lưu: chỉ ghi file khi SaveNow()/SaveAll() được gọi (checkpoint).
 /// </summary>
 public class InventoryOwner : MonoBehaviour
 {
@@ -17,25 +17,31 @@ public class InventoryOwner : MonoBehaviour
     [SerializeField] private InventoryConfig _config;
     [Tooltip("Bật cho balo của người chơi: panel trái, đồng bộ cân nặng")]
     [SerializeField] private bool _isPlayerBackpack;
-    [Tooltip("Bật cho inventory trang bị của người chơi (3 ô: súng chính, súng phụ, cận chiến)")]
+    [Tooltip("Bật cho inventory trang bị của người chơi")]
     [SerializeField] private bool _isPlayerEquipment;
     [SerializeField] private List<StartingItem> _startingItems = new List<StartingItem>();
 
     [Header("Lưu / Tải (để trống Save Id = không lưu)")]
-    [Tooltip("vd: backpack, stash. Xác enemy KHÔNG được lưu nên để trống")]
+    [Tooltip("vd: backpack, equipment, stash. Chỉ được GHI ở checkpoint (GameSceneLoader), không tự lưu. Rương loot / xác enemy để trống")]
     [SerializeField] private string _saveId;
     [SerializeField] private ItemDatabase _itemDatabase;
 
+    private static readonly List<InventoryOwner> _persistentOwners = new List<InventoryOwner>();
+
     private CharacterDataManager _character;
     public CharacterDataManager Character => _character;
-    private bool _dirty;
 
     /// <summary>Balo / trang bị của người chơi, để script khác (súng, UI) truy cập nhanh.</summary>
     public static InventoryOwner PlayerBackpack { get; private set; }
     public static InventoryOwner PlayerEquipment { get; private set; }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void ResetStatics() { PlayerBackpack = null; PlayerEquipment = null; }
+    private static void ResetStatics()
+    {
+        PlayerBackpack = null;
+        PlayerEquipment = null;
+        _persistentOwners.Clear();
+    }
 
     public Inventory Inventory { get; private set; }
     public bool IsPlayerBackpack => _isPlayerBackpack;
@@ -53,21 +59,34 @@ public class InventoryOwner : MonoBehaviour
 
         bool loaded = IsPersistent && InventorySaveSystem.TryLoad(_saveId, Inventory, _itemDatabase);
         if (!loaded) AddStartingItems();
+        if (IsPersistent) _persistentOwners.Add(this);
     }
 
     private void Start() => SyncWeight();
 
     private void OnEnable() => Bus<InventoryChanged>.OnEvent += HandleInventoryChanged;
+    private void OnDisable() => Bus<InventoryChanged>.OnEvent -= HandleInventoryChanged;   // không lưu ở đây nữa
 
-    private void OnDisable()
+    private void OnDestroy()
     {
-        Bus<InventoryChanged>.OnEvent -= HandleInventoryChanged;
-        SaveIfDirty();
+        _persistentOwners.Remove(this);
+        if (PlayerBackpack == this) PlayerBackpack = null;
+        if (PlayerEquipment == this) PlayerEquipment = null;
     }
 
-    private void OnApplicationQuit() => SaveIfDirty();
+    // ------------------------------------------------------------------ Lưu (chỉ gọi ở checkpoint)
+    public void SaveNow()
+    {
+        if (!IsPersistent || Inventory == null) return;
+        InventorySaveSystem.Save(_saveId, Inventory);
+    }
 
-    private void LateUpdate() => SaveIfDirty();     // gom nhiều thay đổi trong 1 frame thành 1 lần ghi file
+    /// <summary>Ghi mọi inventory có Save Id đang tồn tại trong scene hiện tại.</summary>
+    public static void SaveAll()
+    {
+        for (int i = 0; i < _persistentOwners.Count; i++)
+            if (_persistentOwners[i] != null) _persistentOwners[i].SaveNow();
+    }
 
     /// <summary>Dùng khi enemy chết: túi loot nhận NGUYÊN inventory của enemy (cùng instance, không copy).</summary>
     public void SetInventory(Inventory inventory)
@@ -88,7 +107,6 @@ public class InventoryOwner : MonoBehaviour
     {
         if (e._inventory != Inventory) return;
         if (_isPlayerBackpack || _isPlayerEquipment) SyncWeight();
-        if (IsPersistent) _dirty = true;
     }
 
     // Cân nặng nhân vật = balo + trang bị đang mang (không tính stash và xác enemy)
@@ -100,19 +118,6 @@ public class InventoryOwner : MonoBehaviour
         if (PlayerBackpack != null && PlayerBackpack.Inventory != null) total += PlayerBackpack.Inventory.GetCurrentWeight();
         if (PlayerEquipment != null && PlayerEquipment.Inventory != null) total += PlayerEquipment.Inventory.GetCurrentWeight();
         _character.SetCurrentWeight(total);
-    }
-
-    private void OnDestroy()
-    {
-        if (PlayerBackpack == this) PlayerBackpack = null;
-        if (PlayerEquipment == this) PlayerEquipment = null;
-    }
-
-    private void SaveIfDirty()
-    {
-        if (!_dirty || !IsPersistent || Inventory == null) return;
-        _dirty = false;
-        InventorySaveSystem.Save(_saveId, Inventory);
     }
 
     [ContextMenu("Delete Save File")]

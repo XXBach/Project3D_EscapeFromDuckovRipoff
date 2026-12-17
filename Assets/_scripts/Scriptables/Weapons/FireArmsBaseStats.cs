@@ -33,6 +33,13 @@ public class FireArmsBaseStats : ItemIdentifier
     [SerializeField] private float _maxSpread;
     [SerializeField] private float _recoilToDegreesCoefficient;
 
+    [Header("Fire Mode")]
+    [SerializeField] private FireMode _fireMode = FireMode.Auto;
+    [Tooltip("Chỉ dùng khi Fire Mode = Burst: số viên mỗi loạt")]
+    [SerializeField] private int _burstCount = 3;
+    [Tooltip("Chỉ dùng khi Fire Mode = Burst: giây giữa 2 viên trong 1 loạt. Với Burst, FireRate = số loạt/giây tối đa")]
+    [SerializeField] private float _burstInterval = 0.06f;
+
     public float BaseDamage { get { return _baseDamage; } }
     public float OverRangeMultiplier { get { return _overRangeMultiplier; } }
     public float FireRate { get { return _fireRate; } }
@@ -58,5 +65,8 @@ public class FireArmsBaseStats : ItemIdentifier
     public float MaxSpread { get { return _maxSpread; } }
     public float RecoilToDegreesCoefficient { get { return _recoilToDegreesCoefficient; } }
     public List<AmmoBaseStats> CompatibleAmmo { get { return _compatibleAmmo; } }
+    public FireMode FireMode { get { return _fireMode; } }
+    public int BurstCount { get { return _burstCount; } }
+    public float BurstInterval { get { return _burstInterval; } }
 
 }

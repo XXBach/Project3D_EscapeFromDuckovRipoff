@@ -48,3 +48,6 @@ MonoBehaviour:
   _recoilRecoveryDelay: 0.5
   _maxSpread: 6
   _recoilToDegreesCoefficient: 0.03
+  _fireMode: 1
+  _burstCount: 3
+  _burstInterval: 0.06

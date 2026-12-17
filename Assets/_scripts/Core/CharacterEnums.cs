@@ -24,3 +24,9 @@ public enum EnemyState
     Dead = 4,
     Return = 5     // quay về điểm xuất phát
 }
+public enum FireMode
+{
+    Auto = 0,      // giữ chuột bắn liên tục (mặc định, giữ hành vi cũ)
+    Manual = 1,    // mỗi lần bấm 1 viên
+    Burst = 2      // mỗi lần bấm 1 loạt
+}
