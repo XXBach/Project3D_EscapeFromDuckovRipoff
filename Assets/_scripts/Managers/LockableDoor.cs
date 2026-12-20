@@ -78,8 +78,9 @@ public class LockableDoor : MonoBehaviour, IInteractable
 
     public void Interact(GameObject interactor)
     {
-        if (_isLocked && !TryUnlock()) return;
+        if (_isLocked && !TryUnlock()) { Bus<Interacting>.Raise(new Interacting(false)); return; }
         _isOpen = !_isOpen;
+        Bus<Interacting>.Raise(new Interacting(true));
     }
 
     private bool TryUnlock()

@@ -138,10 +138,15 @@ public struct NoiseEmitted : IEvent
         if (radius <= 0f) return;
         Bus<NoiseEmitted>.Raise(new NoiseEmitted(position, radius, domain));
     }
-    public struct BleedChanged : IEvent
-    {
-        public readonly CharacterDataManager _character;
-        public readonly int _stacks;        // 0 = hết chảy máu
-        public BleedChanged(CharacterDataManager character, int stacks) { _character = character; _stacks = stacks; }
-    }
+}
+public struct BleedChanged : IEvent
+{
+    public readonly CharacterDataManager _character;
+    public readonly int _stacks;        // 0 = hết chảy máu
+    public BleedChanged(CharacterDataManager character, int stacks) { _character = character; _stacks = stacks; }
+}
+public struct Interacting : IEvent
+{
+    public readonly bool _isInteracting;
+    public Interacting(bool isInteracting) => _isInteracting = isInteracting;
 }

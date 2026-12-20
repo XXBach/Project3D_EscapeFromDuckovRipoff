@@ -22,6 +22,7 @@ namespace StarterAssets
         [Header("Player")]
         [Tooltip("Speed source class")]
         public ISpeedSource SpeedSource;
+        [SerializeField] private Animator _animator;
 
         [Tooltip("How fast the character turns to face movement direction")]
         [Range(0.0f, 0.3f)]
@@ -124,16 +125,16 @@ namespace StarterAssets
         private float _fallTimeoutDelta;
 
         // animation IDs
-        private int _animIDSpeed;
-        private int _animIDGrounded;
-        private int _animIDJump;
-        private int _animIDFreeFall;
-        private int _animIDMotionSpeed;
+        private int _animIDWalk;
+        private int _animIDIdle;
+        private int _animIDSprint;
+        private int _animIDDodge;
+        private int _animIDInteract;
 
 #if ENABLE_INPUT_SYSTEM
         private PlayerInput _playerInput;
 #endif
-        private Animator _animator;
+
         private CharacterController _controller;
         private StarterAssetsInputs _input;
         private Coroutine _dodgeRoutine;
@@ -166,7 +167,7 @@ namespace StarterAssets
         {
             _cinemachineTargetYaw = CinemachineCameraTarget.transform.rotation.eulerAngles.y;
             
-            _hasAnimator = TryGetComponent(out _animator);
+            _hasAnimator = _animator != null;
             _controller = GetComponent<CharacterController>();
             _input = GetComponent<StarterAssetsInputs>();
             SpeedSource = GetComponent<ISpeedSource>();
@@ -186,7 +187,6 @@ namespace StarterAssets
 
         private void Update()
         {
-            _hasAnimator = TryGetComponent(out _animator);
 
             JumpAndGravity();
             GroundedCheck();
@@ -211,11 +211,10 @@ namespace StarterAssets
 
         private void AssignAnimationIDs()
         {
-            _animIDSpeed = Animator.StringToHash("Speed");
-            _animIDGrounded = Animator.StringToHash("Grounded");
-            _animIDJump = Animator.StringToHash("Jump");
-            _animIDFreeFall = Animator.StringToHash("FreeFall");
-            _animIDMotionSpeed = Animator.StringToHash("MotionSpeed");
+            _animIDWalk = Animator.StringToHash("isWalking");
+            _animIDSprint = Animator.StringToHash("isSprinting");
+            _animIDDodge = Animator.StringToHash("isDodging");
+            _animIDInteract = Animator.StringToHash("isInteracting");
         }
 
         private void GroundedCheck()
@@ -229,7 +228,7 @@ namespace StarterAssets
             // update animator if using character
             if (_hasAnimator)
             {
-                _animator.SetBool(_animIDGrounded, Grounded);
+                _animator.SetBool(_animIDIdle, Grounded);
             }
         }
 
@@ -309,10 +308,17 @@ namespace StarterAssets
             _controller.Move(inputDirection * (_speed * Time.deltaTime) +
                              new Vector3(0.0f, _verticalVelocity, 0.0f) * Time.deltaTime);
 
+            //if (_hasAnimator)
+            //{
+            //    _animator.SetFloat(_animIDSpeed, _animationBlend);
+            //    _animator.SetFloat(_animIDMotionSpeed, inputMagnitude);
+            //}
             if (_hasAnimator)
             {
-                _animator.SetFloat(_animIDSpeed, _animationBlend);
-                _animator.SetFloat(_animIDMotionSpeed, inputMagnitude);
+                _animator.SetBool(_animIDWalk, _speed > 0f && _speed <= MoveSpeed);
+                Debug.Log("Anim ID Walk: " + _animIDWalk + ", Speed: " + _speed);
+                _animator.SetBool(_animIDSprint, _speed >= SprintSpeed);
+                Debug.Log("Anim ID Sprint: " + _animIDSprint + ", Speed: " + _speed);
             }
         }
 
@@ -324,11 +330,11 @@ namespace StarterAssets
                 _fallTimeoutDelta = FallTimeout;
 
                 // update animator if using character
-                if (_hasAnimator)
-                {
-                    _animator.SetBool(_animIDJump, false);
-                    _animator.SetBool(_animIDFreeFall, false);
-                }
+                //if (_hasAnimator)
+                //{
+                //    _animator.SetBool(_animIDJump, false);
+                //    _animator.SetBool(_animIDFreeFall, false);
+                //}
 
                 // stop our velocity dropping infinitely when grounded
                 if (_verticalVelocity < 0.0f)
@@ -343,10 +349,10 @@ namespace StarterAssets
                     _verticalVelocity = Mathf.Sqrt(JumpHeight * -2f * Gravity);
 
                     // update animator if using character
-                    if (_hasAnimator)
-                    {
-                        _animator.SetBool(_animIDJump, true);
-                    }
+                    //if (_hasAnimator)
+                    //{
+                    //    _animator.SetBool(_animIDJump, true);
+                    //}
                 }
 
                 // jump timeout
@@ -368,10 +374,10 @@ namespace StarterAssets
                 else
                 {
                     // update animator if using character
-                    if (_hasAnimator)
-                    {
-                        _animator.SetBool(_animIDFreeFall, true);
-                    }
+                    //if (_hasAnimator)
+                    //{
+                    //    _animator.SetBool(_animIDFreeFall, true);
+                    //}
                 }
 
                 // if we are not grounded, do not jump
@@ -447,12 +453,15 @@ namespace StarterAssets
                 prevDistance = distance;
 
                 _controller.Move(_dodgeDirection * step + Vector3.up * (_verticalVelocity * Time.deltaTime));
+                if(_hasAnimator) _animator.SetBool(_animIDDodge, true);
                 yield return null;
+                
             }
 
             if (invincible) SetInvincible(false);
             if (MCState == PlayerState.Dodge) MCState = _inventoryOpen ? PlayerState.Looting : PlayerState.Normal;
             _dodgeRoutine = null;
+            if(_hasAnimator) _animator.SetBool(_animIDDodge, false);
         }
         private static float ClampAngle(float lfAngle, float lfMin, float lfMax)
         {
@@ -583,11 +592,13 @@ namespace StarterAssets
             if (MCState == PlayerState.Dodge) MCState = PlayerState.Normal;
             Bus<InventoryStateChanged>.OnEvent -= HandleInventoryState;
             Bus<GameOver>.OnEvent -= HandleGameOver;
+            Bus<Interacting>.OnEvent -= HandleInteracting;
         }
         private void OnEnable()
         {
             Bus<InventoryStateChanged>.OnEvent += HandleInventoryState;
             Bus<GameOver>.OnEvent += HandleGameOver;
+            Bus<Interacting>.OnEvent += HandleInteracting;
         }
         private void HandleInventoryState(InventoryStateChanged e)
         {
@@ -599,6 +610,17 @@ namespace StarterAssets
                 if (MCState == PlayerState.Normal) MCState = PlayerState.Looting;
             }
             else if (MCState == PlayerState.Looting) MCState = PlayerState.Normal;
+        }
+        private void HandleInteracting(Interacting e)
+        {
+            if(!_hasAnimator) return;
+            _animator.SetBool(_animIDInteract, e._isInteracting);
+            StartCoroutine(InteratingWaitForMSecs(1.1f));
+        }
+        private IEnumerator InteratingWaitForMSecs(float seconds)
+        {
+            yield return new WaitForSeconds(seconds);
+            _animator.SetBool(_animIDInteract, false);
         }
         private void HandleGameOver(GameOver _) { MCState = PlayerState.Dead; }
     }

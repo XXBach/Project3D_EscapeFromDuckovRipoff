@@ -43,5 +43,6 @@ public class InventoryContainer : MonoBehaviour, IInteractable
         if (!CanInteract) return;
         Bus<OpenExternalInventoryRequest>.Raise(
             new OpenExternalInventoryRequest(_owner.Inventory, _title, transform, _maxOpenDistance));
+        Bus<Interacting>.Raise(new Interacting(true));
     }
 }

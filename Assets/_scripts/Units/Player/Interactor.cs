@@ -18,7 +18,6 @@ public class Interactor : MonoBehaviour
     private MonoBehaviour _currentBehaviour;     // để kiểm tra Unity-null (interface không có)
     private float _nextScanTime;
     private string _prompt = string.Empty;
-
     private void Awake() => _playerInput = GetComponent<PlayerInput>();
 
     private void Update()
