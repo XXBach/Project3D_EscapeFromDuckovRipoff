@@ -125,9 +125,9 @@ namespace StarterAssets
         private float _fallTimeoutDelta;
 
         // animation IDs
-        private int _animIDWalk;
+        private int _animIDSpeed;
         private int _animIDIdle;
-        private int _animIDSprint;
+        private int _animIDMotionSpeed;
         private int _animIDDodge;
         private int _animIDInteract;
 
@@ -211,10 +211,12 @@ namespace StarterAssets
 
         private void AssignAnimationIDs()
         {
-            _animIDWalk = Animator.StringToHash("isWalking");
-            _animIDSprint = Animator.StringToHash("isSprinting");
+            //_animIDWalk = Animator.StringToHash("isWalking");
+            //_animIDSprint = Animator.StringToHash("isSprinting");
             _animIDDodge = Animator.StringToHash("isDodging");
             _animIDInteract = Animator.StringToHash("isInteracting");
+            _animIDSpeed = Animator.StringToHash("speed");
+            _animIDMotionSpeed = Animator.StringToHash("motionSpeed");
         }
 
         private void GroundedCheck()
@@ -308,18 +310,20 @@ namespace StarterAssets
             _controller.Move(inputDirection * (_speed * Time.deltaTime) +
                              new Vector3(0.0f, _verticalVelocity, 0.0f) * Time.deltaTime);
 
-            //if (_hasAnimator)
-            //{
-            //    _animator.SetFloat(_animIDSpeed, _animationBlend);
-            //    _animator.SetFloat(_animIDMotionSpeed, inputMagnitude);
-            //}
             if (_hasAnimator)
             {
-                _animator.SetBool(_animIDWalk, _speed > 0f && _speed <= MoveSpeed);
-                Debug.Log("Anim ID Walk: " + _animIDWalk + ", Speed: " + _speed);
-                _animator.SetBool(_animIDSprint, _speed >= SprintSpeed);
-                Debug.Log("Anim ID Sprint: " + _animIDSprint + ", Speed: " + _speed);
+                _animator.SetFloat(_animIDSpeed, _animationBlend);
+                _animator.SetFloat(_animIDMotionSpeed, inputMagnitude);
             }
+            //if (_hasAnimator)
+            //{
+            //    bool hasMoveInput = _input.move != Vector2.zero;
+            //    bool isSprinting = hasMoveInput && _input.sprint;
+            //    bool isWalking = hasMoveInput && !_input.sprint;
+
+            //    _animator.SetBool(_animIDWalk, isWalking);
+            //    _animator.SetBool(_animIDSprint, isSprinting);
+            //}
         }
 
         private void JumpAndGravity()
@@ -417,13 +421,22 @@ namespace StarterAssets
             if (dir == Vector3.zero) dir = transform.forward;
             dir.y = 0f;
             _dodgeDirection = dir.normalized;
-
+            if (_hasAnimator)
+            {
+                //_animator.SetBool(_animIDWalk, false);
+                //_animator.SetBool(_animIDSprint, false);
+                _animator.SetBool(_animIDInteract, false);
+                _animator.SetBool(_animIDDodge, true);
+            }
             _dodgeRoutine = StartCoroutine(DodgingCoroutine());
+
         }
         private IEnumerator DodgingCoroutine()
         {
             MCState = PlayerState.Dodge;
             _dodgeStartTime = Time.time;
+
+
 
             float duration = Mathf.Max(0.01f, _dodgeConfig.DodgeTime);
             _nextDodgeAvailableTime = _dodgeStartTime + duration + _dodgeConfig.DodgeCooldown;
@@ -453,7 +466,6 @@ namespace StarterAssets
                 prevDistance = distance;
 
                 _controller.Move(_dodgeDirection * step + Vector3.up * (_verticalVelocity * Time.deltaTime));
-                if(_hasAnimator) _animator.SetBool(_animIDDodge, true);
                 yield return null;
                 
             }

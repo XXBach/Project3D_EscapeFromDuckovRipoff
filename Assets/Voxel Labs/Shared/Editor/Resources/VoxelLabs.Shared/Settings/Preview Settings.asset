@@ -111,19 +111,19 @@ MonoBehaviour:
       showToolbarCustomizationButton: 1
       buttonSize: 30
       showPreviewToggle: 1
-      showSkyboxToggle: 0
+      showSkyboxToggle: 1
       showBGColorPicker: 1
       showLightToggle: 1
       showLockCameraToggle: 1
       showCameraResetBtn: 1
-      showCameraRotateXBtn: 0
-      showCameraRotateYBtn: 0
+      showCameraRotateXBtn: 1
+      showCameraRotateYBtn: 1
       showEnterCaptureModeBtn: 0
-      showSettingsBtn: 0
+      showSettingsBtn: 1
       showUpgradeToProBtn: 1
-      showAnimationAutoPlayToggle: 0
+      showAnimationAutoPlayToggle: 1
       showFindSuitableAvatarButton: 0
-      showFloorToggle: 0
-      showPlayNextAnimBtn: 0
-      showPlayPrevAnimBtn: 0
+      showFloorToggle: 1
+      showPlayNextAnimBtn: 1
+      showPlayPrevAnimBtn: 1
   migrated: 1

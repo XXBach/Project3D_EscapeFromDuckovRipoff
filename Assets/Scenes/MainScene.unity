@@ -151029,6 +151029,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2036504970}
     - target: {fileID: 2692305233257291898, guid: 9d27e4b6ec55b6e4788d386666d07ef6, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2692305233257291898, guid: 9d27e4b6ec55b6e4788d386666d07ef6, type: 3}
       propertyPath: _crosshair
       value: 
       objectReference: {fileID: 1424446049}

@@ -73,3 +73,9 @@ crashlytics-build.properties
 # Temporary auto-generated Android Assets
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
+Assets/Art/Models/Ch15_nonPBR.fbx
+Assets/Art/Models/Ch15_nonPBR.fbx.meta
+Assets/Art/Models/Ch18_nonPBR.fbx
+Assets/Art/Models/Ch18_nonPBR.fbx.meta
+Assets/Art/Models/Ch35_nonPBR.fbx
+Assets/Art/Models/Ch35_nonPBR.fbx.meta
