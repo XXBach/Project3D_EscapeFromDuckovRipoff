@@ -1,0 +1,1783 @@
+{
+ "fps": 30,
+ "skeleton": "standard humanoid, 32 bones, Mixamo names without prefix (finger tracks: see docs/FINGERS.md)",
+ "clips": [
+  {
+   "name": "Pistol Idle",
+   "file": "Pistol_Idle",
+   "group": "Pistol",
+   "frames": 120,
+   "seconds": 4.0,
+   "loop": true,
+   "in_place": true,
+   "speed": 0.0,
+   "travel": null,
+   "event_frame": null,
+   "notes": "relaxed, the pistol hanging in the right hand, muzzle down; breathing, a slow look about",
+   "events": {},
+   "weapon": "pistol",
+   "fingers": {
+    "r": [
+     [
+      0,
+      "R Pistol"
+     ]
+    ],
+    "l": [
+     [
+      0,
+      "L Relaxed"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Pistol Aim Idle",
+   "file": "Pistol_Aim_Idle",
+   "group": "Pistol",
+   "frames": 90,
+   "seconds": 3.0,
+   "loop": true,
+   "in_place": true,
+   "speed": 0.0,
+   "travel": null,
+   "event_frame": null,
+   "notes": "two-handed aim, steady; breathing, a little sight sway",
+   "events": {},
+   "weapon": "pistol",
+   "fingers": {
+    "r": [
+     [
+      0,
+      "R Pistol"
+     ]
+    ],
+    "l": [
+     [
+      0,
+      "L Pistol Support"
+     ]
+    ]
+   },
+   "support_hand_gap_m": 0.0
+  },
+  {
+   "name": "Pistol Aim Walk Forward",
+   "file": "Pistol_Aim_Walk_Forward",
+   "group": "Pistol",
+   "frames": 30,
+   "seconds": 1.0,
+   "loop": true,
+   "in_place": true,
+   "speed": 0.0,
+   "travel": null,
+   "event_frame": null,
+   "notes": "1.0 m/s; knees soft, the pistol steady on the aim",
+   "events": {},
+   "weapon": "pistol",
+   "fingers": {
+    "r": [
+     [
+      0,
+      "R Pistol"
+     ]
+    ],
+    "l": [
+     [
+      0,
+      "L Pistol Support"
+     ]
+    ]
+   },
+   "support_hand_gap_m": 0.0
+  },
+  {
+   "name": "Pistol Aim Walk Forward (moving)",
+   "file": "Pistol_Aim_Walk_Forward_Moving",
+   "group": "Pistol",
+   "frames": 30,
+   "seconds": 1.0,
+   "loop": true,
+   "in_place": false,
+   "speed": 1.0,
+   "travel": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "event_frame": null,
+   "notes": "1.0 m/s; knees soft, the pistol steady on the aim",
+   "events": {},
+   "weapon": "pistol",
+   "fingers": {
+    "r": [
+     [
+      0,
+      "R Pistol"
+     ]
+    ],
+    "l": [
+     [
+      0,
+      "L Pistol Support"
+     ]
+    ]
+   },
+   "support_hand_gap_m": 0.0
+  },
+  {
+   "name": "Pistol Aim Walk Back",
+   "file": "Pistol_Aim_Walk_Back",
+   "group": "Pistol",
+   "frames": 30,
+   "seconds": 1.0,
+   "loop": true,
+   "in_place": true,
+   "speed": 0.0,
+   "travel": null,
+   "event_frame": null,
+   "notes": "0.85 m/s backward, aiming forward",
+   "events": {},
+   "weapon": "pistol",
+   "fingers": {
+    "r": [
+     [
+      0,
+      "R Pistol"
+     ]
+    ],
+    "l": [
+     [
+      0,
+      "L Pistol Support"
+     ]
+    ]
+   },
+   "support_hand_gap_m": 0.0
+  },
+  {
+   "name": "Pistol Aim Walk Back (moving)",
+   "file": "Pistol_Aim_Walk_Back_Moving",
+   "group": "Pistol",
+   "frames": 30,
+   "seconds": 1.0,
+   "loop": true,
+   "in_place": false,
+   "speed": 0.85,
+   "travel": [
+    0.0,
+    0.85,
+    0.0
+   ],
+   "event_frame": null,
+   "notes": "0.85 m/s backward, aiming forward",
+   "events": {},
+   "weapon": "pistol",
+   "fingers": {
+    "r": [
+     [
+      0,
+      "R Pistol"
+     ]
+    ],
+    "l": [
+     [
+      0,
+      "L Pistol Support"
+     ]
+    ]
+   },
+   "support_hand_gap_m": 0.0
+  },
+  {
+   "name": "Pistol Aim Strafe Left",
+   "file": "Pistol_Aim_Strafe_Left",
+   "group": "Pistol",
+   "frames": 20,
+   "seconds": 0.667,
+   "loop": true,
+   "in_place": true,
+   "speed": 0.0,
+   "travel": null,
+   "event_frame": null,
+   "notes": "0.80 m/s to the left, aiming forward; side steps",
+   "events": {},
+   "weapon": "pistol",
+   "fingers": {
+    "r": [
+     [
+      0,
+      "R Pistol"
+     ]
+    ],
+    "l": [
+     [
+      0,
+      "L Pistol Support"
+     ]
+    ]
+   },
+   "support_hand_gap_m": 0.0
+  },
+  {
+   "name": "Pistol Aim Strafe Left (moving)",
+   "file": "Pistol_Aim_Strafe_Left_Moving",
+   "group": "Pistol",
+   "frames": 20,
+   "seconds": 0.667,
+   "loop": true,
+   "in_place": false,
+   "speed": 0.8,
+   "travel": [
+    0.533,
+    0.0,
+    0.0
+   ],
+   "event_frame": null,
+   "notes": "0.80 m/s to the left, aiming forward; side steps",
+   "events": {},
+   "weapon": "pistol",
+   "fingers": {
+    "r": [
+     [
+      0,
+      "R Pistol"
+     ]
+    ],
+    "l": [
+     [
+      0,
+      "L Pistol Support"
+     ]
+    ]
+   },
+   "support_hand_gap_m": 0.0
+  },
+  {
+   "name": "Pistol Aim Strafe Right",
+   "file": "Pistol_Aim_Strafe_Right",
+   "group": "Pistol",
+   "frames": 20,
+   "seconds": 0.667,
+   "loop": true,
+   "in_place": true,
+   "speed": 0.0,
+   "travel": null,
+   "event_frame": null,
+   "notes": "0.80 m/s to the right, aiming forward; side steps",
+   "events": {},
+   "weapon": "pistol",
+   "fingers": {
+    "r": [
+     [
+      0,
+      "R Pistol"
+     ]
+    ],
+    "l": [
+     [
+      0,
+      "L Pistol Support"
+     ]
+    ]
+   },
+   "support_hand_gap_m": 0.0
+  },
+  {
+   "name": "Pistol Aim Strafe Right (moving)",
+   "file": "Pistol_Aim_Strafe_Right_Moving",
+   "group": "Pistol",
+   "frames": 20,
+   "seconds": 0.667,
+   "loop": true,
+   "in_place": false,
+   "speed": 0.8,
+   "travel": [
+    -0.533,
+    0.0,
+    0.0
+   ],
+   "event_frame": null,
+   "notes": "0.80 m/s to the right, aiming forward; side steps",
+   "events": {},
+   "weapon": "pistol",
+   "fingers": {
+    "r": [
+     [
+      0,
+      "R Pistol"
+     ]
+    ],
+    "l": [
+     [
+      0,
+      "L Pistol Support"
+     ]
+    ]
+   },
+   "support_hand_gap_m": 0.0
+  },
+  {
+   "name": "Pistol Jog",
+   "file": "Pistol_Jog",
+   "group": "Pistol",
+   "frames": 22,
+   "seconds": 0.733,
+   "loop": true,
+   "in_place": true,
+   "speed": 0.0,
+   "travel": null,
+   "event_frame": null,
+   "notes": "2.6 m/s; the pistol tucked in at the chest, muzzle down ahead, the left arm pumping",
+   "events": {},
+   "weapon": "pistol",
+   "fingers": {
+    "r": [
+     [
+      0,
+      "R Pistol"
+     ]
+    ],
+    "l": [
+     [
+      0,
+      "L Fist"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Pistol Jog (moving)",
+   "file": "Pistol_Jog_Moving",
+   "group": "Pistol",
+   "frames": 22,
+   "seconds": 0.733,
+   "loop": true,
+   "in_place": false,
+   "speed": 2.6,
+   "travel": [
+    0.0,
+    -1.907,
+    0.0
+   ],
+   "event_frame": null,
+   "notes": "2.6 m/s; the pistol tucked in at the chest, muzzle down ahead, the left arm pumping",
+   "events": {},
+   "weapon": "pistol",
+   "fingers": {
+    "r": [
+     [
+      0,
+      "R Pistol"
+     ]
+    ],
+    "l": [
+     [
+      0,
+      "L Fist"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Pistol Fire",
+   "file": "Pistol_Fire",
+   "group": "Pistol",
+   "frames": 24,
+   "seconds": 0.8,
+   "loop": false,
+   "in_place": true,
+   "speed": 0.0,
+   "travel": null,
+   "event_frame": 4,
+   "notes": "one shot from Pistol Aim Idle (frame 4): the muzzle flips up and settles back on the aim",
+   "events": {
+    "fire": [
+     4
+    ]
+   },
+   "weapon": "pistol",
+   "fingers": {
+    "r": [
+     [
+      0,
+      "R Pistol"
+     ]
+    ],
+    "l": [
+     [
+      0,
+      "L Pistol Support"
+     ]
+    ]
+   },
+   "support_hand_gap_m": 0.0
+  },
+  {
+   "name": "Pistol Fire Rapid",
+   "file": "Pistol_Fire_Rapid",
+   "group": "Pistol",
+   "frames": 32,
+   "seconds": 1.067,
+   "loop": true,
+   "in_place": true,
+   "speed": 0.0,
+   "travel": null,
+   "event_frame": 2,
+   "notes": "loop: four shots a loop (frames 2, 10, 18, 26: 3.75 a second), recoil each",
+   "events": {
+    "fire": [
+     2,
+     10,
+     18,
+     26
+    ]
+   },
+   "weapon": "pistol",
+   "fingers": {
+    "r": [
+     [
+      0,
+      "R Pistol"
+     ]
+    ],
+    "l": [
+     [
+      0,
+      "L Pistol Support"
+     ]
+    ]
+   },
+   "support_hand_gap_m": 0.0
+  },
+  {
+   "name": "Pistol Reload",
+   "file": "Pistol_Reload",
+   "group": "Pistol",
+   "frames": 64,
+   "seconds": 2.133,
+   "loop": false,
+   "in_place": true,
+   "speed": 0.0,
+   "travel": null,
+   "event_frame": 10,
+   "notes": "from Pistol Aim Idle: magazine out (frame 10), a new one from the left hip (22), in (34), racks the slide (43), back on the aim",
+   "events": {
+    "mag_out": 10,
+    "mag_grab": 22,
+    "mag_in": 34,
+    "rack": 43
+   },
+   "weapon": "pistol",
+   "fingers": {
+    "r": [
+     [
+      0,
+      "R Pistol"
+     ]
+    ],
+    "l": [
+     [
+      0,
+      "L Pistol Support"
+     ],
+     [
+      7,
+      "L Relaxed"
+     ],
+     [
+      19,
+      "L Magazine"
+     ],
+     [
+      36,
+      "L Relaxed"
+     ],
+     [
+      39,
+      "L Fist"
+     ],
+     [
+      47,
+      "L Relaxed"
+     ],
+     [
+      52,
+      "L Pistol Support"
+     ]
+    ]
+   },
+   "support_hand_gap_m": 0.0
+  },
+  {
+   "name": "Pistol Draw",
+   "file": "Pistol_Draw",
+   "group": "Pistol",
+   "frames": 40,
+   "seconds": 1.333,
+   "loop": false,
+   "in_place": true,
+   "speed": 0.0,
+   "travel": null,
+   "event_frame": 9,
+   "notes": "from standing (pistol holstered on the right hip): grabs it (frame 9: attach it to the right hand), ends on Pistol Aim Idle's first pose",
+   "events": {
+    "weapon_to_hand": 9
+   },
+   "weapon": "pistol",
+   "fingers": {
+    "r": [
+     [
+      0,
+      "R Relaxed"
+     ],
+     [
+      9,
+      "R Pistol"
+     ]
+    ],
+    "l": [
+     [
+      0,
+      "L Relaxed"
+     ],
+     [
+      22,
+      "L Pistol Support"
+     ]
+    ]
+   },
+   "support_hand_gap_m": 0.0
+  },
+  {
+   "name": "Pistol Holster",
+   "file": "Pistol_Holster",
+   "group": "Pistol",
+   "frames": 40,
+   "seconds": 1.333,
+   "loop": false,
+   "in_place": true,
+   "speed": 0.0,
+   "travel": null,
+   "event_frame": 31,
+   "notes": "the draw played backward: from Pistol Aim Idle, the pistol goes into the holster (frame 31: attach it to the hips), hands down",
+   "events": {
+    "weapon_to_holster": 31
+   },
+   "weapon": "pistol",
+   "fingers": {
+    "r": [
+     [
+      0,
+      "R Pistol"
+     ],
+     [
+      31,
+      "R Relaxed"
+     ]
+    ],
+    "l": [
+     [
+      0,
+      "L Pistol Support"
+     ],
+     [
+      16,
+      "L Relaxed"
+     ]
+    ]
+   },
+   "support_hand_gap_m": 0.0
+  },
+  {
+   "name": "Pistol Crouch Idle",
+   "file": "Pistol_Crouch_Idle",
+   "group": "Pistol",
+   "frames": 90,
+   "seconds": 3.0,
+   "loop": true,
+   "in_place": true,
+   "speed": 0.0,
+   "travel": null,
+   "event_frame": null,
+   "notes": "crouched, low ready: both hands on the pistol, muzzle down ahead; looking about",
+   "events": {},
+   "weapon": "pistol",
+   "fingers": {
+    "r": [
+     [
+      0,
+      "R Pistol"
+     ]
+    ],
+    "l": [
+     [
+      0,
+      "L Pistol Support"
+     ]
+    ]
+   },
+   "support_hand_gap_m": 0.0
+  },
+  {
+   "name": "Pistol Crouch Aim",
+   "file": "Pistol_Crouch_Aim",
+   "group": "Pistol",
+   "frames": 90,
+   "seconds": 3.0,
+   "loop": true,
+   "in_place": true,
+   "speed": 0.0,
+   "travel": null,
+   "event_frame": null,
+   "notes": "crouched, two-handed aim; breathing",
+   "events": {},
+   "weapon": "pistol",
+   "fingers": {
+    "r": [
+     [
+      0,
+      "R Pistol"
+     ]
+    ],
+    "l": [
+     [
+      0,
+      "L Pistol Support"
+     ]
+    ]
+   },
+   "support_hand_gap_m": 0.0
+  },
+  {
+   "name": "Pistol Crouch Walk",
+   "file": "Pistol_Crouch_Walk",
+   "group": "Pistol",
+   "frames": 36,
+   "seconds": 1.2,
+   "loop": true,
+   "in_place": true,
+   "speed": 0.0,
+   "travel": null,
+   "event_frame": null,
+   "notes": "0.8 m/s crouched, aiming forward",
+   "events": {},
+   "weapon": "pistol",
+   "fingers": {
+    "r": [
+     [
+      0,
+      "R Pistol"
+     ]
+    ],
+    "l": [
+     [
+      0,
+      "L Pistol Support"
+     ]
+    ]
+   },
+   "support_hand_gap_m": 0.0
+  },
+  {
+   "name": "Pistol Crouch Walk (moving)",
+   "file": "Pistol_Crouch_Walk_Moving",
+   "group": "Pistol",
+   "frames": 36,
+   "seconds": 1.2,
+   "loop": true,
+   "in_place": false,
+   "speed": 0.8,
+   "travel": [
+    0.0,
+    -0.96,
+    0.0
+   ],
+   "event_frame": null,
+   "notes": "0.8 m/s crouched, aiming forward",
+   "events": {},
+   "weapon": "pistol",
+   "fingers": {
+    "r": [
+     [
+      0,
+      "R Pistol"
+     ]
+    ],
+    "l": [
+     [
+      0,
+      "L Pistol Support"
+     ]
+    ]
+   },
+   "support_hand_gap_m": 0.0
+  },
+  {
+   "name": "Pistol Hit",
+   "file": "Pistol_Hit",
+   "group": "Pistol",
+   "frames": 28,
+   "seconds": 0.933,
+   "loop": false,
+   "in_place": true,
+   "speed": 0.0,
+   "travel": null,
+   "event_frame": 2,
+   "notes": "from Pistol Aim Idle: hit in the chest (frame 2), jolts back, the pistol dips, back on the aim",
+   "events": {
+    "hit": 2
+   },
+   "weapon": "pistol",
+   "fingers": {
+    "r": [
+     [
+      0,
+      "R Pistol"
+     ]
+    ],
+    "l": [
+     [
+      0,
+      "L Pistol Support"
+     ]
+    ]
+   },
+   "support_hand_gap_m": 0.0
+  },
+  {
+   "name": "Pistol Death",
+   "file": "Pistol_Death",
+   "group": "Pistol",
+   "frames": 70,
+   "seconds": 2.333,
+   "loop": false,
+   "in_place": true,
+   "speed": 0.0,
+   "travel": null,
+   "event_frame": 1,
+   "notes": "from Pistol Aim Idle: shot, the knees give, falls on the back (down by frame 26), the pistol still in the right hand",
+   "events": {
+    "hit": 1,
+    "ground": 26
+   },
+   "weapon": "pistol",
+   "fingers": {
+    "r": [
+     [
+      0,
+      "R Pistol"
+     ]
+    ],
+    "l": [
+     [
+      0,
+      "L Pistol Support"
+     ],
+     [
+      5,
+      "L Relaxed"
+     ]
+    ]
+   },
+   "support_hand_gap_m": 0.0
+  },
+  {
+   "name": "Rifle Idle",
+   "file": "Rifle_Idle",
+   "group": "Rifle",
+   "frames": 120,
+   "seconds": 4.0,
+   "loop": true,
+   "in_place": true,
+   "speed": 0.0,
+   "travel": null,
+   "event_frame": null,
+   "notes": "low ready: stock in the shoulder, muzzle down ahead; breathing, looking about",
+   "events": {},
+   "weapon": "rifle",
+   "fingers": {
+    "r": [
+     [
+      0,
+      "R Rifle"
+     ]
+    ],
+    "l": [
+     [
+      0,
+      "L Rifle Support"
+     ]
+    ]
+   },
+   "support_hand_gap_m": 0.0
+  },
+  {
+   "name": "Rifle Aim Idle",
+   "file": "Rifle_Aim_Idle",
+   "group": "Rifle",
+   "frames": 90,
+   "seconds": 3.0,
+   "loop": true,
+   "in_place": true,
+   "speed": 0.0,
+   "travel": null,
+   "event_frame": null,
+   "notes": "shouldered and aiming, cheek on the stock; breathing, a little sight sway",
+   "events": {},
+   "weapon": "rifle",
+   "fingers": {
+    "r": [
+     [
+      0,
+      "R Rifle"
+     ]
+    ],
+    "l": [
+     [
+      0,
+      "L Rifle Support"
+     ]
+    ]
+   },
+   "support_hand_gap_m": 0.0
+  },
+  {
+   "name": "Rifle Aim Walk Forward",
+   "file": "Rifle_Aim_Walk_Forward",
+   "group": "Rifle",
+   "frames": 30,
+   "seconds": 1.0,
+   "loop": true,
+   "in_place": true,
+   "speed": 0.0,
+   "travel": null,
+   "event_frame": null,
+   "notes": "1.0 m/s; rifle shouldered and steady on the aim",
+   "events": {},
+   "weapon": "rifle",
+   "fingers": {
+    "r": [
+     [
+      0,
+      "R Rifle"
+     ]
+    ],
+    "l": [
+     [
+      0,
+      "L Rifle Support"
+     ]
+    ]
+   },
+   "support_hand_gap_m": 0.0005
+  },
+  {
+   "name": "Rifle Aim Walk Forward (moving)",
+   "file": "Rifle_Aim_Walk_Forward_Moving",
+   "group": "Rifle",
+   "frames": 30,
+   "seconds": 1.0,
+   "loop": true,
+   "in_place": false,
+   "speed": 1.0,
+   "travel": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "event_frame": null,
+   "notes": "1.0 m/s; rifle shouldered and steady on the aim",
+   "events": {},
+   "weapon": "rifle",
+   "fingers": {
+    "r": [
+     [
+      0,
+      "R Rifle"
+     ]
+    ],
+    "l": [
+     [
+      0,
+      "L Rifle Support"
+     ]
+    ]
+   },
+   "support_hand_gap_m": 0.0005
+  },
+  {
+   "name": "Rifle Aim Walk Back",
+   "file": "Rifle_Aim_Walk_Back",
+   "group": "Rifle",
+   "frames": 30,
+   "seconds": 1.0,
+   "loop": true,
+   "in_place": true,
+   "speed": 0.0,
+   "travel": null,
+   "event_frame": null,
+   "notes": "0.85 m/s backward, aiming forward",
+   "events": {},
+   "weapon": "rifle",
+   "fingers": {
+    "r": [
+     [
+      0,
+      "R Rifle"
+     ]
+    ],
+    "l": [
+     [
+      0,
+      "L Rifle Support"
+     ]
+    ]
+   },
+   "support_hand_gap_m": 0.0004
+  },
+  {
+   "name": "Rifle Aim Walk Back (moving)",
+   "file": "Rifle_Aim_Walk_Back_Moving",
+   "group": "Rifle",
+   "frames": 30,
+   "seconds": 1.0,
+   "loop": true,
+   "in_place": false,
+   "speed": 0.85,
+   "travel": [
+    0.0,
+    0.85,
+    0.0
+   ],
+   "event_frame": null,
+   "notes": "0.85 m/s backward, aiming forward",
+   "events": {},
+   "weapon": "rifle",
+   "fingers": {
+    "r": [
+     [
+      0,
+      "R Rifle"
+     ]
+    ],
+    "l": [
+     [
+      0,
+      "L Rifle Support"
+     ]
+    ]
+   },
+   "support_hand_gap_m": 0.0004
+  },
+  {
+   "name": "Rifle Aim Strafe Left",
+   "file": "Rifle_Aim_Strafe_Left",
+   "group": "Rifle",
+   "frames": 20,
+   "seconds": 0.667,
+   "loop": true,
+   "in_place": true,
+   "speed": 0.0,
+   "travel": null,
+   "event_frame": null,
+   "notes": "0.80 m/s to the left, aiming forward; side steps",
+   "events": {},
+   "weapon": "rifle",
+   "fingers": {
+    "r": [
+     [
+      0,
+      "R Rifle"
+     ]
+    ],
+    "l": [
+     [
+      0,
+      "L Rifle Support"
+     ]
+    ]
+   },
+   "support_hand_gap_m": 0.0
+  },
+  {
+   "name": "Rifle Aim Strafe Left (moving)",
+   "file": "Rifle_Aim_Strafe_Left_Moving",
+   "group": "Rifle",
+   "frames": 20,
+   "seconds": 0.667,
+   "loop": true,
+   "in_place": false,
+   "speed": 0.8,
+   "travel": [
+    0.533,
+    0.0,
+    0.0
+   ],
+   "event_frame": null,
+   "notes": "0.80 m/s to the left, aiming forward; side steps",
+   "events": {},
+   "weapon": "rifle",
+   "fingers": {
+    "r": [
+     [
+      0,
+      "R Rifle"
+     ]
+    ],
+    "l": [
+     [
+      0,
+      "L Rifle Support"
+     ]
+    ]
+   },
+   "support_hand_gap_m": 0.0
+  },
+  {
+   "name": "Rifle Aim Strafe Right",
+   "file": "Rifle_Aim_Strafe_Right",
+   "group": "Rifle",
+   "frames": 20,
+   "seconds": 0.667,
+   "loop": true,
+   "in_place": true,
+   "speed": 0.0,
+   "travel": null,
+   "event_frame": null,
+   "notes": "0.80 m/s to the right, aiming forward; side steps",
+   "events": {},
+   "weapon": "rifle",
+   "fingers": {
+    "r": [
+     [
+      0,
+      "R Rifle"
+     ]
+    ],
+    "l": [
+     [
+      0,
+      "L Rifle Support"
+     ]
+    ]
+   },
+   "support_hand_gap_m": 0.0
+  },
+  {
+   "name": "Rifle Aim Strafe Right (moving)",
+   "file": "Rifle_Aim_Strafe_Right_Moving",
+   "group": "Rifle",
+   "frames": 20,
+   "seconds": 0.667,
+   "loop": true,
+   "in_place": false,
+   "speed": 0.8,
+   "travel": [
+    -0.533,
+    0.0,
+    0.0
+   ],
+   "event_frame": null,
+   "notes": "0.80 m/s to the right, aiming forward; side steps",
+   "events": {},
+   "weapon": "rifle",
+   "fingers": {
+    "r": [
+     [
+      0,
+      "R Rifle"
+     ]
+    ],
+    "l": [
+     [
+      0,
+      "L Rifle Support"
+     ]
+    ]
+   },
+   "support_hand_gap_m": 0.0
+  },
+  {
+   "name": "Rifle Jog",
+   "file": "Rifle_Jog",
+   "group": "Rifle",
+   "frames": 22,
+   "seconds": 0.733,
+   "loop": true,
+   "in_place": true,
+   "speed": 0.0,
+   "travel": null,
+   "event_frame": null,
+   "notes": "2.6 m/s at low ready, stock in the shoulder",
+   "events": {},
+   "weapon": "rifle",
+   "fingers": {
+    "r": [
+     [
+      0,
+      "R Rifle"
+     ]
+    ],
+    "l": [
+     [
+      0,
+      "L Rifle Support"
+     ]
+    ]
+   },
+   "support_hand_gap_m": 0.0014
+  },
+  {
+   "name": "Rifle Jog (moving)",
+   "file": "Rifle_Jog_Moving",
+   "group": "Rifle",
+   "frames": 22,
+   "seconds": 0.733,
+   "loop": true,
+   "in_place": false,
+   "speed": 2.6,
+   "travel": [
+    0.0,
+    -1.907,
+    0.0
+   ],
+   "event_frame": null,
+   "notes": "2.6 m/s at low ready, stock in the shoulder",
+   "events": {},
+   "weapon": "rifle",
+   "fingers": {
+    "r": [
+     [
+      0,
+      "R Rifle"
+     ]
+    ],
+    "l": [
+     [
+      0,
+      "L Rifle Support"
+     ]
+    ]
+   },
+   "support_hand_gap_m": 0.0014
+  },
+  {
+   "name": "Rifle Sprint",
+   "file": "Rifle_Sprint",
+   "group": "Rifle",
+   "frames": 14,
+   "seconds": 0.467,
+   "loop": true,
+   "in_place": true,
+   "speed": 0.0,
+   "travel": null,
+   "event_frame": null,
+   "notes": "5.2 m/s; the rifle held across the chest, muzzle up to the left",
+   "events": {},
+   "weapon": "rifle",
+   "fingers": {
+    "r": [
+     [
+      0,
+      "R Rifle"
+     ]
+    ],
+    "l": [
+     [
+      0,
+      "L Rifle Support"
+     ]
+    ]
+   },
+   "support_hand_gap_m": 0.0
+  },
+  {
+   "name": "Rifle Sprint (moving)",
+   "file": "Rifle_Sprint_Moving",
+   "group": "Rifle",
+   "frames": 14,
+   "seconds": 0.467,
+   "loop": true,
+   "in_place": false,
+   "speed": 5.2,
+   "travel": [
+    0.0,
+    -2.427,
+    0.0
+   ],
+   "event_frame": null,
+   "notes": "5.2 m/s; the rifle held across the chest, muzzle up to the left",
+   "events": {},
+   "weapon": "rifle",
+   "fingers": {
+    "r": [
+     [
+      0,
+      "R Rifle"
+     ]
+    ],
+    "l": [
+     [
+      0,
+      "L Rifle Support"
+     ]
+    ]
+   },
+   "support_hand_gap_m": 0.0
+  },
+  {
+   "name": "Rifle Fire",
+   "file": "Rifle_Fire",
+   "group": "Rifle",
+   "frames": 24,
+   "seconds": 0.8,
+   "loop": false,
+   "in_place": true,
+   "speed": 0.0,
+   "travel": null,
+   "event_frame": 4,
+   "notes": "one shot from Rifle Aim Idle (frame 4): the stock drives into the shoulder, the muzzle climbs and settles",
+   "events": {
+    "fire": [
+     4
+    ]
+   },
+   "weapon": "rifle",
+   "fingers": {
+    "r": [
+     [
+      0,
+      "R Rifle"
+     ]
+    ],
+    "l": [
+     [
+      0,
+      "L Rifle Support"
+     ]
+    ]
+   },
+   "support_hand_gap_m": 0.0
+  },
+  {
+   "name": "Rifle Fire Auto",
+   "file": "Rifle_Fire_Auto",
+   "group": "Rifle",
+   "frames": 24,
+   "seconds": 0.8,
+   "loop": true,
+   "in_place": true,
+   "speed": 0.0,
+   "travel": null,
+   "event_frame": 2,
+   "notes": "loop: full auto, 8 shots a loop (every 3 frames: 10 a second), the shoulder taking the recoil",
+   "events": {
+    "fire": [
+     2,
+     5,
+     8,
+     11,
+     14,
+     17,
+     20,
+     23
+    ]
+   },
+   "weapon": "rifle",
+   "fingers": {
+    "r": [
+     [
+      0,
+      "R Rifle"
+     ]
+    ],
+    "l": [
+     [
+      0,
+      "L Rifle Support"
+     ]
+    ]
+   },
+   "support_hand_gap_m": 0.0
+  },
+  {
+   "name": "Rifle Reload",
+   "file": "Rifle_Reload",
+   "group": "Rifle",
+   "frames": 80,
+   "seconds": 2.667,
+   "loop": false,
+   "in_place": true,
+   "speed": 0.0,
+   "travel": null,
+   "event_frame": 20,
+   "notes": "from Rifle Aim Idle: canted down, magazine pulled (frame 15) and dropped (20), a new one from the chest (31), in (42), bolt release (49), back on the aim",
+   "events": {
+    "mag_out": 15,
+    "mag_drop": 20,
+    "mag_grab": 31,
+    "mag_in": 42,
+    "bolt": 49
+   },
+   "weapon": "rifle",
+   "fingers": {
+    "r": [
+     [
+      0,
+      "R Rifle"
+     ]
+    ],
+    "l": [
+     [
+      0,
+      "L Rifle Support"
+     ],
+     [
+      8,
+      "L Relaxed"
+     ],
+     [
+      12,
+      "L Magazine"
+     ],
+     [
+      21,
+      "L Relaxed"
+     ],
+     [
+      29,
+      "L Magazine"
+     ],
+     [
+      44,
+      "L Relaxed"
+     ],
+     [
+      55,
+      "L Rifle Support"
+     ]
+    ]
+   },
+   "support_hand_gap_m": 0.0
+  },
+  {
+   "name": "Rifle Crouch Idle",
+   "file": "Rifle_Crouch_Idle",
+   "group": "Rifle",
+   "frames": 90,
+   "seconds": 3.0,
+   "loop": true,
+   "in_place": true,
+   "speed": 0.0,
+   "travel": null,
+   "event_frame": null,
+   "notes": "crouched at low ready; looking about",
+   "events": {},
+   "weapon": "rifle",
+   "fingers": {
+    "r": [
+     [
+      0,
+      "R Rifle"
+     ]
+    ],
+    "l": [
+     [
+      0,
+      "L Rifle Support"
+     ]
+    ]
+   },
+   "support_hand_gap_m": 0.0095
+  },
+  {
+   "name": "Rifle Crouch Aim",
+   "file": "Rifle_Crouch_Aim",
+   "group": "Rifle",
+   "frames": 90,
+   "seconds": 3.0,
+   "loop": true,
+   "in_place": true,
+   "speed": 0.0,
+   "travel": null,
+   "event_frame": null,
+   "notes": "crouched, shouldered and aiming; breathing",
+   "events": {},
+   "weapon": "rifle",
+   "fingers": {
+    "r": [
+     [
+      0,
+      "R Rifle"
+     ]
+    ],
+    "l": [
+     [
+      0,
+      "L Rifle Support"
+     ]
+    ]
+   },
+   "support_hand_gap_m": 0.0
+  },
+  {
+   "name": "Rifle Crouch Walk",
+   "file": "Rifle_Crouch_Walk",
+   "group": "Rifle",
+   "frames": 36,
+   "seconds": 1.2,
+   "loop": true,
+   "in_place": true,
+   "speed": 0.0,
+   "travel": null,
+   "event_frame": null,
+   "notes": "0.8 m/s crouched, aiming forward",
+   "events": {},
+   "weapon": "rifle",
+   "fingers": {
+    "r": [
+     [
+      0,
+      "R Rifle"
+     ]
+    ],
+    "l": [
+     [
+      0,
+      "L Rifle Support"
+     ]
+    ]
+   },
+   "support_hand_gap_m": 0.0131
+  },
+  {
+   "name": "Rifle Crouch Walk (moving)",
+   "file": "Rifle_Crouch_Walk_Moving",
+   "group": "Rifle",
+   "frames": 36,
+   "seconds": 1.2,
+   "loop": true,
+   "in_place": false,
+   "speed": 0.8,
+   "travel": [
+    0.0,
+    -0.96,
+    0.0
+   ],
+   "event_frame": null,
+   "notes": "0.8 m/s crouched, aiming forward",
+   "events": {},
+   "weapon": "rifle",
+   "fingers": {
+    "r": [
+     [
+      0,
+      "R Rifle"
+     ]
+    ],
+    "l": [
+     [
+      0,
+      "L Rifle Support"
+     ]
+    ]
+   },
+   "support_hand_gap_m": 0.0131
+  },
+  {
+   "name": "Rifle Hit",
+   "file": "Rifle_Hit",
+   "group": "Rifle",
+   "frames": 28,
+   "seconds": 0.933,
+   "loop": false,
+   "in_place": true,
+   "speed": 0.0,
+   "travel": null,
+   "event_frame": 2,
+   "notes": "from Rifle Aim Idle: hit in the chest (frame 2), jolts back, the muzzle drops, back on the aim",
+   "events": {
+    "hit": 2
+   },
+   "weapon": "rifle",
+   "fingers": {
+    "r": [
+     [
+      0,
+      "R Rifle"
+     ]
+    ],
+    "l": [
+     [
+      0,
+      "L Rifle Support"
+     ]
+    ]
+   },
+   "support_hand_gap_m": 0.0
+  },
+  {
+   "name": "Rifle Death",
+   "file": "Rifle_Death",
+   "group": "Rifle",
+   "frames": 70,
+   "seconds": 2.333,
+   "loop": false,
+   "in_place": true,
+   "speed": 0.0,
+   "travel": null,
+   "event_frame": 1,
+   "notes": "from Rifle Aim Idle: shot, the left hand lets go, falls on the back (down by frame 26), the rifle still in the right hand",
+   "events": {
+    "hit": 1,
+    "ground": 26
+   },
+   "weapon": "rifle",
+   "fingers": {
+    "r": [
+     [
+      0,
+      "R Rifle"
+     ]
+    ],
+    "l": [
+     [
+      0,
+      "L Rifle Support"
+     ],
+     [
+      4,
+      "L Relaxed"
+     ]
+    ]
+   },
+   "support_hand_gap_m": 0.0
+  },
+  {
+   "name": "Switch Pistol To Rifle",
+   "file": "Switch_Pistol_To_Rifle",
+   "group": "Shared",
+   "frames": 56,
+   "seconds": 1.867,
+   "loop": false,
+   "in_place": true,
+   "speed": 0.0,
+   "travel": null,
+   "event_frame": 24,
+   "notes": "from Pistol Aim Idle: pistol holstered (frame 14: attach it to the hips), the slung rifle taken (24: attach it to the right hand), ends on Rifle Idle's first pose",
+   "events": {
+    "pistol_to_holster": 14,
+    "rifle_to_hand": 24
+   },
+   "weapon": "pistol+rifle",
+   "fingers": {
+    "r": [
+     [
+      0,
+      "R Pistol"
+     ],
+     [
+      14,
+      "R Relaxed"
+     ],
+     [
+      24,
+      "R Rifle"
+     ]
+    ],
+    "l": [
+     [
+      0,
+      "L Pistol Support"
+     ],
+     [
+      8,
+      "L Relaxed"
+     ],
+     [
+      36,
+      "L Rifle Support"
+     ]
+    ]
+   },
+   "support_hand_gap_m": 0.0
+  },
+  {
+   "name": "Switch Rifle To Pistol",
+   "file": "Switch_Rifle_To_Pistol",
+   "group": "Shared",
+   "frames": 56,
+   "seconds": 1.867,
+   "loop": false,
+   "in_place": true,
+   "speed": 0.0,
+   "travel": null,
+   "event_frame": 22,
+   "notes": "from Rifle Idle: the rifle swung onto the back (frame 22: attach it to Spine2), the pistol drawn (32: attach it to the right hand), ends on Pistol Aim Idle's first pose",
+   "events": {
+    "rifle_to_back": 22,
+    "pistol_to_hand": 32
+   },
+   "weapon": "pistol+rifle",
+   "fingers": {
+    "r": [
+     [
+      0,
+      "R Rifle"
+     ],
+     [
+      22,
+      "R Relaxed"
+     ],
+     [
+      32,
+      "R Pistol"
+     ]
+    ],
+    "l": [
+     [
+      0,
+      "L Rifle Support"
+     ],
+     [
+      11,
+      "L Relaxed"
+     ],
+     [
+      42,
+      "L Pistol Support"
+     ]
+    ]
+   },
+   "support_hand_gap_m": 0.0
+  },
+  {
+   "name": "Grenade Throw",
+   "file": "Grenade_Throw",
+   "group": "Shared",
+   "frames": 60,
+   "seconds": 2.0,
+   "loop": false,
+   "in_place": true,
+   "speed": 0.0,
+   "travel": null,
+   "event_frame": 31,
+   "notes": "from Rifle Idle: grenade from the left hip (frame 10), pin pulled (16), thrown overhand with the left hand (release 31), back to Rifle Idle; the rifle stays in the right hand",
+   "events": {
+    "grenade_grab": 10,
+    "pin": 16,
+    "release": 31
+   },
+   "weapon": "rifle",
+   "fingers": {
+    "r": [
+     [
+      0,
+      "R Rifle"
+     ]
+    ],
+    "l": [
+     [
+      0,
+      "L Rifle Support"
+     ],
+     [
+      5,
+      "L Relaxed"
+     ],
+     [
+      9,
+      "L Fist"
+     ],
+     [
+      31,
+      "L Relaxed"
+     ],
+     [
+      49,
+      "L Rifle Support"
+     ]
+    ]
+   },
+   "support_hand_gap_m": 0.0
+  },
+  {
+   "name": "Cover Peek Left",
+   "file": "Cover_Peek_Left",
+   "group": "Shared",
+   "frames": 70,
+   "seconds": 2.333,
+   "loop": false,
+   "in_place": true,
+   "speed": 0.0,
+   "travel": null,
+   "event_frame": 18,
+   "notes": "behind cover (its edge just left of the figure): leans out left and aims (frames 18 to 46), back in by 62",
+   "events": {},
+   "weapon": "rifle",
+   "fingers": {
+    "r": [
+     [
+      0,
+      "R Rifle"
+     ]
+    ],
+    "l": [
+     [
+      0,
+      "L Rifle Support"
+     ]
+    ]
+   },
+   "support_hand_gap_m": 0.0
+  },
+  {
+   "name": "Cover Peek Right",
+   "file": "Cover_Peek_Right",
+   "group": "Shared",
+   "frames": 70,
+   "seconds": 2.333,
+   "loop": false,
+   "in_place": true,
+   "speed": 0.0,
+   "travel": null,
+   "event_frame": 18,
+   "notes": "behind cover (its edge just right of the figure): leans out right and aims (frames 18 to 46), back in by 62",
+   "events": {},
+   "weapon": "rifle",
+   "fingers": {
+    "r": [
+     [
+      0,
+      "R Rifle"
+     ]
+    ],
+    "l": [
+     [
+      0,
+      "L Rifle Support"
+     ]
+    ]
+   },
+   "support_hand_gap_m": 0.0
+  },
+  {
+   "name": "T-Pose",
+   "file": "T-Pose",
+   "group": "Utility",
+   "frames": 1,
+   "seconds": 0.033,
+   "loop": false,
+   "in_place": true,
+   "speed": 0.0,
+   "travel": null,
+   "event_frame": null,
+   "notes": "the rest pose, for retargeting",
+   "events": {},
+   "weapon": null,
+   "fingers": null
+  }
+ ],
+ "fingers_note": "per hand: [[from frame, grip pose]]; poses blend over the 3 frames before each key"
+}

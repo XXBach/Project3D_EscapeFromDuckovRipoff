@@ -1,0 +1,69 @@
+GUIDRY GAMES ANIMATION PACK LICENSE - ROOM 3D SHOOTER ANIMATIONS: PISTOL & RIFLE
+Version 1.0, October 2026
+Copyright (c) 2026 Guidry Games. All rights reserved except as granted below.
+
+IN SHORT
+  - One purchase covers one buyer: one person, or one company and the people working on its projects.
+  - Use the animations, weapon models and effects in any number of games, apps and other projects,
+    free or commercial, on any platform.
+  - Change them as much as you like.
+  - Ship them inside your games and projects, and inside the Room 3D projects and GameMaker or Godot
+    projects you make with them.
+  - No credit is required (it is always welcome).
+  - Don't sell, share or give the files away on their own, or as an animation pack, asset pack,
+    library or template, changed or not.
+
+1. WHAT THIS COVERS
+"The Assets" are the files of the Room 3D Shooter Animations: Pistol & Rifle: the animation clips and
+grip poses in every format they come in (GLB, FBX, the Room 3D library files), the Mannequin model
+they are shown on, the pistol and rifle models, the particle effects and their pictures, and their
+documents. "Your Project" is a game, app, film, interactive experience or other finished work that you
+make, or the project files of one. "You" is the buyer.
+
+2. WHO MAY USE THEM
+One purchase gives one license to one person, or to one company or studio for its own employees and
+contractors while they work on that company's projects. You may keep the Assets in private storage and
+private repositories that only those people can open. This license can't be transferred or
+sublicensed.
+
+3. WHAT YOU MAY DO
+Guidry Games grants you a non-exclusive, worldwide, perpetual license (it ends only under section 6)
+to:
+  a. use the Assets, changed or not, in any number of Your Projects, free or commercial, on any
+     platform, and sell and earn money from those projects;
+  b. change the Assets in any way: edit, retime, retarget them to other characters, recolor or
+     reshape the models, combine them with other work;
+  c. distribute the Assets as part of Your Project: inside the finished game or app, and inside its
+     project or source files when you hand or sell those to a client or a team as that project;
+  d. use pictures and video of Your Project, with the Assets as they appear in it, in trailers,
+     screenshots, store pages and other marketing;
+  e. hire others to work on Your Project with the Assets, as long as they use them only for that work.
+
+4. WHAT YOU MAY NOT DO
+  a. Sell, license, share, give away or upload the Assets on their own, changed or not, or as (or
+     inside) an animation pack, asset pack, motion library, template, kit or starter project offered
+     for others to reuse, on an asset store, a public repository or anywhere else. Shipping them as
+     part of Your Project is fine; offering them as assets is not.
+  b. Claim that you made the original Assets, or register any copyright or trademark in them.
+  c. Use the Assets in a logo, trademark or service mark.
+  d. Use the Assets to create NFTs or other blockchain tokens.
+
+5. OWNERSHIP
+Guidry Games keeps all rights to the Assets that are not granted here. You own what you add.
+
+6. WHEN THE LICENSE ENDS
+If you break these terms, the license ends automatically. You must then stop using the Assets, delete
+your copies, and stop distributing anything that breaks these terms. Copies of Your Project that
+people already have may stay with them.
+
+7. NO WARRANTY, LIMIT OF LIABILITY
+THE ASSETS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED. TO THE EXTENT THE
+LAW ALLOWS, GUIDRY GAMES IS NOT LIABLE FOR ANY INDIRECT, INCIDENTAL OR CONSEQUENTIAL DAMAGES, AND ITS
+TOTAL LIABILITY IS LIMITED TO THE AMOUNT YOU PAID FOR THE ASSETS.
+
+8. GENERAL
+By buying, downloading or using the Assets you agree to these terms. If any part can't be enforced,
+the rest still applies. These terms are governed by the laws of the United States and of the state
+where Guidry Games has its principal place of business.
+
+Questions, or need a license for something not covered here? hello@guidrygames.com

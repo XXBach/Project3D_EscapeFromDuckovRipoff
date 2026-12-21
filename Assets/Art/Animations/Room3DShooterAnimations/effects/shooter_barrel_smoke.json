@@ -1,0 +1,141 @@
+{
+ "format": "room3d-fx",
+ "version": 1,
+ "name": "shooter_barrel_smoke",
+ "emitters": [
+  {
+   "enabled": true,
+   "shape": "point",
+   "surface": false,
+   "space": "world",
+   "offset": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rate": 0.0,
+   "duration": 0.6,
+   "loop": false,
+   "prewarm": false,
+   "delay": 0.0,
+   "direction": [
+    0.0,
+    1.0,
+    0.25
+   ],
+   "spread": 14.0,
+   "outward": 0.0,
+   "gravity": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "drag": 0.6,
+   "wind": [
+    0.05,
+    0.0,
+    0.0
+   ],
+   "swirl": 0.0,
+   "noise": 0.03,
+   "noise_freq": 0.8,
+   "size_curve": [
+    [
+     0.0,
+     0.6
+    ],
+    [
+     1.0,
+     3.5
+    ]
+   ],
+   "alpha_curve": [
+    [
+     0.0,
+     1.0
+    ],
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "spin": [
+    0.0,
+    360.0
+   ],
+   "spin_speed": [
+    -30.0,
+    30.0
+   ],
+   "texture": "smoke_puff",
+   "texture_data": "",
+   "rows": 1,
+   "cols": 1,
+   "frame_mode": "life",
+   "fps": 12.0,
+   "random_start": false,
+   "blend": "alpha",
+   "render": "billboard",
+   "stretch": 0.05,
+   "near_fade": false,
+   "near": [
+    0.2,
+    0.8
+   ],
+   "name": "wisp",
+   "bursts": [
+    [
+     0.0,
+     5
+    ],
+    [
+     0.15,
+     3
+    ]
+   ],
+   "max": 8,
+   "life": [
+    1.2,
+    1.9
+   ],
+   "speed": [
+    0.12,
+    0.28
+   ],
+   "size": [
+    0.05,
+    0.08
+   ],
+   "colour": [
+    [
+     0.0,
+     [
+      0.75,
+      0.75,
+      0.75,
+      0.0
+     ]
+    ],
+    [
+     0.15,
+     [
+      0.75,
+      0.75,
+      0.75,
+      0.22
+     ]
+    ],
+    [
+     1.0,
+     [
+      0.8,
+      0.8,
+      0.8,
+      0.0
+     ]
+    ]
+   ],
+   "seed": 221
+  }
+ ]
+}

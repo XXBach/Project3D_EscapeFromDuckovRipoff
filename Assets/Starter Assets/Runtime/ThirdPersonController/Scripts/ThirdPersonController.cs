@@ -107,7 +107,9 @@ namespace StarterAssets
         public bool IsInvincible;
         [Header("Inventory")]
         private bool _inventoryOpen;
-
+        [Header("World Movement")]
+        [Tooltip("Góc (độ) của hướng 'W' quanh trục Y thế giới. 0 = W đi theo +Z")]
+        [SerializeField] private float _worldMoveYaw = 0f;
 
         // cinemachine
         private float _cinemachineTargetYaw;
@@ -227,7 +229,7 @@ namespace StarterAssets
             _animIDInteract = Animator.StringToHash("isInteracting");
             _animIDMotionSpeed = Animator.StringToHash("motionSpeed");
             _animIDSpeedX = Animator.StringToHash("SpeedX");
-            _animIDSpeedY = Animator.StringToHash("SpeedY");
+            _animIDSpeedY = Animator.StringToHash("SpeedZ");
         }
 
         private void GroundedCheck()
@@ -334,6 +336,8 @@ namespace StarterAssets
                 _animator.SetFloat(_animIDSpeedY, _moveBlend.y);
                 _animator.SetFloat(_animIDMotionSpeed, playback);
             }
+            if (_input.move != Vector2.zero && Time.frameCount % 30 == 0)
+                Debug.Log($"animator={(_animator ? _animator.name : "NULL")}, id={(_animator ? _animator.GetEntityId() : 0)}, has={_hasAnimator}, blend={_moveBlend}", _animator);
         }
 
         private void JumpAndGravity()

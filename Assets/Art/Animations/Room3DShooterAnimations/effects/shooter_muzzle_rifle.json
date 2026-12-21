@@ -1,0 +1,612 @@
+{
+ "format": "room3d-fx",
+ "version": 1,
+ "name": "shooter_muzzle_rifle",
+ "emitters": [
+  {
+   "enabled": true,
+   "shape": "point",
+   "surface": false,
+   "space": "local",
+   "offset": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rate": 0.0,
+   "duration": 0.25,
+   "loop": false,
+   "prewarm": false,
+   "delay": 0.0,
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "spread": 8.0,
+   "outward": 0.0,
+   "gravity": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "drag": 0.0,
+   "wind": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "swirl": 0.0,
+   "noise": 0.0,
+   "noise_freq": 1.0,
+   "size_curve": [
+    [
+     0.0,
+     1.0
+    ],
+    [
+     1.0,
+     1.4
+    ]
+   ],
+   "alpha_curve": [
+    [
+     0.0,
+     1.0
+    ],
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "spin": [
+    0.0,
+    360.0
+   ],
+   "spin_speed": [
+    0.0,
+    0.0
+   ],
+   "texture": "flame",
+   "texture_data": "",
+   "rows": 4,
+   "cols": 4,
+   "frame_mode": "random",
+   "fps": 12.0,
+   "random_start": false,
+   "blend": "add",
+   "render": "billboard",
+   "stretch": 0.05,
+   "near_fade": false,
+   "near": [
+    0.2,
+    0.8
+   ],
+   "name": "flash",
+   "bursts": [
+    [
+     0.0,
+     3
+    ]
+   ],
+   "max": 3,
+   "life": [
+    0.04,
+    0.06
+   ],
+   "speed": [
+    1.875,
+    3.75
+   ],
+   "size": [
+    0.275,
+    0.375
+   ],
+   "colour": [
+    [
+     0.0,
+     [
+      1.0,
+      0.95,
+      0.75,
+      1.0
+     ]
+    ],
+    [
+     1.0,
+     [
+      1.0,
+      0.55,
+      0.15,
+      0.0
+     ]
+    ]
+   ],
+   "seed": 211
+  },
+  {
+   "enabled": true,
+   "shape": "point",
+   "surface": false,
+   "space": "local",
+   "offset": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rate": 0.0,
+   "duration": 0.25,
+   "loop": false,
+   "prewarm": false,
+   "delay": 0.0,
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "spread": 2.0,
+   "outward": 0.0,
+   "gravity": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "drag": 0.0,
+   "wind": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "swirl": 0.0,
+   "noise": 0.0,
+   "noise_freq": 1.0,
+   "size_curve": [
+    [
+     0.0,
+     1.0
+    ],
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "alpha_curve": [
+    [
+     0.0,
+     1.0
+    ],
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "spin": [
+    0.0,
+    0.0
+   ],
+   "spin_speed": [
+    0.0,
+    0.0
+   ],
+   "texture": "spark",
+   "texture_data": "",
+   "rows": 1,
+   "cols": 1,
+   "frame_mode": "life",
+   "fps": 12.0,
+   "random_start": false,
+   "blend": "add",
+   "render": "stretch",
+   "stretch": 0.043750000000000004,
+   "near_fade": false,
+   "near": [
+    0.2,
+    0.8
+   ],
+   "name": "core",
+   "bursts": [
+    [
+     0.0,
+     2
+    ]
+   ],
+   "max": 2,
+   "life": [
+    0.035,
+    0.05
+   ],
+   "speed": [
+    8.75,
+    11.25
+   ],
+   "size": [
+    0.1,
+    0.1375
+   ],
+   "colour": [
+    [
+     0.0,
+     [
+      1.0,
+      1.0,
+      0.9,
+      1.0
+     ]
+    ],
+    [
+     1.0,
+     [
+      1.0,
+      0.7,
+      0.3,
+      0.0
+     ]
+    ]
+   ],
+   "seed": 212
+  },
+  {
+   "enabled": true,
+   "shape": "point",
+   "surface": false,
+   "space": "local",
+   "offset": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rate": 0.0,
+   "duration": 0.25,
+   "loop": false,
+   "prewarm": false,
+   "delay": 0.0,
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "spread": 10.0,
+   "outward": 0.0,
+   "gravity": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "drag": 0.0,
+   "wind": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "swirl": 0.0,
+   "noise": 0.0,
+   "noise_freq": 1.0,
+   "size_curve": [
+    [
+     0.0,
+     1.0
+    ],
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "alpha_curve": [
+    [
+     0.0,
+     1.0
+    ],
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "spin": [
+    0.0,
+    0.0
+   ],
+   "spin_speed": [
+    0.0,
+    0.0
+   ],
+   "texture": "soft_dot",
+   "texture_data": "",
+   "rows": 1,
+   "cols": 1,
+   "frame_mode": "life",
+   "fps": 12.0,
+   "random_start": false,
+   "blend": "add",
+   "render": "billboard",
+   "stretch": 0.05,
+   "near_fade": false,
+   "near": [
+    0.2,
+    0.8
+   ],
+   "name": "glow",
+   "bursts": [
+    [
+     0.0,
+     1
+    ]
+   ],
+   "max": 1,
+   "life": [
+    0.06,
+    0.06
+   ],
+   "speed": [
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.6875,
+    0.6875
+   ],
+   "colour": [
+    [
+     0.0,
+     [
+      1.0,
+      0.8,
+      0.4,
+      0.65
+     ]
+    ],
+    [
+     1.0,
+     [
+      1.0,
+      0.6,
+      0.2,
+      0.0
+     ]
+    ]
+   ],
+   "seed": 213
+  },
+  {
+   "enabled": true,
+   "shape": "point",
+   "surface": false,
+   "space": "world",
+   "offset": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rate": 0.0,
+   "duration": 0.25,
+   "loop": false,
+   "prewarm": false,
+   "delay": 0.0,
+   "direction": [
+    0.0,
+    0.25,
+    1.0
+   ],
+   "spread": 22.0,
+   "outward": 0.0,
+   "gravity": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "drag": 2.5,
+   "wind": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "swirl": 0.0,
+   "noise": 0.0,
+   "noise_freq": 1.0,
+   "size_curve": [
+    [
+     0.0,
+     0.5
+    ],
+    [
+     1.0,
+     2.2
+    ]
+   ],
+   "alpha_curve": [
+    [
+     0.0,
+     1.0
+    ],
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "spin": [
+    0.0,
+    360.0
+   ],
+   "spin_speed": [
+    -40.0,
+    40.0
+   ],
+   "texture": "smoke_puff",
+   "texture_data": "",
+   "rows": 1,
+   "cols": 1,
+   "frame_mode": "life",
+   "fps": 12.0,
+   "random_start": false,
+   "blend": "alpha",
+   "render": "billboard",
+   "stretch": 0.05,
+   "near_fade": false,
+   "near": [
+    0.2,
+    0.8
+   ],
+   "name": "smoke",
+   "bursts": [
+    [
+     0.02,
+     4
+    ]
+   ],
+   "max": 4,
+   "life": [
+    0.45,
+    0.75
+   ],
+   "speed": [
+    0.375,
+    1.0
+   ],
+   "size": [
+    0.08750000000000001,
+    0.15
+   ],
+   "colour": [
+    [
+     0.0,
+     [
+      0.62,
+      0.62,
+      0.62,
+      0.3
+     ]
+    ],
+    [
+     1.0,
+     [
+      0.62,
+      0.62,
+      0.62,
+      0.0
+     ]
+    ]
+   ],
+   "seed": 214
+  },
+  {
+   "enabled": true,
+   "shape": "point",
+   "surface": false,
+   "space": "local",
+   "offset": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rate": 0.0,
+   "duration": 0.25,
+   "loop": false,
+   "prewarm": false,
+   "delay": 0.0,
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "spread": 70.0,
+   "outward": 0.0,
+   "gravity": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "drag": 0.0,
+   "wind": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "swirl": 0.0,
+   "noise": 0.0,
+   "noise_freq": 1.0,
+   "size_curve": [
+    [
+     0.0,
+     1.0
+    ],
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "alpha_curve": [
+    [
+     0.0,
+     1.0
+    ],
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "spin": [
+    0.0,
+    0.0
+   ],
+   "spin_speed": [
+    0.0,
+    0.0
+   ],
+   "texture": "spark",
+   "texture_data": "",
+   "rows": 1,
+   "cols": 1,
+   "frame_mode": "life",
+   "fps": 12.0,
+   "random_start": false,
+   "blend": "add",
+   "render": "stretch",
+   "stretch": 0.03,
+   "near_fade": false,
+   "near": [
+    0.2,
+    0.8
+   ],
+   "name": "petals",
+   "bursts": [
+    [
+     0.0,
+     4
+    ]
+   ],
+   "max": 4,
+   "life": [
+    0.03,
+    0.045
+   ],
+   "speed": [
+    3.0,
+    4.0
+   ],
+   "size": [
+    0.06,
+    0.08
+   ],
+   "colour": [
+    [
+     0.0,
+     [
+      1.0,
+      0.95,
+      0.7,
+      1.0
+     ]
+    ],
+    [
+     1.0,
+     [
+      1.0,
+      0.5,
+      0.1,
+      0.0
+     ]
+    ]
+   ],
+   "seed": 215
+  }
+ ]
+}
