@@ -92,6 +92,15 @@ namespace StarterAssets
 
         [Header("Dodge")]
         [SerializeField] private PlayerDodgeConfiguration _dodgeConfig;
+
+        [Header("Animation Sync")]
+        [Tooltip("Tốc độ (m/s) mà clip Walk được làm ra. Chỉnh bằng mắt cho hết trượt")]
+        [SerializeField] private float _walkClipSpeed = 2f;
+        [Tooltip("Tốc độ (m/s) mà clip Sprint được làm ra")]
+        [SerializeField] private float _sprintClipSpeed = 5.335f;
+        [SerializeField] private float _minAnimPlayback = 0.3f;
+        [SerializeField] private float _maxAnimPlayback = 2f;
+
         private float _dodgeStartTime;
         private Vector3 _dodgeDirection;
         private float _nextDodgeAvailableTime;
@@ -106,7 +115,7 @@ namespace StarterAssets
 
         // player
         private float _speed;
-        private float _animationBlend;
+        private Vector2 _moveBlend;   // x: trái/phải, y: lùi/tiến
         private float _targetRotation = 0.0f;
         private float _rotationVelocity;
         private float _verticalVelocity;
@@ -125,11 +134,12 @@ namespace StarterAssets
         private float _fallTimeoutDelta;
 
         // animation IDs
-        private int _animIDSpeed;
         private int _animIDIdle;
         private int _animIDMotionSpeed;
         private int _animIDDodge;
         private int _animIDInteract;
+        private int _animIDSpeedX;
+        private int _animIDSpeedY;
 
 #if ENABLE_INPUT_SYSTEM
         private PlayerInput _playerInput;
@@ -215,8 +225,9 @@ namespace StarterAssets
             //_animIDSprint = Animator.StringToHash("isSprinting");
             _animIDDodge = Animator.StringToHash("isDodging");
             _animIDInteract = Animator.StringToHash("isInteracting");
-            _animIDSpeed = Animator.StringToHash("speed");
             _animIDMotionSpeed = Animator.StringToHash("motionSpeed");
+            _animIDSpeedX = Animator.StringToHash("SpeedX");
+            _animIDSpeedY = Animator.StringToHash("SpeedY");
         }
 
         private void GroundedCheck()
@@ -289,9 +300,6 @@ namespace StarterAssets
                 _speed = targetSpeed;
             }
 
-            _animationBlend = Mathf.Lerp(_animationBlend, targetSpeed, Time.deltaTime * SpeedChangeRate);
-            if (_animationBlend < 0.01f) _animationBlend = 0f;
-
             // Xoay theo con trỏ chuột
             if (MCState != PlayerState.Looting && TryGetAimDirection(out Vector3 aimDir))
             {
@@ -307,23 +315,25 @@ namespace StarterAssets
             // Di chuyển theo hướng camera, độc lập với hướng nhìn
             Vector3 inputDirection = GetCameraRelativeMoveDirection();
 
-            _controller.Move(inputDirection * (_speed * Time.deltaTime) +
-                             new Vector3(0.0f, _verticalVelocity, 0.0f) * Time.deltaTime);
+            _controller.Move(inputDirection * (_speed * Time.deltaTime) + new Vector3(0.0f, _verticalVelocity, 0.0f) * Time.deltaTime);
 
+            Vector3 localDirection = transform.InverseTransformDirection(inputDirection);
+            Vector2 targetBlend = new Vector2(localDirection.x, localDirection.z) * (_input.sprint ? 2f : 1f);
+            _moveBlend = Vector2.Lerp(_moveBlend, targetBlend, Time.deltaTime * SpeedChangeRate);
+            if (_moveBlend.sqrMagnitude < 0.0001f) _moveBlend = Vector2.zero;
+
+            // Chống trượt chân: tốc độ phát = tốc độ thật / tốc độ gốc của clip
+            float blendAmount = _moveBlend.magnitude;
+            float clipSpeed = Mathf.Lerp(_walkClipSpeed, _sprintClipSpeed, blendAmount - 1f);
+            float playback = blendAmount > 0.01f
+                ? Mathf.Clamp(_speed / clipSpeed, _minAnimPlayback, _maxAnimPlayback)
+                : 1f;
             if (_hasAnimator)
             {
-                _animator.SetFloat(_animIDSpeed, _animationBlend);
-                _animator.SetFloat(_animIDMotionSpeed, inputMagnitude);
+                _animator.SetFloat(_animIDSpeedX, _moveBlend.x);
+                _animator.SetFloat(_animIDSpeedY, _moveBlend.y);
+                _animator.SetFloat(_animIDMotionSpeed, playback);
             }
-            //if (_hasAnimator)
-            //{
-            //    bool hasMoveInput = _input.move != Vector2.zero;
-            //    bool isSprinting = hasMoveInput && _input.sprint;
-            //    bool isWalking = hasMoveInput && !_input.sprint;
-
-            //    _animator.SetBool(_animIDWalk, isWalking);
-            //    _animator.SetBool(_animIDSprint, isSprinting);
-            //}
         }
 
         private void JumpAndGravity()
