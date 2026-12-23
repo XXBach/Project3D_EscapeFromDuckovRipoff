@@ -100,6 +100,7 @@ namespace StarterAssets
         [SerializeField] private float _sprintClipSpeed = 5.335f;
         [SerializeField] private float _minAnimPlayback = 0.3f;
         [SerializeField] private float _maxAnimPlayback = 2f;
+        [SerializeField] private LayeredAimRotation _aimRotation;
 
         private float _dodgeStartTime;
         private Vector3 _dodgeDirection;
@@ -303,17 +304,18 @@ namespace StarterAssets
             }
 
             // Xoay theo con trỏ chuột
+            //if (MCState != PlayerState.Looting && TryGetAimDirection(out Vector3 aimDir))
+            //{
+            //    _targetRotation = Mathf.Atan2(aimDir.x, aimDir.z) * Mathf.Rad2Deg;
+
+            //    float rotation = _rotationSpeed <= 0f
+            //        ? _targetRotation
+            //        : Mathf.MoveTowardsAngle(transform.eulerAngles.y, _targetRotation, _rotationSpeed * Time.deltaTime);
+
+            //    transform.rotation = Quaternion.Euler(0f, rotation, 0f);
+            //}
             if (MCState != PlayerState.Looting && TryGetAimDirection(out Vector3 aimDir))
-            {
-                _targetRotation = Mathf.Atan2(aimDir.x, aimDir.z) * Mathf.Rad2Deg;
-
-                float rotation = _rotationSpeed <= 0f
-                    ? _targetRotation
-                    : Mathf.MoveTowardsAngle(transform.eulerAngles.y, _targetRotation, _rotationSpeed * Time.deltaTime);
-
-                transform.rotation = Quaternion.Euler(0f, rotation, 0f);
-            }
-
+                _aimRotation.SetAim(aimDir);
             // Di chuyển theo hướng camera, độc lập với hướng nhìn
             Vector3 inputDirection = GetCameraRelativeMoveDirection();
 

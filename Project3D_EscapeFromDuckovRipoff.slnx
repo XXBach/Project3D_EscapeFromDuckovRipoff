@@ -1,5 +1,6 @@
 ﻿<Solution>
   <Project Path="Unity.Timeline.csproj" />
+  <Project Path="Unity.InputSystem.csproj" />
   <Project Path="Unity.PlasticSCM.Editor.csproj" />
   <Project Path="Unity.AppUI.csproj" />
   <Project Path="Unity.Behavior.GraphFramework.csproj" />
@@ -18,8 +19,9 @@
   <Project Path="Unity.VisualScripting.Flow.Editor.csproj" />
   <Project Path="Unity.Behavior.csproj" />
   <Project Path="Unity.ProBuilder.Csg.csproj" />
+  <Project Path="Unity.Animation.Rigging.csproj" />
   <Project Path="Unity.VisualStudio.Editor.csproj" />
-  <Project Path="Unity.InputSystem.csproj" />
+  <Project Path="Unity.Animation.Rigging.Editor.csproj" />
   <Project Path="Unity.Behavior.Serialization.csproj" />
   <Project Path="com.williamschack.Repetitionless.Editor.csproj" />
   <Project Path="Unity.Searcher.Editor.csproj" />
@@ -70,6 +72,7 @@
   <Project Path="Unity.Behavior.Editor.csproj" />
   <Project Path="UnityTechnologies.ParticlePack.Editor.csproj" />
   <Project Path="Unity.Behavior.Serialization.Editor.csproj" />
+  <Project Path="Unity.Animation.Rigging.DocCodeExamples.csproj" />
   <Project Path="glTFast.dots.csproj" />
   <Project Path="VoxelLabs.UltimatePreview.CustomPreview.csproj" />
   <Project Path="Unity.InputSystem.DocCodeSamples.csproj" />

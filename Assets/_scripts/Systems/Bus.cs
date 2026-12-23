@@ -150,3 +150,8 @@ public struct Interacting : IEvent
     public readonly bool _isInteracting;
     public Interacting(bool isInteracting) => _isInteracting = isInteracting;
 }
+public struct ItemEquipped : IEvent
+{
+    public readonly ItemIdentifier _switchToItem;
+    public ItemEquipped(ItemIdentifier item) => _switchToItem = item;
+}

@@ -58,6 +58,7 @@ public class EquipmentController : MonoBehaviour
             case HeadArmorSlot: ApplyArmor(HitZoneType.Head, def); break;
             case BodyArmorSlot: ApplyArmor(HitZoneType.Body, def); break;
         }
+        Bus<ItemEquipped>.Raise(new ItemEquipped(def));
     }
     /// <summary>Trả đạn trong băng của cả 2 súng về balo (gọi ngay trước khi lưu).</summary>
     public void ReturnMagazinesToBackpack()

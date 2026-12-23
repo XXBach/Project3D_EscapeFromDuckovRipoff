@@ -31,6 +31,7 @@ public class PlayerGunBehavior : MonoBehaviour, IAimSource, ISpeedModifierSource
     [SerializeField] private float _cursorAimDistance = 200f;
     [Tooltip("Bật: ngắm vào TÂM của HitZone dưới con trỏ. Tắt: ngắm đúng điểm con trỏ chạm")]
     [SerializeField] private bool _snapToZoneCenter = true;
+    [SerializeField] private LayeredAimRotation _aimRotation;
 
     [Header("Ownership")]
     [SerializeField] private Domain _ownerDomain = Domain.Player;
@@ -296,7 +297,7 @@ public class PlayerGunBehavior : MonoBehaviour, IAimSource, ISpeedModifierSource
     /// </summary>
     private Vector3 GetShotDirection(Vector3 origin)
     {
-        Vector3 baseDir = _bulletSpawnPoint.forward;
+        Vector3 baseDir = _aimRotation.GunForward;
         if (TryGetAimPoint(origin, out Vector3 aimPoint))
         {
             baseDir = (aimPoint - origin).normalized;
@@ -372,5 +373,9 @@ public class PlayerGunBehavior : MonoBehaviour, IAimSource, ISpeedModifierSource
     public int GetCurrentBulletAmount()
     {
         return _currentAmmoAmount;
+    }
+    public FireMode GetFireMode()
+    {
+        return (_usingGun == null) ? FireMode.Manual : _usingGun.BaseStats.FireMode;
     }
 }
