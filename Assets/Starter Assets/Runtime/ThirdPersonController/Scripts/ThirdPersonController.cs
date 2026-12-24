@@ -226,7 +226,7 @@ namespace StarterAssets
         {
             //_animIDWalk = Animator.StringToHash("isWalking");
             //_animIDSprint = Animator.StringToHash("isSprinting");
-            _animIDDodge = Animator.StringToHash("isDodging");
+            //_animIDDodge = Animator.StringToHash("isDodging");
             _animIDInteract = Animator.StringToHash("isInteracting");
             _animIDMotionSpeed = Animator.StringToHash("motionSpeed");
             _animIDSpeedX = Animator.StringToHash("SpeedX");
@@ -442,7 +442,7 @@ namespace StarterAssets
                 //_animator.SetBool(_animIDWalk, false);
                 //_animator.SetBool(_animIDSprint, false);
                 _animator.SetBool(_animIDInteract, false);
-                _animator.SetBool(_animIDDodge, true);
+                //_animator.SetBool(_animIDDodge, true);
             }
             _dodgeRoutine = StartCoroutine(DodgingCoroutine());
 
@@ -489,7 +489,7 @@ namespace StarterAssets
             if (invincible) SetInvincible(false);
             if (MCState == PlayerState.Dodge) MCState = _inventoryOpen ? PlayerState.Looting : PlayerState.Normal;
             _dodgeRoutine = null;
-            if(_hasAnimator) _animator.SetBool(_animIDDodge, false);
+            //if(_hasAnimator) _animator.SetBool(_animIDDodge, false);
         }
         private static float ClampAngle(float lfAngle, float lfMin, float lfMax)
         {

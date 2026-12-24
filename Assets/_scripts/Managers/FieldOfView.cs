@@ -39,6 +39,11 @@ public class FieldOfView : MonoBehaviour
     private readonly Collider[] _visibleColliders = new Collider[64];
     private readonly HashSet<CharacterDataManager> _visibleTargets = new HashSet<CharacterDataManager>();
     private Mesh _viewMesh;
+    [Tooltip("Để trống thì xoay theo transform")]
+    [SerializeField] private LayeredAimRotation _aimRotation;
+
+    private float ViewYaw => _aimRotation != null ? _aimRotation.ViewYaw : transform.eulerAngles.y;
+    private Vector3 ViewForward => DirectionFromAngle(ViewYaw, true);
 
     public LayerMask TargetMask
     {
@@ -103,7 +108,7 @@ public class FieldOfView : MonoBehaviour
             Vector3 dir = (target.transform.position - transform.position);
             dir.y = 0f;
 
-            if (Vector3.Angle(transform.forward, dir) > halfAngle) continue;
+            if (Vector3.Angle(DirectionFromAngle(ViewYaw, true), dir) > halfAngle) continue;
             if (Physics.Raycast(transform.position, dir.normalized, dir.magnitude, obstacleMask)) continue;
 
             _visibleTargets.Add(target);                             // HashSet tự chặn trùng
@@ -111,7 +116,7 @@ public class FieldOfView : MonoBehaviour
     }
     public Vector3 DirectionFromAngle(float angleInDegrees, bool isGlobal)
     {
-        if (!isGlobal) angleInDegrees += transform.eulerAngles.y;
+        if (!isGlobal) angleInDegrees += ViewYaw;
         return new Vector3(Mathf.Sin(angleInDegrees * Mathf.Deg2Rad), 0, Mathf.Cos(angleInDegrees * Mathf.Deg2Rad));
     }
     private void OnDrawGizmos()
@@ -130,7 +135,7 @@ public class FieldOfView : MonoBehaviour
             angle = _mainChar.BaseStats.BaseEyeSightViewAngle;
         }
 
-        float yaw = transform.eulerAngles.y;
+        float yaw = ViewYaw;
         Vector3 left = DirectionFromAngle(yaw - angle / 2f, true);
         Vector3 right = DirectionFromAngle(yaw + angle / 2f, true);
 
@@ -158,7 +163,7 @@ public class FieldOfView : MonoBehaviour
         ViewCastInfo oldViewCast = new ViewCastInfo();
         for (int i = 0; i <= rayCounts; i++)
         {
-            float angle = transform.eulerAngles.y - halfAngle + rayAngleSize * i;
+            float angle = ViewYaw - halfAngle + rayAngleSize * i;
             ViewCastInfo viewCastInfo = ViewCast(angle);
 
             if (i > 0)

@@ -1,6 +1,6 @@
 using StarterAssets;
 using UnityEngine;
-
+using UnityEngine.Animations.Rigging;
 public enum WeaponSwitcherState
 {
     None = 0,
@@ -15,101 +15,71 @@ public class WeaponSwitcher : MonoBehaviour
     [SerializeField] private GameObject _meleeWeapon;
     [SerializeField] private StarterAssetsInputs _input;
 
-    private WeaponSwitcherState _currentWeaponSwitcherState;
-    private WeaponSwitcherState _previousWeaponSwitcherState;
+    private WeaponSwitcherState _currentWeaponSwitchState;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
+
+    [Header("IK Left Hand")]
+    [SerializeField] private Rig _handRig;
+    [SerializeField] private Transform _leftHandTarget; // con của RightHand
+    [SerializeField] private Transform _firstGrip;      // con của súng 1
+    [SerializeField] private Transform _secondGrip;     // con của súng 2
+
     private void Awake()
     {
-        _firstGun.SetActive(true);
+        _firstGun.SetActive(false);
         _secondGun.SetActive(false);
         _meleeWeapon.SetActive(false);
-        _currentWeaponSwitcherState = WeaponSwitcherState.PrimaryWeapon;
-        _previousWeaponSwitcherState = WeaponSwitcherState.PrimaryWeapon;
+        _handRig.weight = 0;
+    }
+    private void OnEnable() => Bus<ItemEquipped>.OnEvent += HandleEquipped;
+    private void OnDisable() => Bus<ItemEquipped>.OnEvent -= HandleEquipped;
+    private void Start() => Refresh();
+    private void HandleEquipped(ItemEquipped _) => Refresh();
+    // Update is called once per frame
+    private void Update()
+    {
+        int key = _input.weaponSwitch;
+        if (key == 0) return;
+        _input.weaponSwitch = 0;
+        if (InventoryPanelManager.IsInventoryOpen) return;
+
+        var next = (WeaponSwitcherState)key;
+        if (next != _currentWeaponSwitchState && HasWeapon(next)) Show(next);
+    }
+    private bool HasWeapon(WeaponSwitcherState state) => state switch
+    {
+        WeaponSwitcherState.PrimaryWeapon => _firstGun.GetComponent<PlayerGunBehavior>().HasWeapon,
+        WeaponSwitcherState.SecondaryWeapon => _secondGun.GetComponent<PlayerGunBehavior>().HasWeapon,
+        WeaponSwitcherState.MeleeWeapon => _meleeWeapon.GetComponent<PlayerMeleeBehavior>().HasWeapon,
+        _ => false
+    };
+
+    private void Refresh()
+    {
+        if (HasWeapon(_currentWeaponSwitchState)) { Show(_currentWeaponSwitchState); return; }
+
+        for (int i = 1; i <= 3; i++)
+            if (HasWeapon((WeaponSwitcherState)i)) { Show((WeaponSwitcherState)i); return; }
+
+        Show(WeaponSwitcherState.None);
     }
 
-    // Update is called once per frame
-    void Update()
+    private void Show(WeaponSwitcherState state)
     {
-        WeaponSwitch();
-    }
-    public void WeaponSwitch()
-    {
-        SetCurrentWeaponSwitcherState();
-        if (_currentWeaponSwitcherState == _previousWeaponSwitcherState) return;
-        if (InventoryPanelManager.IsInventoryOpen) { 
-            _input.weaponSwitch = 0; 
-            return; 
-        }
-        if (_input.weaponSwitch > 0)
-        {
-            switch (_currentWeaponSwitcherState)
-            {
-                case WeaponSwitcherState.PrimaryWeapon:
-                    {
-                        _firstGun.SetActive(true);
-                        _secondGun.SetActive(false);
-                        _meleeWeapon.SetActive(false);
-                        _previousWeaponSwitcherState = WeaponSwitcherState.PrimaryWeapon;
-                        _input.weaponSwitch = 0;
-                        Bus<WeaponSwitch>.Raise(new WeaponSwitch(_firstGun.GetComponent<PlayerGunBehavior>()));
-                        return;
-                    }
-                case WeaponSwitcherState.SecondaryWeapon:
-                    {
-                        _firstGun.SetActive(false);
-                        _secondGun.SetActive(true);
-                        _meleeWeapon.SetActive(false);
-                        _previousWeaponSwitcherState = WeaponSwitcherState.SecondaryWeapon;
-                        Bus<WeaponSwitch>.Raise(new WeaponSwitch(_secondGun.GetComponent<PlayerGunBehavior>()));
-                        _input.weaponSwitch = 0;
-                        return;
-                    }
-                case WeaponSwitcherState.MeleeWeapon:
-                    {
-                        _firstGun.SetActive(false);
-                        _secondGun.SetActive(false);
-                        _meleeWeapon.SetActive(true);
-                        _previousWeaponSwitcherState = WeaponSwitcherState.MeleeWeapon;
-                        Bus<WeaponSwitch>.Raise();
-                        _input.weaponSwitch = 0;
-                        return;
-                    }
-                default:
-                    {
-                        _firstGun.SetActive(false);
-                        _secondGun.SetActive(false);
-                        _meleeWeapon.SetActive(false);
-                        _previousWeaponSwitcherState = WeaponSwitcherState.None;
-                        Bus<WeaponSwitch>.Raise();
-                        _input.weaponSwitch = 0;
-                        return;
-                    }
-            }
-        }
-    }
-    public void SetCurrentWeaponSwitcherState()
-    {
-        switch (_input.weaponSwitch)
-        {
-            case 1:
-                {
-                    _currentWeaponSwitcherState = WeaponSwitcherState.PrimaryWeapon;
-                    return;
-                }
-            case 2:
-                {
-                    _currentWeaponSwitcherState = WeaponSwitcherState.SecondaryWeapon;
-                    return;
-                }
-            case 3:
-                {
-                    _currentWeaponSwitcherState = WeaponSwitcherState.MeleeWeapon;
-                    return;
-                }
-            default:
-                {
-                    return;
-                }
-        }
+        _currentWeaponSwitchState = state;
+        _firstGun.SetActive(state == WeaponSwitcherState.PrimaryWeapon);
+        _secondGun.SetActive(state == WeaponSwitcherState.SecondaryWeapon);
+        _meleeWeapon.SetActive(state == WeaponSwitcherState.MeleeWeapon);
+
+        Transform grip = state == WeaponSwitcherState.PrimaryWeapon ? _firstGrip
+                       : state == WeaponSwitcherState.SecondaryWeapon ? _secondGrip
+                       : null;
+        if (grip != null) _leftHandTarget.SetPositionAndRotation(grip.position, grip.rotation);
+        _handRig.weight = grip != null ? 1f : 0f;
+
+        PlayerGunBehavior gun = state == WeaponSwitcherState.PrimaryWeapon ? _firstGun.GetComponent<PlayerGunBehavior>()
+                              : state == WeaponSwitcherState.SecondaryWeapon ? _secondGun.GetComponent<PlayerGunBehavior>()
+                              : null;
+        Bus<WeaponSwitch>.Raise(new WeaponSwitch(gun, state == WeaponSwitcherState.MeleeWeapon));
     }
 }

@@ -23,6 +23,7 @@ public class PlayerMeleeBehavior : MonoBehaviour
     private Quaternion _originalRotation;
     private Coroutine _swingCoroutine;
     private bool _hasWeapon;
+    public bool HasWeapon => _hasWeapon;
 
     public void Awake()
     {
@@ -46,6 +47,9 @@ public class PlayerMeleeBehavior : MonoBehaviour
     {
         Bus<AttackTriggered>.OnEvent -= HandleAttack;
         Bus<MeleeHit>.OnEvent -= HandleDamageDeal;
+        if (_swingCoroutine != null) StopCoroutine(_swingCoroutine);
+        _swingCoroutine = null;
+        if (_damageDealer != null) _damageDealer.EndSwing();
     }
 
     /// <summary>Đổi vũ khí cận chiến từ ô trang bị. null = tay không (không đánh được).</summary>

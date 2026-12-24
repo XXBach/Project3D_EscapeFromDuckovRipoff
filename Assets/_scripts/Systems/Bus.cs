@@ -72,7 +72,12 @@ public struct Dodge : IEvent
 public struct WeaponSwitch : IEvent
 {
     public readonly PlayerGunBehavior _switchToWeapon;
-    public WeaponSwitch(PlayerGunBehavior switchToWeapon) => _switchToWeapon = switchToWeapon;
+    public readonly bool _isMelee;
+    public WeaponSwitch(PlayerGunBehavior switchToWeapon, bool isMelee = false)
+    {
+        _switchToWeapon = switchToWeapon;
+        _isMelee = isMelee;
+    }
 }
 public struct DamageDealt : IEvent
 {

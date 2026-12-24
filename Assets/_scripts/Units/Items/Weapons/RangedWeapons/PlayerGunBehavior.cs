@@ -364,7 +364,7 @@ public class PlayerGunBehavior : MonoBehaviour, IAimSource, ISpeedModifierSource
     {
         get
         {
-            if (!_hasWeapon) return 1f;
+            if (!_hasWeapon || !isActiveAndEnabled) return 1f;
             float hip = _usingGun.BaseStats.MovementSpeedCoefficient;
             float ads = _usingGun.BaseStats.ADSMovementCoefficient;
             return hip * Mathf.Lerp(1, ads, _aimProgress);

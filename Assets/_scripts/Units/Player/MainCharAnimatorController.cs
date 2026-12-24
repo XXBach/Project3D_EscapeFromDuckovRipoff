@@ -25,11 +25,6 @@ public class MainCharAnimatorController : MonoBehaviour
         Bus<ReloadStarted>.OnEvent += HandleReloadAnimation;
         Bus<DamageDealt>.OnEvent += HandleHitAnimation;
         Bus<WeaponSwitch>.OnEvent += HandleSwitchingWeaponAnimation;
-        Bus<ItemEquipped>.OnEvent += HandleItemEquipped;
-    }
-    private void Start()
-    {
-        SetWeights(0, 0, 0);
     }
     // Update is called once per frame
     void Update()
@@ -49,73 +44,19 @@ public class MainCharAnimatorController : MonoBehaviour
         if(triggered._target == _ownerDataManager)
             _animatorController.SetTrigger(_animIDHitted);
     }
-    public void HandleSwitchingWeaponAnimation(WeaponSwitch _switch)
+    public void HandleSwitchingWeaponAnimation(WeaponSwitch e)
     {
-        switch (_switch._switchToWeapon.GetFireMode())
+        if (e._switchToWeapon == null)
         {
-            case FireMode.Manual:
-                {
-                    SetWeights(1, 0, 0);
-                    break;
-                }
-            case FireMode.Auto:
-                {
-                    SetWeights(0, 1, 0);
-                    break;
-                }
-            case FireMode.Burst:
-                {
-                    SetWeights(0, 0, 1);
-                    break;
-                }
-            default:
-                {
-                    SetWeights(0, 0, 0);
-                    break;
-                }
-        }
-    }
-    public void HandleItemEquipped(ItemEquipped equipped)
-    {
-        if (!equipped._switchToItem is FireArmsBaseStats)
-        {
-            Debug.Log($"Item: {equipped._switchToItem.ItemName} is not a FireArm");
+            SetWeights(0, 0, e._isMelee ? 1 : 0);
             return;
         }
-        else if(equipped._switchToItem == null)
-        {
-            Debug.Log($"No Item in this slot");
-            return;
-        }
-        else
-        {
-            FireArmsBaseStats currentEquippedGun = equipped._switchToItem as FireArmsBaseStats;
-            switch (currentEquippedGun.FireMode)
-            {
-                case FireMode.Manual:
-                    {
-                        SetWeights(1, 0, 0);
-                        break;
-                    }
-                case FireMode.Auto:
-                    {
-                        SetWeights(0, 1, 0);
-                        break;
-                    }
-                case FireMode.Burst:
-                    {
-                        SetWeights(0, 0, 1);
-                        break;
-                    }
-                default:
-                    {
-                        SetWeights(0, 0, 0);
-                        break;
-                    }
-            }
-        }
-        
+        FireMode mode = e._switchToWeapon.GetFireMode();
+        SetWeights(mode == FireMode.Manual ? 1 : 0,
+                   mode == FireMode.Auto ? 1 : 0,
+                   mode == FireMode.Burst ? 1 : 0);
     }
+
     private void SetWeights(float PistolLayerWeight, float RifleLayerWeight, float MeleeLayerWeight)
     {
         _animatorController.SetLayerWeight(1, PistolLayerWeight);
