@@ -1,6 +1,7 @@
 using StarterAssets;
 using UnityEngine;
 using UnityEngine.Animations.Rigging;
+
 public enum WeaponSwitcherState
 {
     None = 0,
@@ -8,6 +9,7 @@ public enum WeaponSwitcherState
     SecondaryWeapon = 2,
     MeleeWeapon = 3
 }
+
 public class WeaponSwitcher : MonoBehaviour
 {
     [SerializeField] private GameObject _firstGun;
@@ -15,29 +17,49 @@ public class WeaponSwitcher : MonoBehaviour
     [SerializeField] private GameObject _meleeWeapon;
     [SerializeField] private StarterAssetsInputs _input;
 
-    private WeaponSwitcherState _currentWeaponSwitchState;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-
     [Header("IK Left Hand")]
     [SerializeField] private Rig _handRig;
     [SerializeField] private Transform _leftHandTarget; // con của RightHand
-    [SerializeField] private Transform _firstGrip;      // con của súng 1
-    [SerializeField] private Transform _secondGrip;     // con của súng 2
+    [Tooltip("Tốc độ blend IK (weight/giây)")]
+    [SerializeField] private float _ikBlendSpeed = 8f;
+
+    private WeaponSwitcherState _currentWeaponSwitchState;
+    private bool _hasGrip;
+    private float _reloadEndTime;
+
+    private float TargetRigWeight => _hasGrip && Time.time >= _reloadEndTime ? 1f : 0f;
 
     private void Awake()
     {
         _firstGun.SetActive(false);
         _secondGun.SetActive(false);
         _meleeWeapon.SetActive(false);
-        _handRig.weight = 0;
+        _handRig.weight = 0f;
     }
-    private void OnEnable() => Bus<ItemEquipped>.OnEvent += HandleEquipped;
-    private void OnDisable() => Bus<ItemEquipped>.OnEvent -= HandleEquipped;
+
+    private void OnEnable()
+    {
+        Bus<ItemEquipped>.OnEvent += HandleEquipped;
+        Bus<ReloadStarted>.OnEvent += HandleReload;
+    }
+
+    private void OnDisable()
+    {
+        Bus<ItemEquipped>.OnEvent -= HandleEquipped;
+        Bus<ReloadStarted>.OnEvent -= HandleReload;
+    }
+
     private void Start() => Refresh();
     private void HandleEquipped(ItemEquipped _) => Refresh();
-    // Update is called once per frame
+
+    // duration <= 0 là hủy reload
+    private void HandleReload(ReloadStarted e) =>
+        _reloadEndTime = e._duration > 0f ? Time.time + e._duration : 0f;
+
     private void Update()
     {
+        _handRig.weight = Mathf.MoveTowards(_handRig.weight, TargetRigWeight, _ikBlendSpeed * Time.deltaTime);
+
         int key = _input.weaponSwitch;
         if (key == 0) return;
         _input.weaponSwitch = 0;
@@ -46,6 +68,7 @@ public class WeaponSwitcher : MonoBehaviour
         var next = (WeaponSwitcherState)key;
         if (next != _currentWeaponSwitchState && HasWeapon(next)) Show(next);
     }
+
     private bool HasWeapon(WeaponSwitcherState state) => state switch
     {
         WeaponSwitcherState.PrimaryWeapon => _firstGun.GetComponent<PlayerGunBehavior>().HasWeapon,
@@ -71,15 +94,15 @@ public class WeaponSwitcher : MonoBehaviour
         _secondGun.SetActive(state == WeaponSwitcherState.SecondaryWeapon);
         _meleeWeapon.SetActive(state == WeaponSwitcherState.MeleeWeapon);
 
-        Transform grip = state == WeaponSwitcherState.PrimaryWeapon ? _firstGrip
-                       : state == WeaponSwitcherState.SecondaryWeapon ? _secondGrip
-                       : null;
-        if (grip != null) _leftHandTarget.SetPositionAndRotation(grip.position, grip.rotation);
-        _handRig.weight = grip != null ? 1f : 0f;
-
         PlayerGunBehavior gun = state == WeaponSwitcherState.PrimaryWeapon ? _firstGun.GetComponent<PlayerGunBehavior>()
                               : state == WeaponSwitcherState.SecondaryWeapon ? _secondGun.GetComponent<PlayerGunBehavior>()
                               : null;
+
+        Transform grip = gun != null ? gun.LeftGrip : null;
+        _hasGrip = grip != null;
+        if (_hasGrip) _leftHandTarget.SetPositionAndRotation(grip.position, grip.rotation);
+        _handRig.weight = TargetRigWeight;
+
         Bus<WeaponSwitch>.Raise(new WeaponSwitch(gun, state == WeaponSwitcherState.MeleeWeapon));
     }
 }

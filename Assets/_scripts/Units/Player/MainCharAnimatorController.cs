@@ -2,65 +2,51 @@ using UnityEngine;
 
 public class MainCharAnimatorController : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     [SerializeField] private Animator _animatorController;
     [SerializeField] private CharacterDataManager _ownerDataManager;
-    private bool _hasAnimator;
-    private int _animIDHitted;
-    private int _animIDReloading;
-    private int _animIDAttacking;
-    private int _animIDAuto;
-    private void AssignAnimationIDs()
-    {
-        _animIDHitted = Animator.StringToHash("isHit");
-        _animIDReloading = Animator.StringToHash("isReloading");
-        _animIDAttacking = Animator.StringToHash("isAttacking");
-    }
+
+    private static readonly int HitId = Animator.StringToHash("isHit");
+    private static readonly int ReloadId = Animator.StringToHash("isReloading");
+    private static readonly int AttackId = Animator.StringToHash("isAttacking");
+
     private void Awake()
     {
-        if (_animatorController == null) _hasAnimator = TryGetComponent<Animator>(out _animatorController);
-        else _hasAnimator = true;
-        AssignAnimationIDs();
+        if (_animatorController == null) _animatorController = GetComponent<Animator>();
         Bus<AttackTriggered>.OnEvent += HandleAttackAnimation;
         Bus<ReloadStarted>.OnEvent += HandleReloadAnimation;
         Bus<DamageDealt>.OnEvent += HandleHitAnimation;
         Bus<WeaponSwitch>.OnEvent += HandleSwitchingWeaponAnimation;
     }
-    // Update is called once per frame
-    void Update()
+
+    private void OnDestroy()
     {
-        
-    }
-    public void HandleAttackAnimation(AttackTriggered triggered)
-    {
-        _animatorController.SetTrigger(_animIDAttacking);
-    }
-    public void HandleReloadAnimation(ReloadStarted triggered)
-    {
-        _animatorController.SetTrigger(_animIDReloading);
-    }
-    public void HandleHitAnimation(DamageDealt triggered)
-    {
-        if(triggered._target == _ownerDataManager)
-            _animatorController.SetTrigger(_animIDHitted);
-    }
-    public void HandleSwitchingWeaponAnimation(WeaponSwitch e)
-    {
-        if (e._switchToWeapon == null)
-        {
-            SetWeights(0, 0, e._isMelee ? 1 : 0);
-            return;
-        }
-        FireMode mode = e._switchToWeapon.GetFireMode();
-        SetWeights(mode == FireMode.Manual ? 1 : 0,
-                   mode == FireMode.Auto ? 1 : 0,
-                   mode == FireMode.Burst ? 1 : 0);
+        Bus<AttackTriggered>.OnEvent -= HandleAttackAnimation;
+        Bus<ReloadStarted>.OnEvent -= HandleReloadAnimation;
+        Bus<DamageDealt>.OnEvent -= HandleHitAnimation;
+        Bus<WeaponSwitch>.OnEvent -= HandleSwitchingWeaponAnimation;
     }
 
-    private void SetWeights(float PistolLayerWeight, float RifleLayerWeight, float MeleeLayerWeight)
+    private void HandleAttackAnimation(AttackTriggered e) => _animatorController.SetTrigger(AttackId);
+
+    private void HandleReloadAnimation(ReloadStarted e)
     {
-        _animatorController.SetLayerWeight(1, PistolLayerWeight);
-        _animatorController.SetLayerWeight(2, RifleLayerWeight);
-        _animatorController.SetLayerWeight(3, MeleeLayerWeight);
+        if (e._duration > 0f) _animatorController.SetTrigger(ReloadId);
+        else _animatorController.ResetTrigger(ReloadId);
     }
+
+    private void HandleHitAnimation(DamageDealt e)
+    {
+        if (e._target == _ownerDataManager) _animatorController.SetTrigger(HitId);
+    }
+
+    private void HandleSwitchingWeaponAnimation(WeaponSwitch e)
+    {
+        PlayerGunBehavior gun = e._switchToWeapon;
+        SetWeight(1, gun != null && gun.HoldType == WeaponHoldType.Pistol);
+        SetWeight(2, gun != null && gun.HoldType == WeaponHoldType.Rifle);
+        SetWeight(3, e._isMelee);
+    }
+
+    private void SetWeight(int layer, bool active) =>
+        _animatorController.SetLayerWeight(layer, active ? 1f : 0f);
 }

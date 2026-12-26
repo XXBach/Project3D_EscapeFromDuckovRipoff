@@ -32,6 +32,8 @@ public class FireArmsBaseStats : ItemIdentifier
     [SerializeField] private float _recoilRecoveryDelay;
     [SerializeField] private float _maxSpread;
     [SerializeField] private float _recoilToDegreesCoefficient;
+    [SerializeField] private WeaponView _viewPrefab;
+
 
     [Header("Fire Mode")]
     [SerializeField] private FireMode _fireMode = FireMode.Auto;
@@ -39,7 +41,9 @@ public class FireArmsBaseStats : ItemIdentifier
     [SerializeField] private int _burstCount = 3;
     [Tooltip("Chỉ dùng khi Fire Mode = Burst: giây giữa 2 viên trong 1 loạt. Với Burst, FireRate = số loạt/giây tối đa")]
     [SerializeField] private float _burstInterval = 0.06f;
-
+    [Header("Animation")]
+    [SerializeField] private WeaponHoldType _holdType = WeaponHoldType.Pistol;
+    public WeaponHoldType HoldType => _holdType;
     public float BaseDamage { get { return _baseDamage; } }
     public float OverRangeMultiplier { get { return _overRangeMultiplier; } }
     public float FireRate { get { return _fireRate; } }
@@ -68,5 +72,6 @@ public class FireArmsBaseStats : ItemIdentifier
     public FireMode FireMode { get { return _fireMode; } }
     public int BurstCount { get { return _burstCount; } }
     public float BurstInterval { get { return _burstInterval; } }
+    public WeaponView ViewPrefab => _viewPrefab;
 
 }

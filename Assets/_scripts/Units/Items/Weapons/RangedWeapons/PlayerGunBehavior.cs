@@ -36,6 +36,10 @@ public class PlayerGunBehavior : MonoBehaviour, IAimSource, ISpeedModifierSource
     [Header("Ownership")]
     [SerializeField] private Domain _ownerDomain = Domain.Player;
 
+    [Header("Model")]
+    [SerializeField] private Transform _modelHolder;
+    private WeaponView _view;
+    public Transform LeftGrip => _view != null ? _view.LeftGrip : null;
 
     public float _aimProgress;
     private int _currentAmmoAmount;
@@ -55,7 +59,7 @@ public class PlayerGunBehavior : MonoBehaviour, IAimSource, ISpeedModifierSource
     private bool UsesInfiniteAmmo => !_useBackpackAmmo || CheatFlags.InfiniteAmmo;
     public bool HasWeapon => _hasWeapon;
     public float CurrentRange => _hasWeapon ? _usingGun.EffectiveStats.CurrentRange : 0f;
-
+    public WeaponHoldType HoldType => _usingGun.BaseStats != null ? _usingGun.BaseStats.HoldType : WeaponHoldType.Pistol;
     private void Awake()
     {
         _hasWeapon = _usingGun.BaseStats != null;
@@ -116,6 +120,7 @@ public class PlayerGunBehavior : MonoBehaviour, IAimSource, ISpeedModifierSource
         ReturnMagazineToBackpack();
 
         _usingGun.SetBaseStats(stats);
+        SwapModel(stats);
         if (stats != null && stats.CompatibleAmmo != null) _usingBullet.BaseStats = stats.CompatibleAmmo[0];
         _hasWeapon = stats != null;
         _ammoInitialized = true;
@@ -302,6 +307,14 @@ public class PlayerGunBehavior : MonoBehaviour, IAimSource, ISpeedModifierSource
         {
             baseDir = (aimPoint - origin).normalized;
         }
+        else if (TryGetCursorPlanePoint(origin.y, out Vector3 p))
+        {
+            Vector3 toCursor = p - origin;
+            toCursor.y = 0f;
+            // chỉ hội tụ khi thân đã xoay gần tới hướng chuột và chuột không quá sát
+            if (toCursor.sqrMagnitude > 1f && Vector3.Angle(baseDir, toCursor) < 20f)
+                baseDir = toCursor.normalized;
+        }
 
         if (CheatFlags.NoSpread) return baseDir;
 
@@ -377,5 +390,25 @@ public class PlayerGunBehavior : MonoBehaviour, IAimSource, ISpeedModifierSource
     public FireMode GetFireMode()
     {
         return (_usingGun == null) ? FireMode.Manual : _usingGun.BaseStats.FireMode;
+    }
+    private bool TryGetCursorPlanePoint(float height, out Vector3 point)
+    {
+        point = default;
+        if (_mainCam == null || Mouse.current == null) return false;
+        Ray ray = _mainCam.ScreenPointToRay(Mouse.current.position.ReadValue());
+        var plane = new Plane(Vector3.up, new Vector3(0f, height, 0f));
+        if (!plane.Raycast(ray, out float enter)) return false;
+        point = ray.GetPoint(enter);
+        return true;
+    }
+    private void SwapModel(FireArmsBaseStats stats)
+    {
+        if (_view != null) Destroy(_view.gameObject);
+        _view = null;
+        if (stats == null || stats.ViewPrefab == null) return;
+
+        _view = Instantiate(stats.ViewPrefab, _modelHolder);
+        _view.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
+        _bulletSpawnPoint = _view.Muzzle;
     }
 }

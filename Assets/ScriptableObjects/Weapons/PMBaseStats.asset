@@ -48,6 +48,7 @@ MonoBehaviour:
   _recoilRecoveryDelay: 0.5
   _maxSpread: 6
   _recoilToDegreesCoefficient: 0.03
+  _viewPrefab: {fileID: -6008294220383617160, guid: 958d24fb3eadd2b4fa6e64550e33cf3e, type: 3}
   _fireMode: 1
   _burstCount: 3
   _burstInterval: 0.06

@@ -111,7 +111,9 @@ namespace StarterAssets
         [Header("World Movement")]
         [Tooltip("Góc (độ) của hướng 'W' quanh trục Y thế giới. 0 = W đi theo +Z")]
         [SerializeField] private float _worldMoveYaw = 0f;
+        public enum MoveReference { Camera, Character }
 
+        [SerializeField] private MoveReference _moveReference = MoveReference.Character;
         // cinemachine
         private float _cinemachineTargetYaw;
         private float _cinemachineTargetPitch;
@@ -316,8 +318,9 @@ namespace StarterAssets
             //}
             if (MCState != PlayerState.Looting && TryGetAimDirection(out Vector3 aimDir))
                 _aimRotation.SetAim(aimDir);
+
             // Di chuyển theo hướng camera, độc lập với hướng nhìn
-            Vector3 inputDirection = GetCameraRelativeMoveDirection();
+            Vector3 inputDirection = GetMoveDirection();
 
             _controller.Move(inputDirection * (_speed * Time.deltaTime) + new Vector3(0.0f, _verticalVelocity, 0.0f) * Time.deltaTime);
 
@@ -433,7 +436,7 @@ namespace StarterAssets
             if (Time.time < _nextDodgeAvailableTime) return;
 
             // Có input di chuyển thì lăn theo hướng đó, không thì lăn theo hướng đang nhìn
-            Vector3 dir = GetCameraRelativeMoveDirection();
+            Vector3 dir = GetMoveDirection();
             if (dir == Vector3.zero) dir = transform.forward;
             dir.y = 0f;
             _dodgeDirection = dir.normalized;
@@ -561,6 +564,17 @@ namespace StarterAssets
 
             direction.Normalize();
             return true;
+        }
+        private Vector3 GetMoveDirection()
+        {
+            if (_moveReference == MoveReference.Camera)
+                return GetCameraRelativeMoveDirection();
+
+            if (_input.move == Vector2.zero) return Vector3.zero;
+
+            // W/S = tiến/lùi, A/D = trái/phải theo hướng nhân vật
+            Vector3 localInput = new Vector3(_input.move.x, 0f, _input.move.y);
+            return transform.TransformDirection(localInput).normalized;
         }
         private Vector3 GetCameraRelativeMoveDirection()
         {

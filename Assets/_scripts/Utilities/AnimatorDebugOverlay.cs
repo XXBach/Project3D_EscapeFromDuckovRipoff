@@ -17,7 +17,7 @@ public class AnimatorDebugOverlay : MonoBehaviour
         }
 
         // Tên tham số phân biệt HOA/thường
-        foreach (string name in new[] { "SpeedX", "SpeedZ", "motionSpeed", "isDodging", "isInteracting" })
+        foreach (string name in new[] { "SpeedX", "SpeedZ", "motionSpeed", "isInteracting" })
         {
             bool found = false;
             foreach (var p in _animator.parameters)

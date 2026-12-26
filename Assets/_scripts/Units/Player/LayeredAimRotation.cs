@@ -8,6 +8,7 @@ public class LayeredAimRotation : MonoBehaviour
     [Header("Giới hạn (độ)")]
     [SerializeField] private float _upperMax = 70f; // thân trên xoay tối đa so với chân
     [SerializeField] private float _legStep = 45f;  // bước xoay chân, nên <= _upperMax
+    [SerializeField] private float _gunYawOffset; // chỉnh khi Play
 
     [Header("Tốc độ (độ/giây)")]
     [SerializeField] private float _upperSpeed = 360f;
@@ -15,6 +16,8 @@ public class LayeredAimRotation : MonoBehaviour
 
     [Header("Constraints")]
     [SerializeField] private OverrideTransform[] _spineBones; // Spine, Spine1, Spine2
+
+
 
     private ThirdPersonController _controller;
     private StarterAssetsInputs _input;
@@ -61,7 +64,8 @@ public class LayeredAimRotation : MonoBehaviour
 
         _upperYaw = Mathf.MoveTowards(_upperYaw, upperTarget, _upperSpeed * Time.deltaTime);
 
-        foreach (var bone in _spineBones) SetYaw(bone, _upperYaw / _spineBones.Length);
+        float offset = _controller.MCState == PlayerState.Normal ? _gunYawOffset : 0f;
+        foreach (var bone in _spineBones) SetYaw(bone, (_upperYaw + offset) / _spineBones.Length);
     }
 
     private static void SetYaw(OverrideTransform c, float yaw) =>

@@ -30,3 +30,8 @@ public enum FireMode
     Manual = 1,    // mỗi lần bấm 1 viên
     Burst = 2      // mỗi lần bấm 1 loạt
 }
+public enum WeaponHoldType
+{
+    Pistol = 0,
+    Rifle = 1
+}
